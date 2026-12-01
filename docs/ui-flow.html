@@ -174,7 +174,7 @@ const S=[
    <div class="lab">品項 Item</div><div class="fld">地瓜 Sweet potato<span>▾</span></div>
    <div class="lab">數量 Qty · 來源 Source</div><div class="fld">20 kg<span>愛心捐贈 Donated</span></div>
    <div class="btn hl">入庫<small>Add to stock</small></div></div>`,
-  act:['確認日期，選品項、數量、來源，按「入庫」','Check the date, pick item, quantity and source, tap “Add to stock”'],sys:['OCR 自動填入日期；讀不到就請使用者手動輸入。','OCR fills the date; if it can’t, the user types it.']},
+  act:['確認日期，選品項、數量、來源，按「入庫」','Check the date, pick item, quantity and source, tap “Add to stock”'],sys:['OCR 自動填入日期並顯示進度 %；可按「取消」，卡住 25 秒會自動改成手動輸入。','OCR fills the date and shows progress; Cancel is always there, and after 25 s stuck it switches to typing.']},
  {zh:'庫存清單（FIFO）',en:'Stock list (FIFO)',screen:tabs(0)+`<div class="sc">
    <div class="toast">已入庫 Added to stock</div>
    <div class="lab">依先進先出排序 Sorted FIFO</div>
@@ -198,14 +198,15 @@ const S=[
   act:['照做法煮；用餐後點「餐後回饋」','Cook from the steps; after the meal tap “Record leftovers”'],sys:['每道菜附質地做法、用量、蛋白質；蛋白質不足會建議採購。','Each dish has texture steps, amounts and protein; a protein gap shows what to buy.']},
  {zh:'剩食滑桿',en:'Leftover sliders',screen:tabs(2)+`<div class="sc">
    <b style="font-size:12px">每道菜剩多少？<br><small style="font-weight:400;color:var(--mut)">How much was left?</small></b>
-   ${[['清蒸虱目魚','Steamed milkfish',75,'720'],['燴高麗菜','Stewed cabbage',0,'0'],['地瓜泥','Mashed sweet potato',25,'50']].map(([z,e,p,w])=>`<div class="fb"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--scr)" stroke="var(--line)"/>${p?`<path d="M15 15L15 4A11 11 0 ${p>50?1:0} 1 ${(15+11*Math.sin(p/100*2*Math.PI)).toFixed(1)} ${(15-11*Math.cos(p/100*2*Math.PI)).toFixed(1)}Z" fill="${p>=50?'var(--red)':'var(--amber)'}"/>`:'<path d="M10 15l3 3 7-7" stroke="var(--green)" stroke-width="2.5" fill="none"/>'}</svg><div><b>${z}</b> <small style="color:var(--mut)">${e}</small><div class="sl"><b style="width:${p/0.75}%"></b><i style="left:${p/0.75}%"></i></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%+</span></div><div style="color:${p?'var(--red)':'var(--green)'};font-weight:800">NT$${w}</div></div></div>`).join('')}
+   ${[['清蒸虱目魚','Steamed milkfish',75,'720'],['燴高麗菜','Stewed cabbage',0,'0'],['地瓜泥','Mashed sweet potato',25,'50']].map(([z,e,p,w])=>`<div class="fb"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--scr)" stroke="var(--line)"/>${p?`<path d="M15 15L15 4A11 11 0 ${p>50?1:0} 1 ${(15+11*Math.sin(p/100*2*Math.PI)).toFixed(1)} ${(15-11*Math.cos(p/100*2*Math.PI)).toFixed(1)}Z" fill="${p>=50?'var(--red)':'var(--amber)'}"/>`:'<path d="M10 15l3 3 7-7" stroke="var(--green)" stroke-width="2.5" fill="none"/>'}</svg><div><b>${z}</b> <small style="color:var(--mut)">${e}</small><div class="sl"><b style="width:${p/0.75}%"></b><i style="left:${p/0.75}%"></i></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%+</span></div><div style="color:${p?'var(--red)':'var(--green)'};font-weight:800">NT$${w} <small style="font-weight:400;color:var(--mut)">${(3.2*(1-p/100)).toFixed(1)} kg 吃掉 eaten</small></div></div></div>`).join('')}
    <div class="btn hl">儲存今日紀錄<small>Save today’s record</small></div></div>`,
-  act:['每道菜滑動剩餘比例，按「儲存」','Slide the leftover amount for each dish, tap “Save”'],sys:['盤子圖示與浪費金額即時更新。','The plate icon and waste cost update as you slide.']},
+  act:['每道菜滑動剩餘比例，按「儲存」','Slide the leftover amount for each dish, tap “Save”'],sys:['即時顯示浪費金額與「煮了／吃掉／剩下幾公斤」；儲存後自動扣除庫存用量。','Waste cost and kg cooked / eaten / left update as you slide; saving takes the amounts off the stock.']},
  {zh:'剩食分析',en:'Leftover analysis',screen:tabs(2)+`<div class="sc">
    <b style="font-size:12px">剩食分析 <small style="font-weight:400;color:var(--mut)">Analysis</small></b>
    <div class="kp"><div><b style="color:var(--red)">NT$1,394</b>近 7 天浪費 Waste, 7 days</div><div><b>26%</b>平均剩食 Avg leftover</div></div>
+   <div class="lab">近 7 天重量 Weight, 7 days (估算 est.)</div><div class="rk">煮了 Cooked 52 kg<div style="width:100%;background:var(--brand)"></div>吃掉 Eaten 44.6 kg<div style="width:86%;background:var(--green)"></div>剩下 Left 7.4 kg<div style="width:14%;background:var(--red)"></div></div>
    <div class="lab">喜好度 Preference score</div>
-   <div class="rk">紅燒豬絞肉 Braised pork · 43<div style="width:43%;background:var(--red)"></div>清炒高麗菜 Sautéed cabbage · 65<div style="width:65%;background:var(--amber)"></div>地瓜粥 Sweet potato congee · 85<div style="width:85%;background:var(--green)"></div>清蒸虱目魚 Steamed milkfish · 85<div style="width:85%;background:var(--green)"></div></div>
+   <div class="rk">紅燒豬絞肉 Braised pork · 43<div style="width:43%;background:var(--red)"></div>清炒高麗菜 Sautéed cabbage · 65<div style="width:65%;background:var(--amber)"></div>清蒸虱目魚 Steamed milkfish · 85<div style="width:85%;background:var(--green)"></div></div>
    <div class="ok" style="color:var(--red);background:light-dark(#fde8e5,#3a1714)">常剩下 → 下次自動換做法<br><small style="font-weight:400">Often left → method changes next time</small></div></div>`,
   act:['下次配膳時回到步驟 4','Next meal: go back to step 4'],sys:['剩超過一半的菜，下次會改用別的做法（例如紅燒改清蒸）。','Dishes over half left get another method next time (e.g. braised → steamed).']},
 ];
@@ -220,11 +221,13 @@ document.getElementById('flow').innerHTML=S.map((s,i)=>`<div class="step"><div c
 
 const A=[
  ['A','讀不到日期','Date not readable',[['r','OCR 失敗','OCR fails'],['','顯示「請手動輸入」','“Please enter by hand”'],['','快速鈕 +1／+3／+7／+30 天','Quick buttons +1/+3/+7/+30 days'],['g','入庫','Added']]],
+ ['A2','辨識卡住或太慢','Reading is stuck or slow',[['','顯示進度 %','Progress % shown'],['r','25 秒沒進度，或按「取消」','No progress for 25 s, or Cancel'],['','提示手動輸入日期','Asks to type the date'],['g','入庫','Added']]],
  ['B','已過期食材','Expired item',[['r','黑色「已過期・請勿使用」','Black “Expired · Do not use”'],['','配膳時不能勾選','Cannot be chosen for a plan'],['','按「丟棄」','Tap “Discard”'],['g','從清單移除','Removed from list']]],
  ['C','使用生成式 AI','Using generative AI',[['','選「生成式 AI」並輸入金鑰','Choose AI and enter key'],['','載入中 30–60 秒','Loading 30–60 s'],['g','AI 菜單＋「請確認後再烹調」','AI menu + “check before cooking”']]],
  ['C2','AI 失敗','AI fails',[['r','網路或金鑰錯誤','Network or key error'],['','自動改用快速配膳','Falls back to Quick plan'],['g','仍有菜單，並顯示原因','Menu still shown, with the reason']]],
  ['D','蛋白質不足','Protein too low',[['r','紅色計量條','Red protein bar'],['','列出採購建議（雞蛋、豆腐、豆漿數量）','Shopping list (eggs, tofu, soy milk amounts)'],['g','補足後達標','Target met once bought']]],
  ['E','庫存不夠','Not enough stock',[['r','「鮮奶庫存不足：需要 9.6 kg，現有 2 kg」','“Milk short: need 9.6 kg, have 2 kg”'],['','減少人數或改選食材','Fewer servings or other items']]],
+ ['E2','以「包／盒」入庫','Stock entered in packs or boxes',[['','系統不知道一包幾公斤','App doesn’t know the weight'],['r','不會自動扣庫存','Stock isn’t subtracted automatically'],['g','用完時手動按「用完」','Tap “Used up” by hand']]],
  ['F','切換語言','Change language',[['','任何畫面右上角','Top right, any screen'],['','選主要語言＋對照語言','Main + second language'],['g','整頁即時改變，朗讀也換語言','Whole page switches, read-aloud too']]],
  ['G','點紅綠燈色塊','Tap a colour block',[['','例如點「黃燈」','e.g. tap “Yellow”'],['g','清單只顯示 3 天內到期的食材','List shows only items due within 3 days']]],
 ];
@@ -232,7 +235,7 @@ document.getElementById('alt').innerHTML=A.map(([k,z,e,c])=>`<div class="ar"><h3
 
 const M=[['效期紅綠燈','Expiry tracker',[['紅黃綠燈數量（可點選篩選）','Status counts (tap to filter)'],['拍照入庫表單','Snap-to-stock form'],['FIFO 庫存清單','FIFO stock list']]],
  ['AI 高齡配膳','AI meal planner',[['食材勾選、人數、IDDSI','Items, servings, IDDSI'],['快速／AI 模式','Quick / AI mode'],['雙語菜單與朗讀','Bilingual menu, read aloud']]],
- ['餐後回饋','Leftover feedback',[['每道菜剩食滑桿','Per-dish leftover slider'],['浪費金額','Waste cost'],['喜好度分析','Preference analysis']]],
+ ['餐後回饋','Leftover feedback',[['每道菜剩食滑桿','Per-dish leftover slider'],['浪費金額與重量估算','Waste cost & weight estimate'],['自動扣庫存','Automatic stock deduction'],['喜好度分析','Preference analysis']]],
  ['專案說明','About',[['背景與問題','Background & problem'],['解決方案','Solution'],['參考文獻','References']]]];
 document.getElementById('map').innerHTML=M.map(([z,e,l])=>`<div class="col"><h3>${z}<small>${e}</small></h3><ul>${l.map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('')}</ul></div>`).join('');
 
