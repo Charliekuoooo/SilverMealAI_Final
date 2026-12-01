@@ -125,7 +125,7 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);b
 .kpi b{display:block;font:800 30px/1.1 Manrope,sans-serif;white-space:nowrap}
 .kpi span{font-size:13px;color:var(--mut)}
 .rank{display:flex;flex-direction:column;gap:10px}
-.rk{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .rk .t{font-size:15px;grid-column:1/-1}
 .rk .tr{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
 .rk .tr i{display:block;height:100%;border-radius:7px}
@@ -308,6 +308,12 @@ fb_cost:['每份成本 (NT$)','Cost per serving (NT$)','Chi phí/suất (NT$)','
 fb_waste:['浪費金額','Waste cost','Chi phí lãng phí','Biaya terbuang','มูลค่าที่ทิ้ง','Halaga ng nasayang'],
 fb_save:['儲存今日紀錄','Save today’s record','Lưu bản ghi hôm nay','Simpan catatan hari ini','บันทึกวันนี้','I-save ang tala ngayon'],
 fb_saved:['已儲存，下次配膳會參考喜好度。','Saved. The next plan will use these scores.','Đã lưu, lần sau sẽ dùng điểm này.','Tersimpan, dipakai untuk menu berikutnya.','บันทึกแล้ว จะใช้คะแนนนี้ครั้งหน้า','Na-save; gagamitin sa susunod na plano.'],
+w_line:['煮了 {c} kg・吃掉 {e} kg・剩 {l} kg','Cooked {c} kg · eaten {e} kg · left {l} kg','Nấu {c} kg · ăn {e} kg · thừa {l} kg','Dimasak {c} kg · dimakan {e} kg · sisa {l} kg','ปรุง {c} กก. · กิน {e} กก. · เหลือ {l} กก.','Niluto {c} kg · kinain {e} kg · tira {l} kg'],
+fb_saved_stock:['已儲存，庫存已自動扣除用量。','Saved. The amounts used were taken off the stock.','Đã lưu, kho đã tự trừ lượng dùng.','Tersimpan, stok otomatis dikurangi.','บันทึกแล้ว ตัดสต็อกตามที่ใช้อัตโนมัติ','Na-save; awtomatikong ibinawas sa stock.'],
+dash_kg:['近 7 天重量（估算）','Weight, last 7 days (estimate)','Khối lượng 7 ngày (ước tính)','Berat 7 hari (perkiraan)','น้ำหนัก 7 วัน (ประมาณ)','Timbang, 7 araw (tantiya)'],
+k_cooked:['煮了','Cooked','Đã nấu','Dimasak','ปรุง','Niluto'],
+k_eaten:['吃掉','Eaten','Đã ăn','Dimakan','กิน','Kinain'],
+k_left:['剩下','Left over','Thừa','Sisa','เหลือ','Tira'],
 fb_none:['還沒有要記錄的菜。先產生菜單，或在下方手動新增菜名。','No dishes to record yet. Create a menu, or add a dish below.','Chưa có món. Hãy tạo thực đơn hoặc thêm món bên dưới.','Belum ada menu. Buat menu atau tambah di bawah.','ยังไม่มีเมนู สร้างเมนูหรือเพิ่มด้านล่าง','Wala pang ulam. Gumawa ng menu o magdagdag sa ibaba.'],
 fb_add_dish:['新增菜名','Add a dish','Thêm món','Tambah menu','เพิ่มเมนู','Magdagdag ng ulam'],
 fb_dish_ph:['例如：番茄豆腐','e.g. Tomato tofu','vd: Đậu phụ sốt cà','mis. Tahu tomat','เช่น เต้าหู้มะเขือเทศ','hal. Tokwa na may kamatis'],
@@ -406,7 +412,7 @@ function sample(){
   const inv=[['milk',2,'L',0,'buy'],['tofu',3,'kg',-1,'donate'],['sweetpotato',20,'kg',2,'donate'],['cabbage',6,'kg',1,'buy'],['milkfish',4,'kg',3,'buy'],['pumpkin',5,'kg',2,'donate'],['banana',4,'kg',1,'donate'],['egg',60,'pcs',12,'buy'],['rice',25,'kg',90,'donate'],['oats',3,'kg',150,'buy'],['spleaf',3,'kg',4,'buy']]
     .map(([c,q,u,d,s],i)=>({id:uid(),cid:c,name:'',cat:CATBY[c].cat,qty:q,unit:u,exp:addDays(d),src:s,added:addDays(-i)}));
   const recs=[];
-  const mk=(tpl,c,pct,dago,cost)=>{const lab=CATBY[c].names;recs.push({date:addDays(-dago),key:tpl+':'+c,names:tname(tpl,lab),servings:40,cost,pct})};
+  const mk=(tpl,c,pct,dago,cost)=>{const lab=CATBY[c].names;recs.push({date:addDays(-dago),key:tpl+':'+c,names:tname(tpl,lab),servings:40,cost,pct,kg:({congee:1.6,braise:3.2,steam:3.2,vfry:4,vstew:4,fsoft:3.2})[tpl]})};
   mk('congee','sweetpotato',10,1,8);mk('braise','pork',60,1,22);mk('vfry','cabbage',35,1,6);mk('fsoft','banana',5,1,5);
   mk('steam','milkfish',15,3,28);mk('vstew','pumpkin',10,3,6);mk('braise','pork',55,5,22);mk('congee','sweetpotato',20,5,8);
   return {v:1,sample:true,view:'inventory',filter:'all',lang:{p:'zh',s:'en'},inv,records:recs,menu:null,fb:null,planSel:null,servings:40,tex:'6',mode:'local',apiKey:''};
@@ -723,7 +729,7 @@ function renderFeedback(){
     <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%+</span></div>
     <div class="fbnums"><label>${esc(plain('fb_servings'))}<input type="number" min="1" value="${d.servings}" data-act="fbnum" data-f="servings" data-i="${i}"></label>
      <label>${esc(plain('fb_cost'))}<input type="number" min="0" step="1" value="${Math.round(d.cost)}" data-act="fbnum" data-f="cost" data-i="${i}"></label>
-     <div><span class="msg">${t('fb_waste','','row')}</span><div class="waste" id="w${i}" style="color:${w>0?'var(--red)':'var(--green)'}">${money(w)}</div></div></div></div></div>`}).join(''):`<div class="empty">${t('fb_none')}</div>`;
+     <div><span class="msg">${t('fb_waste','','row')}</span><div class="waste" id="w${i}" style="color:${w>0?'var(--red)':'var(--green)'}">${money(w)}</div></div></div>${d.kgPer?`<div class="msg" id="kg${i}" style="margin-top:6px">${wline(d)}</div>`:''}</div></div>`}).join(''):`<div class="empty">${t('fb_none')}</div>`;
   const tot=fb?fb.dishes.reduce((a,d)=>a+d.cost*d.servings*LV[d.lv]/100,0):0;
   return `<div class="wrap"><div class="grid2 fbgrid">
    <section>
@@ -746,13 +752,21 @@ function renderDash(){
    <div class="kpis"><div class="kpi"><b style="color:var(--red)">${money(week)}</b><span>${t('dash_week','','row')}</span></div>
     <div class="kpi"><b>${avg.toFixed(0)}%</b><span>${t('dash_avg','','row')}</span></div>
     <div class="kpi"><b>${R.length}</b><span>${t('dash_meals','','row')}</span></div></div>
+   ${kgBlock(R.filter(r=>r.date>=wk&&r.kg))}
    <h3 style="font-size:16px">${t('dash_rank')}</h3>
    <div class="rank">${st.map(x=>{const sc=Math.round(100-x.avg);const c=x.avg>=50?'var(--red)':x.avg>=25?'var(--amber)':'var(--green)';return `<div class="rk"><div class="t">${bi(x.names,'row')} <span class="msg">· ${esc(pick(obj('times',{n:x.n}),P()))}</span></div>
      <div class="tr"><i style="width:${sc}%;background:${c}"></i></div><div class="v">${sc}</div>
      <div class="adv msg">${x.avg>=50?t('advice_low','','row'):x.avg<20?t('advice_ok','','row'):''}</div></div>`}).join('')}</div>`;
 }
+function wline(d){const c=d.kgPer*d.servings,l=c*LV[d.lv]/100;return bi(obj('w_line',{c:c.toFixed(1),e:(c-l).toFixed(1),l:l.toFixed(1)}),'row')}
+function kgBlock(R){
+  if(!R.length)return '';
+  const c=R.reduce((a,r)=>a+r.kg,0),l=R.reduce((a,r)=>a+r.kg*r.pct/100,0),e=c-l;
+  const rows=[['k_cooked',c,'var(--brand)'],['k_eaten',e,'var(--green)'],['k_left',l,'var(--red)']];
+  return `<h3 style="font-size:16px">${t('dash_kg')}</h3><div class="rank" style="margin-bottom:18px">${rows.map(([k,v,col])=>`<div class="rk"><div class="t">${t(k,'','row')}</div><div class="tr"><i style="width:${(v/c*100).toFixed(0)}%;background:${col}"></i></div><div class="v" style="width:4.5em;white-space:nowrap">${v.toFixed(1)} kg</div></div>`).join('')}</div>`;
+}
 function updateFbRow(i){
-  const d=S.fb.dishes[i];const w=d.cost*d.servings*LV[d.lv]/100;
+  const d=S.fb.dishes[i];const ke=document.getElementById('kg'+i);if(ke)ke.innerHTML=wline(d);const w=d.cost*d.servings*LV[d.lv]/100;
   document.getElementById('pl'+i).innerHTML=plate(LV[d.lv]);
   const el=document.getElementById('w'+i);el.textContent=money(w);el.style.color=w>0?'var(--red)':'var(--green)';
   const tot=S.fb.dishes.reduce((a,d)=>a+d.cost*d.servings*LV[d.lv]/100,0);
@@ -806,9 +820,11 @@ document.addEventListener('click',e=>{
   else if(a==='sample'){S={...sample(),lang:S.lang};save();render()}
   else if(a==='plan')doPlan();
   else if(a==='speak')speak(+b.dataset.i);
-  else if(a==='tofb'){const m=S.menu;S.fb={date:addDays(0),dishes:m.dishes.map(d=>({key:d.key,names:d.names,servings:m.servings,cost:Math.max(1,Math.round(d.cost)),lv:0}))};save();go('feedback')}
+  else if(a==='tofb'){const m=S.menu;S.fb={date:addDays(0),dishes:m.dishes.map(d=>({key:d.key,names:d.names,servings:m.servings,cost:Math.max(1,Math.round(d.cost)),lv:0,kgPer:d.ings.reduce((a,i)=>a+(i.g||0),0)/1000,uses:d.ings.filter(i=>i.inv&&i.g).map(i=>({id:i.inv.id,kgPer:i.g/1000}))}))};save();go('feedback')}
   else if(a==='fbdel'){S.fb.dishes.splice(+b.dataset.i,1);save();render()}
-  else if(a==='fbsave'){S.fb.dishes.forEach(d=>S.records.push({date:addDays(0),key:d.key,names:d.names,servings:d.servings,cost:d.cost,pct:LV[d.lv]}));S.fb=null;save();toast('fb_saved');render()}
+  else if(a==='fbsave'){let ded=false;S.fb.dishes.forEach(d=>{S.records.push({date:addDays(0),key:d.key,names:d.names,servings:d.servings,cost:d.cost,pct:LV[d.lv],kg:d.kgPer?d.kgPer*d.servings:null});
+    (d.uses||[]).forEach(u=>{const it=S.inv.find(i=>i.id===u.id);if(!it)return;const kg=u.kgPer*d.servings;const f={kg:1,L:1,g:1000}[it.unit];if(!f)return;it.qty=Math.round((it.qty-kg*f)*10)/10;ded=true;if(it.qty<=0)S.inv=S.inv.filter(i=>i!==it)})});
+    S.fb=null;S.planSel=null;save();toast(ded?'fb_saved_stock':'fb_saved');render();window.scrollTo(0,0)}
 });
 document.addEventListener('change',e=>{
   const el=e.target;
@@ -832,7 +848,7 @@ document.addEventListener('submit',e=>{
 });
 const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
 window.addEventListener('hashchange',fromHash);
-fromHash();render();
+fromHash();render();save();
 window.SilverMeal={findExpiry,planLocal};
 }
 </script>
