@@ -165,9 +165,9 @@ const row=(c,zh,en,when,col)=>`<div class="row"><i style="background:var(--${c})
 const S=[
  {zh:'開啟 App：效期紅綠燈',en:'Open app: expiry board',screen:tabs(0)+`<div class="sc">
    <div class="g2"><div class="kd"><b>1</b>已過期 Expired</div><div class="kr"><b>1</b>紅燈 Today</div><div class="ky"><b>5</b>黃燈 ≤3 days</div><div class="kg"><b>4</b>綠燈 Safe</div></div>
-   <div class="snapbox hl">📷 拍照辨識效期<br><small style="font-weight:400">Snap label to read date</small></div>
+   <div class="snapbox">拍照辨識效期 <small style="font-weight:400">Snap label</small><div style="display:flex;gap:4px;margin-top:5px"><span class="btn hl" style="flex:1">拍照<small>Take photo</small></span><span class="btn ghost hl" style="flex:1">上傳照片<small>Upload</small></span></div></div>
    ${row('dead','板豆腐','Tofu','過期 1 天','red')}${row('red','鮮奶','Milk','今天到期')}${row('amber','香蕉','Banana','剩 1 天','amber')}</div>`,
-  act:['點「拍照辨識效期」','Tap “Snap label”'],sys:['一打開就看到紅黃綠燈數量，知道今天要先處理什麼。','The counts show at once what must be used today.']},
+  act:['點「拍照」，或「上傳照片」從相簿選','Tap “Take a photo”, or “Upload a photo” to pick from the gallery'],sys:['一打開就看到紅黃綠燈數量，知道今天要先處理什麼。','The counts show at once what must be used today.']},
  {zh:'拍照＋OCR 讀取日期',en:'Photo + OCR reads the date',screen:tabs(0)+`<div class="sc">
    <div class="cam"><div class="lbl">品名 地瓜<b>有效日期 2026.12.05</b>製造 2026.11.20</div><div class="frame"></div></div>
    <div class="ok">✓ 找到有效日期 2026-12-05<br><small style="font-weight:400">Expiry date found</small></div>

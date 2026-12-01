@@ -15,8 +15,8 @@ Opens on phones, tablets and computers. No install, no sign-in. Scan a QR code t
 
 **五分鐘試用路線 A five-minute tour**
 
-1. **效期紅綠燈 Expiry tracker**：已經有範例庫存。點紅、黃、綠色塊篩選；拍一張食品標籤（或任何印有日期的東西）試試 OCR。
-   Sample stock is already loaded. Tap a colour block to filter; snap a food label (or anything with a printed date) to try OCR.
+1. **效期紅綠燈 Expiry tracker**：已經有範例庫存。點紅、黃、綠色塊篩選；拍照或上傳一張食品標籤（或任何印有日期的東西）試試 OCR。
+   Sample stock is already loaded. Tap a colour block to filter; take or upload a photo of a food label (or anything with a printed date) to try OCR.
 2. **AI 高齡配膳 AI meal planner**：紅燈、黃燈食材已勾好，選質地等級，按「產生菜單 Create menu」。
    Red and yellow items are pre-ticked. Choose a texture level and tap "Create menu".
 3. **餐後回饋 Leftover feedback**：按「餐後回饋：記錄剩食」，拉動滑桿，看浪費金額和重量即時變化，再按「儲存」。

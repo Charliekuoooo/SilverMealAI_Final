@@ -66,9 +66,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srg
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.snap{display:flex;gap:14px;align-items:center;border:2px dashed var(--brand);border-radius:14px;padding:16px;cursor:pointer;margin-bottom:12px;background:var(--bg)}
+.snap{display:flex;gap:14px;align-items:center;border:2px dashed var(--brand);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--bg)}
 .snap svg{flex:none}
-.snap:hover{background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+.snapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.snapbtns .btn{cursor:pointer}
+.droptip{display:block;margin-top:6px}
+.snap.drag{background:color-mix(in srgb,var(--brand) 14%,var(--bg));border-style:solid}
+@media(hover:none){.droptip{display:none}}
 .preview{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .preview img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .msg{font-size:14px;color:var(--mut)}
@@ -191,7 +195,10 @@ st_yellow:['黃燈・3 天內','Yellow · Within 3 days','Vàng · Trong 3 ngày
 st_green:['綠燈・安全','Green · Safe','Xanh · An toàn','Hijau · Aman','เขียว · ปลอดภัย','Berde · Ligtas'],
 inv_add:['新增入庫','Add stock','Nhập kho','Tambah stok','เพิ่มของเข้าคลัง','Magdagdag ng stock'],
 snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để đọc hạn dùng','Foto label untuk membaca tanggal','ถ่ายฉลากเพื่ออ่านวันที่','Kunan ang label para mabasa ang petsa'],
-snap_hint:['拍下食品標籤，自動讀取有效日期，辨識後請再確認一次。','Photograph the food label and the date is read automatically. Please double-check it.','Chụp nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto label makanan, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan ang label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
+snap_hint:['拍照或上傳食品標籤照片，自動讀取有效日期，辨識後請再確認一次。','Take or upload a photo of the food label and the date is read automatically. Please double-check it.','Chụp hoặc tải ảnh nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto atau unggah gambar label, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายหรืออัปโหลดรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan o i-upload ang larawan ng label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
+snap_cam:['拍照','Take a photo','Chụp ảnh','Ambil foto','ถ่ายรูป','Kumuha ng litrato'],
+snap_pick:['上傳照片','Upload a photo','Tải ảnh lên','Unggah foto','อัปโหลดรูป','Mag-upload ng litrato'],
+snap_drop:['也可以把照片拖曳到這裡','You can also drag a photo here','Hoặc kéo ảnh vào đây','Atau seret foto ke sini','หรือลากรูปมาวางที่นี่','O i-drag ang litrato dito'],
 ocr_running:['辨識中…第一次需要下載辨識模型','Reading… the first time downloads the reader','Đang đọc… lần đầu cần tải mô hình','Membaca… pertama kali perlu mengunduh model','กำลังอ่าน… ครั้งแรกต้องดาวน์โหลดโมเดล','Binabasa… unang beses ay magda-download'],
 ocr_dl:['載入辨識模型','Loading the reader','Đang tải trình đọc','Memuat pembaca','กำลังโหลดตัวอ่าน','Nilo-load ang reader'],
 ocr_read:['辨識文字','Reading text','Đang đọc chữ','Membaca teks','กำลังอ่านข้อความ','Binabasa ang teksto'],
@@ -469,11 +476,17 @@ function renderInventory(){
   <div class="wrap"><div class="grid2">
    <form id="addForm" class="panel" autocomplete="off">
     <h2>${t('inv_add')}</h2>
-    <label class="snap" for="snapFile">
+    <div class="snap" id="snapBox">
       <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="32" rx="7" fill="var(--brand)"/><rect x="17" y="7" width="18" height="8" rx="3" fill="var(--brand)"/><circle cx="26" cy="28" r="10" fill="var(--bg)"/><circle cx="26" cy="28" r="6" fill="var(--brand)"/><circle cx="40" cy="19" r="2" fill="var(--bg)"/></svg>
-      <span><b>${t('snap')}</b><br><span class="msg">${t('snap_hint')}</span></span>
-    </label>
+      <div><b>${t('snap')}</b><br><span class="msg">${t('snap_hint')}</span>
+        <div class="snapbtns">
+          <label class="btn sm" for="snapFile"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6l1.5-3h5L16 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t('snap_cam','','row')}</label>
+          <label class="btn ghost sm" for="pickFile"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t('snap_pick','','row')}</label>
+        </div>
+        <span class="msg droptip">${t('snap_drop','','row')}</span></div>
+    </div>
     <input type="file" id="snapFile" accept="image/*" capture="environment" class="hidden">
+    <input type="file" id="pickFile" accept="image/*" class="hidden">
     <div id="ocrBox" class="preview hidden"><img id="ocrImg" alt=""><div id="ocrMsg" class="msg"></div></div>
     <div class="field"><span>${t('f_pick')}</span><select id="fCid"><option value="">${esc(plain('choose'))}</option>${catOpts}</select></div>
     <div class="field"><span>${t('f_custom')}</span><input id="fName" maxlength="40"></div>
@@ -864,7 +877,7 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='langP'){S.lang.p=el.value;save();render()}
   else if(el.id==='langS'){S.lang.s=el.value;save();render()}
-  else if(el.id==='snapFile'&&el.files[0])runOCR(el.files[0]);
+  else if((el.id==='snapFile'||el.id==='pickFile')&&el.files[0]){runOCR(el.files[0]);el.value=''}
   else if(el.dataset.act==='sel'){const s=new Set(S.planSel);el.checked?s.add(el.value):s.delete(el.value);S.planSel=[...s];save()}
   else if(el.name==='pMode'){S.mode=el.value;save();document.getElementById('keyWrap').classList.toggle('hidden',el.value!=='ai')}
   else if(el.name==='pTex'){S.tex=el.value;save()}
@@ -880,6 +893,9 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='addForm')addItem(e);
   else if(e.target.id==='addDish'){e.preventDefault();const v=document.getElementById('dishName').value.trim();if(!v)return;S.fb=S.fb||{date:addDays(0),dishes:[]};S.fb.dishes.push({key:'custom:'+v,names:all(v),servings:S.servings||40,cost:20,lv:0});save();render()}
 });
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box){e.preventDefault();box.classList.add('drag')}}));
+document.addEventListener('dragleave',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box&&!box.contains(e.relatedTarget))box.classList.remove('drag')});
+document.addEventListener('drop',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(!box)return;e.preventDefault();box.classList.remove('drag');const f=[...(e.dataTransfer.files||[])].find(x=>x.type.startsWith('image/'));if(f)runOCR(f)});
 const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
 window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
