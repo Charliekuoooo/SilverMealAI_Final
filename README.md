@@ -3,6 +3,30 @@
 社區共餐與長照機構的 AI 效期監控與高齡配膳網頁系統（純軟體、不需額外硬體）。
 AI-powered food expiration tracking & senior meal planning web app for community meal centers and long-term care facilities (software only, no extra hardware).
 
+## 立即試用 Try it now
+
+| 網頁 App（模擬器 simulator） | UI 流程 UI flow |
+|---|---|
+| **[keziasarahhhh.github.io/SilverMealAI_Final](https://keziasarahhhh.github.io/SilverMealAI_Final/)** | **[docs/ui-flow.html](https://keziasarahhhh.github.io/SilverMealAI_Final/docs/ui-flow.html)** |
+| <img src="docs/qr-app.png" width="180" alt="QR code for the app"> | <img src="docs/qr-ui-flow.png" width="180" alt="QR code for the UI flow"> |
+
+手機、平板、電腦都能直接開啟，不用安裝也不用登入。掃 QR code 就能在手機上試用。
+Opens on phones, tablets and computers. No install, no sign-in. Scan a QR code to try it on a phone.
+
+**五分鐘試用路線 A five-minute tour**
+
+1. **效期紅綠燈 Expiry tracker**：已經有範例庫存。點紅、黃、綠色塊篩選；拍一張食品標籤（或任何印有日期的東西）試試 OCR。
+   Sample stock is already loaded. Tap a colour block to filter; snap a food label (or anything with a printed date) to try OCR.
+2. **AI 高齡配膳 AI meal planner**：紅燈、黃燈食材已勾好，選質地等級，按「產生菜單 Create menu」。
+   Red and yellow items are pre-ticked. Choose a texture level and tap "Create menu".
+3. **餐後回饋 Leftover feedback**：按「餐後回饋：記錄剩食」，拉動滑桿，看浪費金額和重量即時變化，再按「儲存」。
+   Tap "Record leftovers", move the sliders to see waste cost and weight change, then tap "Save".
+4. 右上角換語言，例如「Tiếng Việt＋繁體中文」，看外籍廚工會看到的畫面。
+   Switch languages at the top right, e.g. Vietnamese + Chinese, to see what a migrant cook would see.
+
+資料只存在你自己的瀏覽器，不會影響別人。想從頭開始，到「效期紅綠燈」按「清除全部資料」或「重新載入範例」。
+Data stays in your own browser and doesn't affect anyone else. To start over, use "Clear all data" or "Reload sample" in the expiry tracker.
+
 ## 功能 Features
 
 | 功能 Feature | 說明 Description |
