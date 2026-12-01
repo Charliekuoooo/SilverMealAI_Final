@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SilverMeal AI 銀膳智庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen tool, warm and very legible for volunteer and migrant cooks
+   IDEA the fridge door traffic-light board + a plated meal ticket on the pass
+   PICTURE the four-field expiry board (expired / red / yellow / green) running edge to edge
+   COLOUR white ground, deep leaf-green ink and brand, traffic red/amber/green as working colours
+   TYPE Manrope 800 for latin display + Noto Sans TC / Noto Sans Thai for text
+   LAYOUT laptop: board band, then form (left) beside FIFO list (right); phone: board, form, list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14221a,#e7efe9);--mut:light-dark(#5a6b61,#9db0a4);
+--panel:light-dark(#f3f7f4,#17221b);--line:light-dark(#d6e2da,#2a3a30);--brand:light-dark(#17693f,#5cc48a);--brand-ink:light-dark(#ffffff,#08140d);
+--red:light-dark(#d4372a,#ff6b5c);--amber:light-dark(#e9a90f,#f5c443);--green:light-dark(#2b9a57,#4cc47c);--dead:light-dark(#4a1712,#3a1210);
+--redbg:light-dark(#fde8e5,#3a1714);--amberbg:light-dark(#fff4d6,#3a2f10);--greenbg:light-dark(#e3f5ea,#13301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
+.logo{font:800 22px/1.1 Manrope,"Noto Sans TC",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo small{display:block;font:500 13px/1.3 "Noto Sans TC",sans-serif;letter-spacing:0;opacity:.85}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.langs label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.langs select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:0;background:var(--bg);color:var(--ink);min-height:38px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav button{flex:1 0 auto;border:0;background:transparent;color:inherit;font:inherit;padding:10px 14px 12px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.85;text-align:left}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+nav button:hover{opacity:1}
+.bi{display:inline-flex;flex-direction:column;line-height:1.25;vertical-align:middle}
+.bi .s{font-size:.78em;opacity:.72;font-weight:400}
+.bi.row{flex-direction:row;flex-wrap:wrap;gap:0 .5em;align-items:baseline}
+h1,h2,h3{font-family:Manrope,"Noto Sans TC","Noto Sans Thai",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:19px;font-weight:700}
+main{padding-block:0 64px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell{padding:22px max(2vw,14px) 20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;border:0;font:inherit;text-align:left;cursor:pointer}
+.cell b{font:800 clamp(44px,7vw,76px)/1 Manrope,sans-serif;letter-spacing:-.03em}
+.cell.dead{background:var(--dead)}.cell.red{background:var(--red)}.cell.yellow{background:var(--amber);color:#2a1d00}.cell.green{background:var(--green)}
+.cell[aria-pressed=true]{box-shadow:inset 0 -6px 0 rgba(0,0,0,.35)}
+.grid2{display:grid;gap:24px;margin-top:28px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,400px) minmax(0,1fr)}.grid2.wide{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>span{font-weight:700;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.sm{min-height:38px;padding:4px 10px;font-size:14px}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.snap{display:flex;gap:14px;align-items:center;border:2px dashed var(--brand);border-radius:14px;padding:16px;cursor:pointer;margin-bottom:12px;background:var(--bg)}
+.snap svg{flex:none}
+.snap:hover{background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+.preview{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.preview img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.msg{font-size:14px;color:var(--mut)}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item .bar{align-self:stretch;border-radius:6px}
+.item.expired .bar{background:var(--dead)}.item.red .bar{background:var(--red)}.item.yellow .bar{background:var(--amber)}.item.green .bar{background:var(--green)}
+.item .nm{font-weight:700;font-size:17px}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.when{font-weight:700;white-space:nowrap}
+.item.expired .when,.item.red .when{color:var(--red)}.item.yellow .when{color:light-dark(#8a5a00,var(--amber))}.item.green .when{color:var(--green)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note{font-size:14px;color:var(--mut);margin:-4px 0 12px}
+.sample{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--amberbg);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:12px}
+.pick{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto;margin-bottom:14px}
+.pick label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.pick input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--brand)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.red{background:var(--red)}.dot.yellow{background:var(--amber)}.dot.green{background:var(--green)}.dot.expired{background:var(--dead)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px}
+.seg label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg);font-size:15px}
+.seg input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--brand)}
+.seg label:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--bg))}
+.meter{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.mtrack{position:relative;height:26px;background:var(--panel);border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.mfill{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--brand)}
+.mtarget{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.big{font:800 clamp(34px,5vw,48px)/1 Manrope,sans-serif;letter-spacing:-.03em}
+.warn{background:var(--redbg);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.okb{background:var(--greenbg);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.dishes{display:grid;gap:14px}
+@media(min-width:1100px){.dishes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dish{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dish .course{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;border-radius:6px;padding:2px 8px;font-weight:700}
+.dish h3{font-size:22px;margin:6px 0 0}
+.dish ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.dish .tip{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:15px}
+.dish .foot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);align-items:center}
+.dish .flag{color:var(--red);font-weight:700}
+.fbrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fbrow .nm{font-weight:700;font-size:18px}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);background:transparent}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--mut);margin-top:-6px}
+.ticks span:nth-child(2),.ticks span:nth-child(3){text-align:center}.ticks span:last-child{text-align:right}
+.fbnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin-top:8px;align-items:end}
+.fbnums label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.fbnums input{min-height:40px;padding:6px 8px}
+.waste{font:800 22px Manrope,sans-serif;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font:800 30px/1.1 Manrope,sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center}
+.rk .t{font-size:15px;grid-column:1/-1}
+.rk .tr{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.rk .tr i{display:block;height:100%;border-radius:7px}
+.rk .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.rk .adv{grid-column:1/-1;font-size:13px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 28px}
+.st{padding:18px 16px;color:#fff;position:relative;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.st svg{width:44px;height:44px}
+.st:nth-child(1){background:var(--brand)}.st:nth-child(2){background:var(--red)}.st:nth-child(3){background:var(--amber);color:#2a1d00}.st:nth-child(4){background:var(--green)}
+.st b{font-size:17px}
+@media(min-width:900px){.grid2.fbgrid{grid-template-columns:minmax(0,1fr) minmax(0,420px)}}
+.aboutgrid{display:grid;gap:20px}
+@media(min-width:900px){.aboutgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.prob{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin-bottom:14px}
+.feat{border-left:4px solid var(--green);padding:4px 0 4px 14px;margin-bottom:14px}
+.refs{font-size:14px;color:var(--mut);padding-left:1.2em}
+.refs li{margin-bottom:6px}
+.p{display:block}.s{display:block;color:var(--mut);font-size:.92em;margin-top:2px}
+.bi .s{display:inline;margin:0}
+.bi.row .s,.bi .s{color:inherit}
+.para .s{margin-top:6px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:50;font-size:15px;max-width:90vw}
+.spin{width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:112px}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:8px minmax(0,1fr)}.item .acts{grid-column:2;justify-content:flex-start}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="currentColor" opacity=".18"/><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12.5" cy="17" r="2.6" fill="#ff6b5c"/><circle cx="17" cy="13" r="2.6" fill="#f5c443"/><circle cx="21.5" cy="17" r="2.6" fill="#7ee0a4"/></svg>
+      <div>SilverMeal AI 銀膳智庫<small id="sub"></small></div>
+    </div>
+    <div class="langs">
+      <label><span id="lblP"></span><select id="langP"></select></label>
+      <label><span id="lblS"></span><select id="langS"></select></label>
+    </div>
+  </div>
+  <div class="wrap"><nav id="nav"></nav></div>
+</header>
+<main id="main"></main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+{
+/* ---------------- languages ---------------- */
+const LANGS={zh:{label:'繁體中文',speech:'zh-TW',html:'zh-Hant'},en:{label:'English',speech:'en-US',html:'en'},vi:{label:'Tiếng Việt',speech:'vi-VN',html:'vi'},id:{label:'Bahasa Indonesia',speech:'id-ID',html:'id'},th:{label:'ภาษาไทย',speech:'th-TH',html:'th'},tl:{label:'Filipino',speech:'fil-PH',html:'fil'}};
+const LK=Object.keys(LANGS);
+const D={
+app_sub:['社區共餐與長照機構的效期監控與高齡配膳','Expiry tracking & senior meal planning for community kitchens','Theo dõi hạn dùng & thực đơn cho người cao tuổi','Pelacakan kedaluwarsa & menu lansia','ติดตามวันหมดอายุและวางเมนูผู้สูงอายุ','Pagsubaybay ng expiry at menu ng nakatatanda'],
+lang_primary:['主要語言','Main language','Ngôn ngữ chính','Bahasa utama','ภาษาหลัก','Pangunahing wika'],
+lang_second:['對照語言','Second language','Ngôn ngữ đối chiếu','Bahasa kedua','ภาษาที่สอง','Pangalawang wika'],
+lang_none:['不顯示','None','Không','Tidak ada','ไม่แสดง','Wala'],
+tab_inv:['效期紅綠燈','Expiry tracker','Hạn sử dụng','Kedaluwarsa','วันหมดอายุ','Expiry tracker'],
+tab_plan:['AI 高齡配膳','AI meal planner','Lên thực đơn AI','Perencana menu AI','วางแผนอาหาร AI','AI meal planner'],
+tab_fb:['餐後回饋','Leftover feedback','Phản hồi sau bữa ăn','Umpan balik sisa','บันทึกอาหารเหลือ','Feedback sa tira'],
+tab_about:['專案說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol dito'],
+st_expired:['已過期・請勿使用','Expired · Do not use','Đã hết hạn · Không dùng','Kedaluwarsa · Jangan dipakai','หมดอายุ · ห้ามใช้','Expired · Huwag gamitin'],
+st_red:['紅燈・今日到期','Red · Expires today','Đỏ · Hết hạn hôm nay','Merah · Habis hari ini','แดง · หมดอายุวันนี้','Pula · Expire ngayon'],
+st_yellow:['黃燈・3 天內','Yellow · Within 3 days','Vàng · Trong 3 ngày','Kuning · Dalam 3 hari','เหลือง · ภายใน 3 วัน','Dilaw · Sa loob ng 3 araw'],
+st_green:['綠燈・安全','Green · Safe','Xanh · An toàn','Hijau · Aman','เขียว · ปลอดภัย','Berde · Ligtas'],
+inv_add:['新增入庫','Add stock','Nhập kho','Tambah stok','เพิ่มของเข้าคลัง','Magdagdag ng stock'],
+snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để đọc hạn dùng','Foto label untuk membaca tanggal','ถ่ายฉลากเพื่ออ่านวันที่','Kunan ang label para mabasa ang petsa'],
+snap_hint:['拍下食品標籤，自動讀取有效日期，辨識後請再確認一次。','Photograph the food label and the date is read automatically. Please double-check it.','Chụp nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto label makanan, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan ang label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
+ocr_running:['辨識中…第一次需要下載辨識模型','Reading… the first time downloads the reader','Đang đọc… lần đầu cần tải mô hình','Membaca… pertama kali perlu mengunduh model','กำลังอ่าน… ครั้งแรกต้องดาวน์โหลดโมเดล','Binabasa… unang beses ay magda-download'],
+ocr_found:['找到有效日期，已填入下方：','Expiry date found and filled in:','Đã tìm thấy hạn dùng:','Tanggal ditemukan:','พบวันหมดอายุ:','Nakita ang petsa:'],
+ocr_none:['讀不到日期，請手動輸入。','No date found. Please enter it by hand.','Không đọc được ngày, vui lòng nhập tay.','Tanggal tidak terbaca, isi manual.','อ่านวันที่ไม่ได้ กรุณากรอกเอง','Walang nabasang petsa, i-type na lang.'],
+ocr_fail:['無法載入辨識功能（可能離線），請手動輸入。','The reader could not load (maybe offline). Please enter the date by hand.','Không tải được trình đọc (có thể mất mạng), vui lòng nhập tay.','Pembaca gagal dimuat (mungkin offline), isi manual.','โหลดตัวอ่านไม่ได้ (อาจออฟไลน์) กรุณากรอกเอง','Hindi ma-load ang reader (offline?), i-type na lang.'],
+f_pick:['常用食材','Common ingredient','Nguyên liệu thường dùng','Bahan umum','วัตถุดิบที่ใช้บ่อย','Karaniwang sangkap'],
+f_custom:['或輸入其他品名','Or type another item','Hoặc nhập tên khác','Atau ketik nama lain','หรือพิมพ์ชื่ออื่น','O mag-type ng ibang item'],
+f_cat:['類別','Category','Loại','Kategori','ประเภท','Kategorya'],
+f_qty:['數量','Quantity','Số lượng','Jumlah','จำนวน','Dami'],
+f_unit:['單位','Unit','Đơn vị','Satuan','หน่วย','Yunit'],
+f_expiry:['有效日期','Expiry date','Hạn sử dụng','Tanggal kedaluwarsa','วันหมดอายุ','Petsa ng expiry'],
+f_source:['來源','Source','Nguồn','Sumber','แหล่งที่มา','Pinagmulan'],
+src_buy:['採購','Purchased','Mua','Dibeli','ซื้อ','Binili'],
+src_donate:['愛心捐贈','Donated','Quyên góp','Donasi','บริจาค','Donasyon'],
+choose:['請選擇','Choose…','Chọn…','Pilih…','เลือก…','Pumili…'],
+btn_save:['入庫','Add to stock','Nhập kho','Simpan','บันทึก','Idagdag'],
+btn_used:['用完','Used up','Đã dùng hết','Habis','ใช้หมด','Naubos'],
+btn_discard:['丟棄','Discard','Bỏ đi','Buang','ทิ้ง','Itapon'],
+need_name:['請選擇或輸入品項','Choose or type an item','Chọn hoặc nhập mặt hàng','Pilih atau ketik barang','เลือกหรือพิมพ์รายการ','Pumili o mag-type ng item'],
+need_date:['請填有效日期','Enter the expiry date','Nhập hạn sử dụng','Isi tanggal kedaluwarsa','กรอกวันหมดอายุ','Ilagay ang petsa ng expiry'],
+added:['已入庫','Added to stock','Đã nhập kho','Ditambahkan','เพิ่มแล้ว','Naidagdag'],
+stock_t:['庫存清單','Stock list','Danh sách kho','Daftar stok','รายการในคลัง','Listahan ng stock'],
+fifo_note:['依先進先出 (FIFO) 排序，最上面的最先使用。','Sorted First-In, First-Out (FIFO): use the top items first.','Sắp xếp FIFO: dùng món ở trên trước.','Urutan FIFO: pakai yang paling atas dulu.','เรียงแบบ FIFO: ใช้รายการด้านบนก่อน','Naka-FIFO: unahin ang nasa itaas.'],
+days_left:['剩 {n} 天','{n} days left','Còn {n} ngày','Sisa {n} hari','เหลือ {n} วัน','{n} araw pa'],
+today:['今天到期','Expires today','Hết hạn hôm nay','Habis hari ini','หมดอายุวันนี้','Expire ngayon'],
+expired_ago:['過期 {n} 天','Expired {n} days ago','Quá hạn {n} ngày','Lewat {n} hari','เลยมา {n} วัน','{n} araw nang expired'],
+inv_empty:['這個分類目前沒有食材。','Nothing in this group right now.','Hiện không có gì trong nhóm này.','Belum ada barang di grup ini.','ยังไม่มีรายการในกลุ่มนี้','Wala pang laman ang grupong ito.'],
+show_all:['顯示全部','Show all','Hiện tất cả','Tampilkan semua','แสดงทั้งหมด','Ipakita lahat'],
+to_planner:['用紅黃燈食材配膳','Plan meals with red & yellow items','Lên thực đơn với món đỏ & vàng','Susun menu dari item merah & kuning','วางเมนูจากของสีแดงและเหลือง','Magplano gamit ang pula at dilaw'],
+sample_note:['目前顯示的是範例資料。','You are looking at sample data.','Đây là dữ liệu mẫu.','Ini data contoh.','นี่คือข้อมูลตัวอย่าง','Sample na datos ito.'],
+clear_all:['清除全部資料','Clear all data','Xóa toàn bộ dữ liệu','Hapus semua data','ล้างข้อมูลทั้งหมด','Burahin lahat'],
+load_sample:['重新載入範例','Reload sample','Tải lại dữ liệu mẫu','Muat ulang contoh','โหลดตัวอย่างใหม่','I-reload ang sample'],
+confirm:['確定嗎？再按一次','Sure? Tap again','Chắc chưa? Bấm lần nữa','Yakin? Tekan lagi','แน่ใจไหม? กดอีกครั้ง','Sigurado? Pindutin ulit'],
+cat_protein:['豆魚蛋肉','Protein (meat, fish, egg, tofu)','Đạm (thịt, cá, trứng, đậu)','Protein (daging, ikan, telur, tahu)','โปรตีน (เนื้อ ปลา ไข่ เต้าหู้)','Protina (karne, isda, itlog, tokwa)'],
+cat_dairy:['乳品／豆漿','Milk & soy milk','Sữa & sữa đậu nành','Susu & susu kedelai','นมและนมถั่วเหลือง','Gatas at soy milk'],
+cat_starch:['全穀雜糧','Grains & starch','Ngũ cốc & tinh bột','Biji-bijian & pati','ข้าวและแป้ง','Butil at starch'],
+cat_veg:['蔬菜','Vegetables','Rau củ','Sayuran','ผัก','Gulay'],
+cat_fruit:['水果','Fruit','Trái cây','Buah','ผลไม้','Prutas'],
+u_pcs:['顆／個','pcs','cái/quả','buah','ชิ้น/ฟอง','piraso'],
+u_pack:['包','pack','gói','bungkus','ห่อ','pakete'],
+u_box:['盒','box','hộp','kotak','กล่อง','kahon'],
+u_can:['罐','can','lon','kaleng','กระป๋อง','lata'],
+/* planner */
+plan_pick:['選擇要優先消化的食材','Choose the items to use up first','Chọn nguyên liệu cần dùng trước','Pilih bahan yang dipakai dulu','เลือกวัตถุดิบที่ต้องใช้ก่อน','Piliin ang uunahing gamitin'],
+plan_servings:['用餐人數','Number of servings','Số suất ăn','Jumlah porsi','จำนวนที่','Bilang ng servings'],
+plan_texture:['質地等級 (IDDSI)','Texture level (IDDSI)','Mức độ mềm (IDDSI)','Tingkat tekstur (IDDSI)','ระดับเนื้ออาหาร (IDDSI)','Antas ng texture (IDDSI)'],
+tex_7:['7 一般','7 Regular','7 Bình thường','7 Biasa','7 ปกติ','7 Regular'],
+tex_7ec:['7 容易咀嚼','7 Easy to chew','7 Dễ nhai','7 Mudah dikunyah','7 เคี้ยวง่าย','7 Madaling nguyain'],
+tex_6:['6 軟質一口大小','6 Soft & bite-sized','6 Mềm, miếng nhỏ','6 Lunak, potongan kecil','6 นิ่ม ชิ้นพอคำ','6 Malambot at maliit'],
+tex_5:['5 細碎濕潤','5 Minced & moist','5 Băm nhỏ và ẩm','5 Cincang & lembap','5 สับละเอียดชุ่มน้ำ','5 Tinadtad at basa'],
+tex_4:['4 泥狀','4 Pureed','4 Xay nhuyễn','4 Dihaluskan','4 บดละเอียด','4 Pureed'],
+texd_7:['一般切法即可，避免過硬、過乾的食物。','Normal cuts; avoid very hard or dry food.','Cắt bình thường; tránh đồ quá cứng, khô.','Potongan biasa; hindari makanan keras atau kering.','หั่นตามปกติ หลีกเลี่ยงอาหารแข็งหรือแห้ง','Karaniwang hiwa; iwasan ang matigas o tuyo.'],
+texd_7ec:['要能用湯匙側邊切斷；肉類去筋、切薄片。','Must break with the side of a spoon; trim sinew and slice meat thin.','Phải cắt được bằng cạnh thìa; bỏ gân, thái thịt mỏng.','Harus bisa dipotong sisi sendok; buang urat, iris daging tipis.','ต้องตัดด้วยข้างช้อนได้ ตัดเอ็นออก หั่นเนื้อบาง','Dapat mahati ng gilid ng kutsara; tanggalin ang litid, hiwain nang manipis.'],
+texd_6:['切成 1.5 公分以下小塊，煮到叉子一壓就散。','Cut into pieces of 1.5 cm or smaller; cook until a fork mashes them easily.','Cắt miếng ≤1,5 cm; nấu đến khi nĩa ấn là nát.','Potong ≤1,5 cm; masak sampai hancur ditekan garpu.','หั่นชิ้นไม่เกิน 1.5 ซม. ต้มจนใช้ส้อมกดแล้วแตก','Hiwain nang ≤1.5 cm; lutuin hanggang madurog ng tinidor.'],
+texd_5:['剁碎至 4 公釐以下，拌入勾芡醬汁保持濕潤，不可有分離的稀湯水。','Mince to 4 mm or less and bind with a thickened sauce so it stays moist, with no thin liquid separating.','Băm ≤4 mm, trộn nước sốt sệt cho ẩm, không tách nước.','Cincang ≤4 mm, campur saus kental agar lembap tanpa cairan terpisah.','สับไม่เกิน 4 มม. ผสมน้ำราดข้นให้ชุ่ม ไม่มีน้ำแยกออกมา','Tadtarin ≤4 mm at haluan ng malapot na sarsa; walang hiwalay na sabaw.'],
+texd_4:['用調理機打成均勻泥狀、無顆粒，湯匙舀起能維持形狀。','Blend until smooth with no lumps; it should hold its shape on a spoon.','Xay mịn không lợn cợn, giữ được hình trên thìa.','Blender sampai halus tanpa gumpalan, tetap berbentuk di sendok.','ปั่นให้เนียนไม่มีก้อน ตักด้วยช้อนแล้วคงรูป','I-blend hanggang makinis, walang buo-buo, at may hugis sa kutsara.'],
+liquid_tip:['有吞嚥困難的長輩，湯品與飲品請用增稠劑調整稠度。','For residents with swallowing problems, thicken soups and drinks.','Với người khó nuốt, hãy làm sệt canh và đồ uống.','Untuk lansia sulit menelan, kentalkan sup dan minuman.','สำหรับผู้กลืนลำบาก ให้เติมสารเพิ่มความข้นในซุปและเครื่องดื่ม','Para sa hirap lumunok, palaputin ang sabaw at inumin.'],
+plan_mode:['配膳方式','Planning mode','Cách lên thực đơn','Mode perencanaan','วิธีวางแผน','Paraan ng pagplano'],
+plan_mode_local:['快速配膳（離線規則）','Quick plan (offline rules)','Nhanh (ngoại tuyến)','Cepat (offline)','ด่วน (ออฟไลน์)','Mabilis (offline)'],
+plan_mode_ai:['生成式 AI（Claude）','Generative AI (Claude)','AI tạo sinh (Claude)','AI generatif (Claude)','AI (Claude)','Generative AI (Claude)'],
+ai_key:['Claude API 金鑰','Claude API key','Khóa API Claude','Kunci API Claude','คีย์ API ของ Claude','Claude API key'],
+ai_key_note:['金鑰只存在這台裝置的瀏覽器。沒有金鑰也能用快速配膳。','The key stays in this browser only. Quick plan works without a key.','Khóa chỉ lưu trong trình duyệt này. Không có khóa vẫn dùng được chế độ nhanh.','Kunci hanya disimpan di browser ini. Mode cepat tetap bisa tanpa kunci.','คีย์เก็บในเบราว์เซอร์นี้เท่านั้น ไม่มีคีย์ก็ใช้โหมดด่วนได้','Sa browser na ito lang naka-save ang key. Gumagana ang mabilis na plano kahit walang key.'],
+plan_go:['產生菜單','Create menu','Tạo thực đơn','Buat menu','สร้างเมนู','Gumawa ng menu'],
+plan_none_sel:['請至少選一樣食材','Choose at least one item','Chọn ít nhất một món','Pilih minimal satu bahan','เลือกอย่างน้อยหนึ่งรายการ','Pumili ng kahit isa'],
+plan_no_items:['沒有可用的庫存，先到「效期紅綠燈」入庫。','No usable stock. Add items in the expiry tracker first.','Không có hàng dùng được. Hãy nhập kho trước.','Tidak ada stok. Tambahkan di pelacak kedaluwarsa dulu.','ไม่มีของในคลัง กรุณาเพิ่มก่อน','Walang magagamit na stock. Magdagdag muna.'],
+plan_empty:['選好食材後按「產生菜單」，這裡會出現雙語菜單與做法。','Choose items and press Create menu. A bilingual menu with steps appears here.','Chọn nguyên liệu rồi bấm Tạo thực đơn. Thực đơn song ngữ sẽ hiện ở đây.','Pilih bahan lalu tekan Buat menu. Menu dwibahasa muncul di sini.','เลือกวัตถุดิบแล้วกดสร้างเมนู เมนูสองภาษาจะแสดงที่นี่','Pumili at pindutin ang Gumawa ng menu. Lalabas dito ang menu sa dalawang wika.'],
+menu_title:['今日團膳菜單','Today’s group menu','Thực đơn hôm nay','Menu hari ini','เมนูวันนี้','Menu ngayon'],
+menu_for:['{n} 人份・質地 {t}','{n} servings · texture {t}','{n} suất · độ mềm {t}','{n} porsi · tekstur {t}','{n} ที่ · เนื้ออาหาร {t}','{n} servings · texture {t}'],
+course_main:['主菜','Main','Món chính','Lauk utama','จานหลัก','Ulam'],
+course_veg:['蔬菜','Vegetable','Rau','Sayur','ผัก','Gulay'],
+course_staple:['主食','Staple','Món tinh bột','Makanan pokok','ข้าว/แป้ง','Kanin/staple'],
+course_soup:['湯品','Soup','Canh','Sup','ซุป','Sabaw'],
+course_dessert:['點心飲品','Dessert / drink','Tráng miệng / đồ uống','Pencuci mulut / minuman','ของหวาน/เครื่องดื่ม','Panghimagas / inumin'],
+protein_title:['每人蛋白質估算','Protein per person (estimate)','Đạm mỗi người (ước tính)','Protein per orang (perkiraan)','โปรตีนต่อคน (ประมาณ)','Protina bawat tao (tantiya)'],
+protein_target:['目標 {n} g／餐','Target {n} g per meal','Mục tiêu {n} g/bữa','Target {n} g/makan','เป้าหมาย {n} ก./มื้อ','Target {n} g bawat kain'],
+protein_gap:['每人還差 {n} g 蛋白質，可擇一補足：','Short {n} g protein per person. Add one of these:','Mỗi người thiếu {n} g đạm. Thêm một trong các món:','Kurang {n} g protein per orang. Tambahkan salah satu:','ขาดโปรตีนคนละ {n} ก. เพิ่มอย่างใดอย่างหนึ่ง:','Kulang ng {n} g protina bawat tao. Idagdag ang isa:'],
+protein_ok:['蛋白質達標，有助預防肌少症。','Protein target met, helping prevent sarcopenia.','Đủ đạm, giúp phòng teo cơ.','Protein cukup, membantu cegah sarkopenia.','โปรตีนถึงเป้า ช่วยป้องกันกล้ามเนื้อลีบ','Sapat ang protina, nakakatulong laban sa sarcopenia.'],
+buy_line:['{x}：每人 {n} {u}，共 {t} {u}','{x}: {n} {u} each, {t} {u} in total','{x}: mỗi người {n} {u}, tổng {t} {u}','{x}: {n} {u}/orang, total {t} {u}','{x}: คนละ {n} {u} รวม {t} {u}','{x}: {n} {u} bawat isa, {t} {u} lahat'],
+starch_warn:['澱粉類食材偏多，記得搭配足夠的蛋白質。','Many starchy items: be sure to pair them with enough protein.','Nhiều tinh bột, nhớ thêm đủ đạm.','Banyak bahan berpati, pastikan ada cukup protein.','มีแป้งเยอะ อย่าลืมเพิ่มโปรตีนให้พอ','Maraming starch; dagdagan ng sapat na protina.'],
+no_protein:['沒有選到蛋白質食材，主菜改用庫存外的雞蛋，需採購。','No protein item selected, so the main uses eggs, which need buying.','Không chọn món đạm, món chính dùng trứng (cần mua).','Tidak ada protein, lauk utama memakai telur (perlu dibeli).','ไม่ได้เลือกโปรตีน จานหลักจึงใช้ไข่ (ต้องซื้อ)','Walang protinang napili kaya itlog ang ulam (kailangang bilhin).'],
+short_stock:['{x} 庫存不足：需要 {a}，現有 {b}','{x} is short: need {a}, have {b}','{x} không đủ: cần {a}, có {b}','{x} kurang: perlu {a}, ada {b}','{x} ไม่พอ: ต้องใช้ {a} มี {b}','Kulang ang {x}: kailangan {a}, meron {b}'],
+need_buy:['需採購','to buy','cần mua','perlu beli','ต้องซื้อ','bibilhin'],
+steps:['做法','Steps','Cách làm','Langkah','วิธีทำ','Paraan'],
+ingredients:['食材','Ingredients','Nguyên liệu','Bahan','วัตถุดิบ','Sangkap'],
+protein_lbl:['蛋白質','Protein','Đạm','Protein','โปรตีน','Protina'],
+per_serv:['每份','per serving','mỗi suất','per porsi','ต่อที่','bawat serving'],
+total:['共','total','tổng','total','รวม','kabuuan'],
+speak:['朗讀','Read aloud','Đọc to','Bacakan','อ่านออกเสียง','Basahin'],
+print:['列印廚房單','Print kitchen sheet','In phiếu bếp','Cetak lembar dapur','พิมพ์ใบครัว','I-print ang sheet'],
+to_feedback:['餐後回饋：記錄剩食','After the meal: record leftovers','Sau bữa ăn: ghi đồ thừa','Setelah makan: catat sisa','หลังมื้ออาหาร: บันทึกของเหลือ','Pagkatapos kumain: itala ang tira'],
+low_score_note:['這道菜上次剩很多，已自動改換做法。','This dish had many leftovers last time, so the method was changed.','Món này lần trước thừa nhiều nên đã đổi cách nấu.','Menu ini banyak sisa sebelumnya, cara masak diganti.','เมนูนี้เหลือเยอะครั้งก่อน จึงเปลี่ยนวิธีทำ','Maraming tira dati kaya binago ang luto.'],
+pref_used:['已參考 {n} 筆剩食紀錄','Used {n} leftover records','Đã dùng {n} bản ghi đồ thừa','Memakai {n} catatan sisa','ใช้ข้อมูลอาหารเหลือ {n} รายการ','Ginamit ang {n} tala ng tira'],
+ai_running:['AI 正在設計菜單，約需 30–60 秒…','AI is planning the menu (about 30–60 s)…','AI đang lên thực đơn (30–60 giây)…','AI sedang menyusun menu (30–60 detik)…','AI กำลังวางเมนู (30–60 วินาที)…','Gumagawa ng menu ang AI (30–60 seg)…'],
+ai_error:['AI 產生失敗，已改用快速配膳。原因：','AI failed, so Quick plan was used. Reason:','AI lỗi, đã dùng chế độ nhanh. Lý do:','AI gagal, memakai mode cepat. Alasan:','AI ล้มเหลว ใช้โหมดด่วนแทน สาเหตุ:','Pumalya ang AI kaya mabilis na plano ang ginamit. Dahilan:'],
+ai_made:['由生成式 AI 產生，請廚房人員確認後再烹調。','Made by generative AI. Kitchen staff should check before cooking.','Do AI tạo ra. Nhân viên bếp hãy kiểm tra trước khi nấu.','Dibuat oleh AI. Staf dapur harap periksa sebelum memasak.','สร้างโดย AI กรุณาให้พนักงานครัวตรวจสอบก่อนปรุง','Gawa ng AI. Suriin muna ng kusina bago lutuin.'],
+/* steps */
+s_wash:['食材清洗乾淨並瀝乾。','Wash the ingredients well and drain.','Rửa sạch nguyên liệu và để ráo.','Cuci bersih bahan lalu tiriskan.','ล้างวัตถุดิบให้สะอาดแล้วสะเด็ดน้ำ','Hugasang mabuti ang sangkap at patuluin.'],
+m_steam:['放入蒸籠大火蒸到全熟（肉類中心溫度 75°C 以上）。','Steam on high heat until fully cooked (meat core above 75 °C).','Hấp lửa lớn đến chín hẳn (giữa thịt trên 75 °C).','Kukus api besar sampai matang (bagian tengah daging di atas 75 °C).','นึ่งไฟแรงจนสุก (กลางเนื้อเกิน 75 °C)','I-steam sa malakas na apoy hanggang luto (gitna ng karne lampas 75 °C).'],
+m_braise:['加少量醬油與水，小火燉 20–30 分鐘至軟爛。','Add a little soy sauce and water; simmer 20–30 min until very tender.','Thêm ít nước tương và nước, hầm nhỏ lửa 20–30 phút đến mềm.','Tambah sedikit kecap dan air; masak api kecil 20–30 menit sampai empuk.','ใส่ซีอิ๊วและน้ำเล็กน้อย เคี่ยวไฟอ่อน 20–30 นาทีจนนุ่ม','Lagyan ng kaunting toyo at tubig; pakuluan nang mahina 20–30 minuto hanggang lumambot.'],
+m_vstew:['加水或高湯小火燜煮到軟，起鍋前勾薄芡。','Simmer in water or stock until soft; thicken lightly before serving.','Nấu với nước hoặc nước dùng đến mềm, thêm chút bột cho sệt.','Rebus dengan air atau kaldu sampai lunak, kentalkan sedikit.','ต้มกับน้ำหรือน้ำซุปจนนิ่ม ก่อนตักให้ทำน้ำข้นเล็กน้อย','Pakuluan sa tubig o sabaw hanggang lumambot; palaputin nang bahagya.'],
+m_vfry:['少油快炒，再加少量水燜軟。','Stir-fry with little oil, then add a splash of water and cover until soft.','Xào ít dầu rồi thêm chút nước, đậy nắp cho mềm.','Tumis dengan sedikit minyak, tambah sedikit air, tutup hingga lunak.','ผัดน้ำมันน้อย เติมน้ำเล็กน้อยแล้วปิดฝาจนนิ่ม','Igisa sa kaunting mantika, lagyan ng kaunting tubig at takpan hanggang lumambot.'],
+m_congee:['米與水約 1：8，小火熬 40 分鐘，加入食材煮到軟爛。','Use about 1 part rice to 8 parts water, simmer 40 min, add the ingredient and cook until very soft.','Gạo và nước khoảng 1:8, nấu nhỏ lửa 40 phút, cho nguyên liệu vào nấu nhừ.','Beras dan air sekitar 1:8, masak api kecil 40 menit, masukkan bahan hingga lembut.','ข้าวต่อน้ำประมาณ 1:8 เคี่ยว 40 นาที ใส่วัตถุดิบต้มจนเปื่อย','Bigas at tubig mga 1:8, pakuluan nang mahina 40 minuto, idagdag ang sangkap hanggang lumambot.'],
+m_mash:['蒸熟後壓成泥，可加鮮奶或豆漿調整濕潤度。','Steam until soft and mash; add milk or soy milk for moisture.','Hấp chín rồi nghiền, thêm sữa hoặc sữa đậu nành cho ẩm.','Kukus lalu tumbuk; tambah susu atau susu kedelai agar lembap.','นึ่งสุกแล้วบด เติมนมหรือนมถั่วเหลืองให้ชุ่ม','I-steam at i-mash; dagdagan ng gatas o soy milk.'],
+m_nsoup:['麵條剪短，與高湯同煮到軟爛。','Cut the noodles short and cook in stock until very soft.','Cắt ngắn sợi mì, nấu với nước dùng đến mềm nhừ.','Potong pendek mi, masak dengan kaldu hingga sangat lunak.','ตัดเส้นให้สั้น ต้มกับน้ำซุปจนนุ่มมาก','Gupitin nang maikli ang noodles at lutuin sa sabaw hanggang lumambot.'],
+m_soup:['加水煮滾後轉小火燉 20 分鐘。','Bring to a boil, then simmer 20 min.','Đun sôi rồi hạ lửa nấu 20 phút.','Didihkan lalu masak api kecil 20 menit.','ต้มให้เดือดแล้วเคี่ยวไฟอ่อน 20 นาที','Pakuluan, saka hinaan ang apoy nang 20 minuto.'],
+m_fruit:['去皮去籽，依質地等級切小丁或打成泥。','Peel and seed; cut small or purée according to the texture level.','Gọt vỏ bỏ hạt; cắt nhỏ hoặc xay theo mức độ mềm.','Kupas dan buang biji; potong kecil atau haluskan sesuai tekstur.','ปอกเปลือกเอาเมล็ดออก หั่นเต๋าเล็กหรือปั่นตามระดับ','Balatan at alisin ang buto; hiwain nang maliit o i-purée ayon sa texture.'],
+m_drink:['加熱到溫熱（約 50°C）即可。','Warm to about 50 °C.','Hâm ấm khoảng 50 °C.','Hangatkan sekitar 50 °C.','อุ่นให้ประมาณ 50 °C','Painitin hanggang mga 50 °C.'],
+s_salt:['少鹽少油，試味後再上菜。','Use little salt and oil; taste before serving.','Ít muối ít dầu, nếm trước khi dọn.','Sedikit garam dan minyak; cicipi sebelum disajikan.','ใช้เกลือและน้ำมันน้อย ชิมก่อนเสิร์ฟ','Kaunting asin at mantika; tikman bago ihain.'],
+s_temp:['上菜前確認溫度適口，避免燙傷。','Check the food is warm but not too hot before serving.','Kiểm tra độ ấm vừa ăn trước khi dọn.','Pastikan suhu hangat, tidak terlalu panas.','ตรวจว่าอุ่นพอดีไม่ร้อนเกินก่อนเสิร์ฟ','Siguraduhing mainit-init lang bago ihain.'],
+/* feedback */
+fb_title:['每道菜剩多少？','How much of each dish was left?','Mỗi món còn thừa bao nhiêu?','Berapa sisa tiap menu?','แต่ละเมนูเหลือเท่าไร','Gaano karami ang natira sa bawat ulam?'],
+fb_hint:['滑動選擇剩餘比例，系統自動換算浪費金額。','Slide to the leftover amount; the waste cost is calculated for you.','Kéo để chọn lượng thừa, chi phí lãng phí tự tính.','Geser ke jumlah sisa, biaya terbuang dihitung otomatis.','เลื่อนเลือกปริมาณที่เหลือ ระบบคำนวณมูลค่าให้','I-slide sa dami ng tira; awtomatikong kakalkulahin ang halaga.'],
+fb_servings:['份數','Servings','Số suất','Porsi','จำนวนที่','Servings'],
+fb_cost:['每份成本 (NT$)','Cost per serving (NT$)','Chi phí/suất (NT$)','Biaya/porsi (NT$)','ต้นทุนต่อที่ (NT$)','Gastos/serving (NT$)'],
+fb_waste:['浪費金額','Waste cost','Chi phí lãng phí','Biaya terbuang','มูลค่าที่ทิ้ง','Halaga ng nasayang'],
+fb_save:['儲存今日紀錄','Save today’s record','Lưu bản ghi hôm nay','Simpan catatan hari ini','บันทึกวันนี้','I-save ang tala ngayon'],
+fb_saved:['已儲存，下次配膳會參考喜好度。','Saved. The next plan will use these scores.','Đã lưu, lần sau sẽ dùng điểm này.','Tersimpan, dipakai untuk menu berikutnya.','บันทึกแล้ว จะใช้คะแนนนี้ครั้งหน้า','Na-save; gagamitin sa susunod na plano.'],
+fb_none:['還沒有要記錄的菜。先產生菜單，或在下方手動新增菜名。','No dishes to record yet. Create a menu, or add a dish below.','Chưa có món. Hãy tạo thực đơn hoặc thêm món bên dưới.','Belum ada menu. Buat menu atau tambah di bawah.','ยังไม่มีเมนู สร้างเมนูหรือเพิ่มด้านล่าง','Wala pang ulam. Gumawa ng menu o magdagdag sa ibaba.'],
+fb_add_dish:['新增菜名','Add a dish','Thêm món','Tambah menu','เพิ่มเมนู','Magdagdag ng ulam'],
+fb_dish_ph:['例如：番茄豆腐','e.g. Tomato tofu','vd: Đậu phụ sốt cà','mis. Tahu tomat','เช่น เต้าหู้มะเขือเทศ','hal. Tokwa na may kamatis'],
+fb_total:['今日浪費合計','Waste today','Tổng lãng phí hôm nay','Total terbuang hari ini','รวมทิ้งวันนี้','Kabuuang nasayang ngayon'],
+fb_remove:['移除','Remove','Xóa','Hapus','ลบ','Alisin'],
+dash_title:['剩食分析','Leftover analysis','Phân tích đồ thừa','Analisis sisa','วิเคราะห์อาหารเหลือ','Pagsusuri ng tira'],
+dash_week:['近 7 天浪費','Waste, last 7 days','Lãng phí 7 ngày','Terbuang 7 hari','ทิ้งใน 7 วัน','Nasayang, 7 araw'],
+dash_avg:['平均剩食率','Average leftover','Tỉ lệ thừa TB','Rata-rata sisa','อัตราเหลือเฉลี่ย','Karaniwang tira'],
+dash_meals:['已記錄菜次','Dishes recorded','Số món đã ghi','Menu tercatat','จำนวนที่บันทึก','Naitalang ulam'],
+dash_rank:['菜色喜好度（剩越少越受歡迎）','Dish preference (less left = better liked)','Mức yêu thích (thừa ít = thích hơn)','Preferensi menu (sisa sedikit = disukai)','ความชอบเมนู (เหลือน้อย = ชอบมาก)','Gusto sa ulam (konting tira = mas gusto)'],
+dash_empty:['儲存幾次紀錄後，這裡會出現分析。','Analysis appears after a few saved records.','Phân tích sẽ hiện sau vài lần lưu.','Analisis muncul setelah beberapa catatan.','จะแสดงการวิเคราะห์หลังบันทึกสักสองสามครั้ง','Lalabas ang pagsusuri pagkatapos ng ilang tala.'],
+advice_low:['常剩下：調整軟硬度或調味，下次配膳會自動換做法','Often left: adjust texture or seasoning; the next plan switches method','Hay thừa: chỉnh độ mềm hoặc gia vị; lần sau đổi cách nấu','Sering sisa: ubah tekstur/bumbu; menu berikutnya ganti cara masak','เหลือบ่อย: ปรับความนิ่มหรือรสชาติ ครั้งหน้าจะเปลี่ยนวิธีทำ','Madalas matira: ayusin ang texture o timpla; papalitan ang luto sa susunod'],
+advice_ok:['受歡迎，可以常排','Popular: serve it often','Được ưa thích, nên nấu thường','Disukai, sering disajikan','เป็นที่ชื่นชอบ ทำบ่อยได้','Gusto ng marami, ihain nang madalas'],
+score:['喜好度','score','điểm','skor','คะแนน','iskor'],
+times:['{n} 次','{n}×','{n} lần','{n}×','{n} ครั้ง','{n}×'],
+/* about */
+about_h:['把剩食變成下一餐的智慧','Turning leftovers into the next meal’s wisdom','Biến đồ thừa thành bài học cho bữa sau','Mengubah sisa makanan jadi pelajaran menu berikutnya','เปลี่ยนอาหารเหลือเป็นข้อมูลสำหรับมื้อถัดไป','Gawing aral ang tira para sa susunod na kain'],
+about_lead:['社區共餐與長照機構之 AI 效期監控與高齡配膳網頁系統，純軟體、不需額外硬體。','An AI-powered expiry tracking and senior meal planning web app for community meal centers and long-term care facilities. Software only, no extra hardware.','Ứng dụng web AI theo dõi hạn dùng và lên thực đơn cho người cao tuổi, dành cho điểm ăn chung và cơ sở chăm sóc dài hạn. Chỉ phần mềm, không cần thiết bị.','Aplikasi web AI untuk pelacakan kedaluwarsa dan menu lansia bagi pusat makan komunitas dan fasilitas perawatan. Hanya perangkat lunak.','เว็บแอป AI ติดตามวันหมดอายุและวางเมนูผู้สูงอายุ สำหรับศูนย์อาหารชุมชนและสถานดูแลระยะยาว ใช้แค่ซอฟต์แวร์','AI web app para sa expiry at menu ng nakatatanda sa community kitchens at LTC. Software lang, walang dagdag na hardware.'],
+loop1:['拍照入庫','Snap to stock','Chụp nhập kho','Foto masuk stok','ถ่ายรูปเข้าคลัง','Kunan at i-stock'],
+loop2:['效期紅綠燈','Expiry lights','Đèn hạn dùng','Lampu kedaluwarsa','ไฟวันหมดอายุ','Ilaw ng expiry'],
+loop3:['AI 高齡配膳','AI senior menu','Thực đơn AI','Menu lansia AI','เมนู AI','AI na menu'],
+loop4:['餐後剩食回饋','Leftover feedback','Phản hồi đồ thừa','Umpan balik sisa','บันทึกอาหารเหลือ','Feedback sa tira'],
+about_bg_t:['背景','Background','Bối cảnh','Latar belakang','ความเป็นมา','Kaligiran'],
+about_bg:['隨著高齡化社會來臨，社區共餐據點與長照機構在長輩日常營養照護中扮演關鍵角色。然而市面上的飲食 AI 工具多針對「個人熱量紀錄」設計，無法解決機構集體供餐的難題。機構廚房每天處理大量採購與愛心捐贈食材，且常由非營養專業的志工或少數廚工掌廚，迫切需要數位工具輔助管理。','As the population ages, community meal centers and long-term care (LTC) facilities play a key role in providing daily nutrition for older adults. While most existing nutrition apps focus on individual calorie tracking, institutional kitchens face very different challenges. They manage bulk ingredients and donated food for dozens of seniors every day, often with limited staff and non-professional volunteer cooks.','Khi dân số già đi, các điểm ăn chung và cơ sở chăm sóc dài hạn giữ vai trò quan trọng trong dinh dưỡng hằng ngày của người cao tuổi. Hầu hết ứng dụng dinh dưỡng chỉ để đếm calo cá nhân, trong khi bếp tập thể phải xử lý nhiều thực phẩm mua và quyên góp mỗi ngày, thường với ít nhân viên và đầu bếp tình nguyện.','Seiring populasi menua, pusat makan komunitas dan fasilitas perawatan jangka panjang berperan penting dalam gizi harian lansia. Kebanyakan aplikasi gizi hanya mencatat kalori pribadi, sedangkan dapur institusi mengelola banyak bahan beli dan donasi setiap hari, sering dengan staf terbatas dan juru masak relawan.','เมื่อสังคมเข้าสู่ผู้สูงอายุ ศูนย์อาหารชุมชนและสถานดูแลระยะยาวมีบทบาทสำคัญต่อโภชนาการประจำวันของผู้สูงอายุ แอปโภชนาการส่วนใหญ่เน้นนับแคลอรีส่วนบุคคล แต่ครัวของสถานดูแลต้องจัดการวัตถุดิบที่ซื้อและได้รับบริจาคจำนวนมากทุกวัน โดยมักมีพนักงานน้อยและอาสาสมัครเป็นผู้ทำอาหาร','Habang tumatanda ang populasyon, mahalaga ang papel ng mga community meal center at LTC facility sa araw-araw na nutrisyon ng nakatatanda. Karamihan ng nutrition app ay para sa personal na calorie tracking, pero araw-araw na humahawak ang kanilang kusina ng maraming biniling at donasyong sangkap, madalas ng kaunting staff at boluntaryong kusinero.'],
+about_prob_t:['核心問題','The problem','Vấn đề','Masalah','ปัญหา','Ang problema'],
+prob1_t:['食安與效期管理風險','Food safety & expiration risks','Rủi ro an toàn thực phẩm & hạn dùng','Risiko keamanan pangan & kedaluwarsa','ความเสี่ยงด้านความปลอดภัยและวันหมดอายุ','Panganib sa kaligtasan at expiry'],
+prob1:['大量採購與捐贈食材靠人工盤點，容易違反「先進先出 (FIFO)」原則，若誤用過期食材，將對免疫力較弱的長輩造成集體食安風險。','Kitchens receive large amounts of purchased and donated ingredients. Manual tracking easily fails the First-In, First-Out (FIFO) rule, increasing the risk of serving expired food to frail seniors.','Bếp nhận nhiều thực phẩm mua và quyên góp. Kiểm kho thủ công dễ sai nguyên tắc FIFO, tăng nguy cơ dùng đồ hết hạn cho người già yếu.','Dapur menerima banyak bahan beli dan donasi. Pencatatan manual mudah melanggar FIFO sehingga berisiko menyajikan makanan kedaluwarsa kepada lansia yang rentan.','ครัวได้รับวัตถุดิบที่ซื้อและบริจาคจำนวนมาก การจดด้วยมือมักผิดหลัก FIFO เสี่ยงต่อการเสิร์ฟอาหารหมดอายุให้ผู้สูงอายุที่ร่างกายอ่อนแอ','Maraming biniling at donasyong sangkap ang dumarating. Madaling malabag ang FIFO sa manu-manong pagtala, kaya may panganib na maihain ang expired na pagkain sa mahihinang nakatatanda.'],
+prob2_t:['營養失衡與忽略食物質地','Nutritional imbalance & texture issues','Mất cân bằng dinh dưỡng & độ mềm','Gizi tidak seimbang & masalah tekstur','โภชนาการไม่สมดุลและเนื้ออาหาร','Hindi balanseng nutrisyon at texture'],
+prob2:['志工常「有什麼煮什麼」（例如收到大量地瓜、白米等捐贈澱粉），容易煮出高澱粉、低蛋白的餐點（增加肌少症風險），也常忽略牙口退化長輩所需的質地軟化處理。','Volunteer cooks often prepare meals from whatever is available (e.g. high-starch donated foods), leading to low protein intake (sarcopenia risk) and overlooking soft-texture needs for seniors with chewing difficulties.','Tình nguyện viên thường "có gì nấu nấy" (vd. khoai lang, gạo quyên góp), dễ thành bữa nhiều tinh bột ít đạm (nguy cơ teo cơ) và bỏ qua độ mềm cho người khó nhai.','Relawan sering memasak "seadanya" (mis. ubi dan beras donasi), sehingga tinggi pati dan rendah protein (risiko sarkopenia) serta mengabaikan tekstur lunak bagi lansia yang sulit mengunyah.','อาสาสมัครมักทำ "มีอะไรก็ทำอย่างนั้น" (เช่น มันเทศ ข้าวที่ได้รับบริจาค) ทำให้แป้งสูงโปรตีนต่ำ (เสี่ยงกล้ามเนื้อลีบ) และมองข้ามความนิ่มสำหรับผู้เคี้ยวลำบาก','Madalas magluto ang boluntaryo ng "kung ano ang meron" (hal. donasyong kamote at bigas), kaya maraming starch at kaunting protina (panganib ng sarcopenia), at nakakalimutan ang malambot na pagkain para sa hirap ngumuya.'],
+prob3_t:['缺乏單品項廚餘追蹤','No dish-level leftover tracking','Không theo dõi đồ thừa theo món','Tidak ada pelacakan sisa per menu','ไม่มีการติดตามอาหารเหลือรายเมนู','Walang pagsubaybay ng tira bawat ulam'],
+prob3:['傳統團膳把所有廚餘混在一起秤重，無法得知是哪一道菜被倒掉，也無法評估食材浪費成本與長輩的口味偏好。','Traditional kitchens weigh all food waste together. Without knowing which dish was left uneaten, staff cannot evaluate food waste costs or senior preferences.','Bếp truyền thống cân chung mọi đồ thừa, nên không biết món nào bị bỏ, không đánh giá được chi phí lãng phí và khẩu vị người cao tuổi.','Dapur biasa menimbang semua sisa bersama, sehingga tidak tahu menu mana yang tidak dimakan dan tidak bisa menilai biaya terbuang maupun selera lansia.','ครัวทั่วไปชั่งเศษอาหารรวมกัน จึงไม่รู้ว่าเมนูไหนไม่ถูกกิน ประเมินต้นทุนที่ทิ้งและความชอบของผู้สูงอายุไม่ได้','Sama-samang tinitimbang ang lahat ng tira, kaya hindi alam kung aling ulam ang hindi kinain at hindi masuri ang gastos at gusto ng nakatatanda.'],
+about_sol_t:['解決方案','The solution','Giải pháp','Solusi','ทางแก้','Ang solusyon'],
+about_sol:['《銀膳智庫》是一款無需額外硬體的純軟體網頁系統，將「效期把關、高齡配膳、餐後回饋」串聯成簡單的數據閉環：','SilverMeal AI is a lightweight, software-only web app that connects inventory safety, senior meal planning and post-meal feedback into a simple closed loop:','SilverMeal AI là ứng dụng web chỉ dùng phần mềm, nối kiểm soát hạn dùng, lên thực đơn và phản hồi sau bữa ăn thành một vòng khép kín:','SilverMeal AI adalah aplikasi web tanpa perangkat tambahan yang menghubungkan keamanan stok, perencanaan menu lansia, dan umpan balik setelah makan dalam satu siklus:','SilverMeal AI เป็นเว็บแอปที่ใช้แค่ซอฟต์แวร์ เชื่อมความปลอดภัยของคลัง การวางเมนูผู้สูงอายุ และการบันทึกหลังมื้อเป็นวงจรเดียว:','Ang SilverMeal AI ay software-only na web app na nag-uugnay sa kaligtasan ng stock, pagpaplano ng menu, at feedback pagkatapos kumain sa isang simpleng loop:'],
+feat1:['廚房人員用手機拍攝食品標籤，透過 OCR 自動辨識有效日期，並分為紅燈（今日到期）、黃燈（3 天內到期）、綠燈（安全），取代手寫標籤並預防過期誤用。','Staff photograph food labels with a phone. OCR reads the expiry date and sorts items into Red (today), Yellow (within 3 days) and Green (safe), replacing hand-written logs and enforcing FIFO.','Nhân viên chụp nhãn bằng điện thoại, OCR đọc hạn dùng và chia thành Đỏ (hôm nay), Vàng (trong 3 ngày), Xanh (an toàn), thay sổ ghi tay và đảm bảo FIFO.','Staf memotret label dengan ponsel; OCR membaca tanggal dan mengelompokkan Merah (hari ini), Kuning (3 hari), Hijau (aman), menggantikan catatan tangan dan menjaga FIFO.','พนักงานถ่ายฉลากด้วยมือถือ OCR อ่านวันหมดอายุและแบ่งเป็น แดง (วันนี้) เหลือง (ภายใน 3 วัน) เขียว (ปลอดภัย) แทนการจดด้วยมือและบังคับ FIFO','Kinukunan ng staff ang label gamit ang phone; binabasa ng OCR ang petsa at hinahati sa Pula (ngayon), Dilaw (3 araw) at Berde (ligtas), kapalit ng sulat-kamay at para sa FIFO.'],
+feat2:['勾選紅／黃燈即期食材後，生成式 AI 自動產出優先消化即期品的團膳菜單，附上高齡質地軟化建議（如切細碎、勾芡）與蛋白質缺口採購提醒。','Select red/yellow items and generative AI creates group recipes that use them first, with soft-texture advice (e.g. minced, thickened) and protein-gap shopping reminders.','Chọn món đỏ/vàng, AI tạo thực đơn tập thể ưu tiên dùng chúng, kèm gợi ý làm mềm (băm nhỏ, làm sệt) và nhắc mua thêm đạm.','Pilih item merah/kuning; AI membuat menu yang memakainya lebih dulu, dengan saran tekstur lunak (cincang, kental) dan pengingat kekurangan protein.','เลือกของแดง/เหลือง แล้ว AI สร้างเมนูที่ใช้ของเหล่านั้นก่อน พร้อมคำแนะนำเนื้ออาหาร (สับ ทำให้ข้น) และเตือนซื้อโปรตีนเพิ่ม','Piliin ang pula/dilaw at gagawa ang AI ng menu na uunahin ang mga ito, may payo sa malambot na texture at paalala sa kulang na protina.'],
+feat3:['供餐後針對各道菜滑動選擇剩餘比例（0%～75% 以上），系統自動換算浪費金額並更新菜色喜好度，作為下次 AI 調整菜單軟硬度與調味的依據。','After meals, staff use a simple slider (0%–75%+) to record leftovers per dish. The app calculates waste cost and updates dish ratings to refine future recipes.','Sau bữa ăn, kéo thanh trượt (0%–75%+) để ghi đồ thừa từng món; hệ thống tính chi phí lãng phí và cập nhật điểm yêu thích cho thực đơn sau.','Setelah makan, geser (0%–75%+) untuk mencatat sisa tiap menu; aplikasi menghitung biaya terbuang dan memperbarui skor untuk menu berikutnya.','หลังมื้ออาหาร เลื่อนแถบ (0%–75%+) บันทึกของเหลือแต่ละเมนู ระบบคำนวณมูลค่าที่ทิ้งและอัปเดตคะแนนสำหรับเมนูครั้งหน้า','Pagkatapos kumain, i-slide (0%–75%+) para itala ang tira bawat ulam; kinakalkula ang nasayang at ina-update ang iskor para sa susunod na menu.'],
+multi_t:['多語言廚房','A multilingual kitchen','Bếp đa ngôn ngữ','Dapur multibahasa','ครัวหลายภาษา','Kusinang maraming wika'],
+multi:['許多機構聘請外籍廚工。每個畫面都可同時顯示兩種語言（繁中、English、Tiếng Việt、Bahasa Indonesia、ภาษาไทย、Filipino），菜單做法還能朗讀，讓本地與外籍同仁看同一份資訊。','Many facilities employ migrant cooks. Every screen can show two languages side by side (Chinese, English, Vietnamese, Indonesian, Thai, Filipino) and recipes can be read aloud, so local and foreign staff share the same information.','Nhiều cơ sở thuê đầu bếp nước ngoài. Mỗi màn hình hiển thị hai ngôn ngữ cùng lúc và công thức có thể đọc to, để nhân viên bản địa và nước ngoài cùng hiểu một thông tin.','Banyak fasilitas mempekerjakan juru masak asing. Setiap layar dapat menampilkan dua bahasa sekaligus dan resep bisa dibacakan, sehingga staf lokal dan asing berbagi informasi yang sama.','หลายสถานที่จ้างพ่อครัวต่างชาติ ทุกหน้าจอแสดงได้สองภาษาพร้อมกัน และอ่านสูตรออกเสียงได้ ทำให้พนักงานท้องถิ่นและต่างชาติเข้าใจข้อมูลเดียวกัน','Maraming pasilidad ang may dayuhang kusinero. Kayang magpakita ng dalawang wika nang sabay ang bawat screen at mababasa nang malakas ang recipe, kaya iisang impormasyon ang nakikita ng lokal at dayuhang staff.'],
+refs_t:['參考文獻','References','Tài liệu tham khảo','Referensi','เอกสารอ้างอิง','Mga sanggunian'],
+target_t:['目標使用者','Target users','Người dùng','Pengguna','ผู้ใช้เป้าหมาย','Target na user'],
+target:['社區共餐據點與長照機構','Community meal centers & long-term care facilities','Điểm ăn chung cộng đồng & cơ sở chăm sóc dài hạn','Pusat makan komunitas & fasilitas perawatan jangka panjang','ศูนย์อาหารชุมชนและสถานดูแลระยะยาว','Community meal centers at LTC facilities'],
+};
+const CAT=[
+['egg','protein',12.7,70,'雞蛋','Egg','Trứng gà','Telur','ไข่ไก่','Itlog'],
+['tofu','protein',8,60,'板豆腐','Firm tofu','Đậu phụ','Tahu','เต้าหู้แข็ง','Tokwa'],
+['chicken','protein',22,220,'雞胸肉','Chicken breast','Ức gà','Dada ayam','อกไก่','Pitso ng manok'],
+['pork','protein',18,240,'豬絞肉','Minced pork','Thịt heo xay','Daging babi giling','หมูสับ','Giniling na baboy'],
+['milkfish','protein',20,300,'虱目魚','Milkfish','Cá măng','Ikan bandeng','ปลานวลจันทร์ทะเล','Bangus'],
+['salmon','protein',20,600,'鮭魚','Salmon','Cá hồi','Ikan salmon','ปลาแซลมอน','Salmon'],
+['milk','dairy',3.2,90,'鮮奶','Milk','Sữa tươi','Susu segar','นมสด','Gatas'],
+['soymilk','dairy',3.6,50,'無糖豆漿','Soy milk','Sữa đậu nành','Susu kedelai','นมถั่วเหลือง','Soy milk'],
+['sweetpotato','starch',1.6,40,'地瓜','Sweet potato','Khoai lang','Ubi jalar','มันเทศ','Kamote'],
+['rice','starch',7,50,'白米','Rice','Gạo','Beras','ข้าวสาร','Bigas'],
+['oats','starch',13,150,'燕麥','Oats','Yến mạch','Oat','ข้าวโอ๊ต','Oats'],
+['noodle','starch',10,80,'麵條','Noodles','Mì sợi','Mi','เส้นบะหมี่','Noodles'],
+['pumpkin','veg',1,40,'南瓜','Pumpkin','Bí đỏ','Labu kuning','ฟักทอง','Kalabasa'],
+['cabbage','veg',1.3,35,'高麗菜','Cabbage','Bắp cải','Kubis','กะหล่ำปลี','Repolyo'],
+['spleaf','veg',3.3,60,'地瓜葉','Sweet potato leaves','Rau lang','Daun ubi','ยอดมันเทศ','Talbos ng kamote'],
+['carrot','veg',1,35,'紅蘿蔔','Carrot','Cà rốt','Wortel','แครอท','Karot'],
+['tomato','veg',0.9,60,'番茄','Tomato','Cà chua','Tomat','มะเขือเทศ','Kamatis'],
+['wintermelon','veg',0.4,25,'冬瓜','Winter melon','Bí đao','Labu air','ฟักเขียว','Kundol'],
+['loofah','veg',1,50,'絲瓜','Loofah gourd','Mướp','Oyong','บวบ','Patola'],
+['spinach','veg',2.9,70,'菠菜','Spinach','Rau chân vịt','Bayam','ผักโขม','Spinach'],
+['eggplant','veg',1,50,'茄子','Eggplant','Cà tím','Terong','มะเขือม่วง','Talong'],
+['banana','fruit',1.1,40,'香蕉','Banana','Chuối','Pisang','กล้วย','Saging'],
+['papaya','fruit',0.5,40,'木瓜','Papaya','Đu đủ','Pepaya','มะละกอ','Papaya'],
+['apple','fruit',0.3,80,'蘋果','Apple','Táo','Apel','แอปเปิล','Mansanas'],
+].map(r=>({id:r[0],cat:r[1],p:r[2],price:r[3],names:Object.fromEntries(LK.map((l,i)=>[l,r[4+i]]))}));
+const CATBY=Object.fromEntries(CAT.map(c=>[c.id,c]));
+const CATDEF={protein:{p:15,price:200},dairy:{p:3,price:80},starch:{p:5,price:60},veg:{p:1.2,price:50},fruit:{p:0.6,price:60}};
+const TPL={
+steam:{course:'main',m:'m_steam',n:['清蒸{x}','Steamed {x}','{x} hấp','{x} kukus','{x}นึ่ง','Pinasingawang {x}']},
+braise:{course:'main',m:'m_braise',n:['紅燒{x}','Braised {x}','{x} kho mềm','{x} semur','{x}ตุ๋นซีอิ๊ว','Nilagang {x}']},
+vstew:{course:'veg',m:'m_vstew',n:['燴{x}','Soft-stewed {x}','{x} hầm mềm','{x} rebus lunak','{x}ตุ๋นนิ่ม','Malambot na nilagang {x}']},
+vfry:{course:'veg',m:'m_vfry',n:['清炒{x}','Sautéed {x}','{x} xào','Tumis {x}','ผัด{x}','Ginisang {x}']},
+congee:{course:'staple',m:'m_congee',n:['{x}粥','{x} congee','Cháo {x}','Bubur {x}','โจ๊ก{x}','Lugaw na may {x}']},
+mash:{course:'staple',m:'m_mash',n:['{x}泥','Mashed {x}','{x} nghiền','{x} tumbuk','{x}บด','Minasang {x}']},
+nsoup:{course:'staple',m:'m_nsoup',n:['軟煮{x}湯','Soft {x} in soup','{x} nước nấu mềm','{x} kuah lembut','{x}น้ำต้มนิ่ม','Malambot na {x} sa sabaw']},
+soup:{course:'soup',m:'m_soup',n:['{x}湯','{x} soup','Canh {x}','Sup {x}','ซุป{x}','Sabaw na {x}']},
+fsoft:{course:'dessert',m:'m_fruit',n:['{x}軟丁','Soft {x} cubes','{x} cắt hạt lựu','Potongan {x} lunak','{x}หั่นเต๋า','Hiniwang {x}']},
+fpuree:{course:'dessert',m:'m_fruit',n:['{x}果泥','{x} purée','{x} xay nhuyễn','Puree {x}','{x}บดละเอียด','Purée na {x}']},
+drink:{course:'dessert',m:'m_drink',n:['溫{x}','Warm {x}','{x} ấm','{x} hangat','{x}อุ่น','Mainit na {x}']},
+};
+const TEX=['7','7ec','6','5','4'];
+const TARGET=25;
+
+/* ---------------- state ---------------- */
+const KEY='silvermeal.v1';
+let S;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return iso(d)};
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysTo=s=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((parseD(s)-t)/864e5)};
+const uid=()=>Math.random().toString(36).slice(2,10);
+function sample(){
+  const inv=[['milk',2,'L',0,'buy'],['tofu',3,'kg',-1,'donate'],['sweetpotato',20,'kg',2,'donate'],['cabbage',6,'kg',1,'buy'],['milkfish',4,'kg',3,'buy'],['pumpkin',5,'kg',2,'donate'],['banana',4,'kg',1,'donate'],['egg',60,'pcs',12,'buy'],['rice',25,'kg',90,'donate'],['oats',3,'kg',150,'buy'],['spleaf',3,'kg',4,'buy']]
+    .map(([c,q,u,d,s],i)=>({id:uid(),cid:c,name:'',cat:CATBY[c].cat,qty:q,unit:u,exp:addDays(d),src:s,added:addDays(-i)}));
+  const recs=[];
+  const mk=(tpl,c,pct,dago,cost)=>{const lab=CATBY[c].names;recs.push({date:addDays(-dago),key:tpl+':'+c,names:tname(tpl,lab),servings:40,cost,pct})};
+  mk('congee','sweetpotato',10,1,8);mk('braise','pork',60,1,22);mk('vfry','cabbage',35,1,6);mk('fsoft','banana',5,1,5);
+  mk('steam','milkfish',15,3,28);mk('vstew','pumpkin',10,3,6);mk('braise','pork',55,5,22);mk('congee','sweetpotato',20,5,8);
+  return {v:1,sample:true,view:'inventory',filter:'all',lang:{p:'zh',s:'en'},inv,records:recs,menu:null,fb:null,planSel:null,servings:40,tex:'6',mode:'local',apiKey:''};
+}
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||S.v!==1)S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------------- i18n helpers ---------------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=()=>S.lang.p, SL=()=>(S.lang.s&&S.lang.s!==S.lang.p)?S.lang.s:null;
+function obj(key,vars={}){const a=D[key];const o={};LK.forEach((l,i)=>{let s=a?(a[i]??a[1]):key;o[l]=s.replace(/\{(\w+)\}/g,(m,k)=>{const v=vars[k];return v==null?m:(typeof v==='object'?(v[l]??v.en??Object.values(v)[0]):v)})});return o}
+const pick=(o,l)=>o?(o[l]??o.en??o.zh??Object.values(o)[0]??''):'';
+function bi(o,cls=''){if(typeof o==='string')o=obj(o);const s=SL();const a=pick(o,P()),b=s?pick(o,s):'';return `<span class="bi ${cls}"><span class="p">${esc(a)}</span>${b&&b!==a?`<span class="s">${esc(b)}</span>`:''}</span>`}
+const t=(k,v,c)=>bi(obj(k,v),c);
+function para(o){if(typeof o==='string')o=obj(o);const s=SL();const a=pick(o,P()),b=s?pick(o,s):'';return `<div class="para"><span class="p">${esc(a)}</span>${b&&b!==a?`<span class="s">${esc(b)}</span>`:''}</div>`}
+function plain(o){if(typeof o==='string')o=obj(o);const s=SL();const a=pick(o,P()),b=s?pick(o,s):'';return b&&b!==a?`${a} / ${b}`:a}
+const all=s=>Object.fromEntries(LK.map(l=>[l,s]));
+function tname(tpl,lab){const n=TPL[tpl].n;const o={};LK.forEach((l,i)=>o[l]=n[i].replace('{x}',lab[l]??lab.en));return o}
+const label=it=>it.cid&&CATBY[it.cid]?CATBY[it.cid].names:all(it.name);
+const unitO=u=>({pcs:obj('u_pcs'),pack:obj('u_pack'),box:obj('u_box'),can:obj('u_can')}[u]||all(u));
+function status(it){const d=daysTo(it.exp);return d<0?'expired':d===0?'red':d<=3?'yellow':'green'}
+function whenO(it){const d=daysTo(it.exp);return d<0?obj('expired_ago',{n:-d}):d===0?obj('today'):obj('days_left',{n:d})}
+const money=n=>'NT$'+Math.round(n).toLocaleString();
+let toastT;function toast(o){const el=document.getElementById('toast');el.textContent=plain(o);el.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),3200)}
+
+/* ---------------- header ---------------- */
+function renderHeader(){
+  document.documentElement.lang=LANGS[P()].html;
+  document.getElementById('sub').textContent=plain('app_sub');
+  document.getElementById('lblP').textContent=plain('lang_primary');
+  document.getElementById('lblS').textContent=plain('lang_second');
+  const lp=document.getElementById('langP'),ls=document.getElementById('langS');
+  lp.innerHTML=LK.map(l=>`<option value="${l}" ${l===S.lang.p?'selected':''}>${LANGS[l].label}</option>`).join('');
+  ls.innerHTML=`<option value="">${esc(pick(obj('lang_none'),P()))}</option>`+LK.map(l=>`<option value="${l}" ${l===S.lang.s?'selected':''}>${LANGS[l].label}</option>`).join('');
+  const tabs=[['inventory','tab_inv'],['planner','tab_plan'],['feedback','tab_fb'],['about','tab_about']];
+  document.getElementById('nav').innerHTML=tabs.map(([v,k])=>`<button data-act="view" data-v="${v}" aria-current="${S.view===v}">${t(k)}</button>`).join('');
+}
+
+/* ---------------- inventory ---------------- */
+const sorted=()=>[...S.inv].sort((a,b)=>a.exp.localeCompare(b.exp)||a.added.localeCompare(b.added));
+function renderInventory(){
+  const groups={expired:0,red:0,yellow:0,green:0};S.inv.forEach(i=>groups[status(i)]++);
+  const cells=[['expired','dead','st_expired'],['red','red','st_red'],['yellow','yellow','st_yellow'],['green','green','st_green']];
+  const list=sorted().filter(i=>S.filter==='all'||status(i)===S.filter);
+  const catOpts=CAT.map(c=>`<option value="${c.id}">${esc(plain(c.names))}</option>`).join('');
+  return `
+  <section class="board">${cells.map(([k,c,l])=>`<button class="cell ${c}" data-act="filter" data-v="${k}" aria-pressed="${S.filter===k}"><b>${groups[k]}</b>${t(l)}</button>`).join('')}</section>
+  <div class="wrap"><div class="grid2">
+   <form id="addForm" class="panel" autocomplete="off">
+    <h2>${t('inv_add')}</h2>
+    <label class="snap" for="snapFile">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="32" rx="7" fill="var(--brand)"/><rect x="17" y="7" width="18" height="8" rx="3" fill="var(--brand)"/><circle cx="26" cy="28" r="10" fill="var(--bg)"/><circle cx="26" cy="28" r="6" fill="var(--brand)"/><circle cx="40" cy="19" r="2" fill="var(--bg)"/></svg>
+      <span><b>${t('snap')}</b><br><span class="msg">${t('snap_hint')}</span></span>
+    </label>
+    <input type="file" id="snapFile" accept="image/*" capture="environment" class="hidden">
+    <div id="ocrBox" class="preview hidden"><img id="ocrImg" alt=""><div id="ocrMsg" class="msg"></div></div>
+    <div class="field"><span>${t('f_pick')}</span><select id="fCid"><option value="">${esc(plain('choose'))}</option>${catOpts}</select></div>
+    <div class="field"><span>${t('f_custom')}</span><input id="fName" maxlength="40"></div>
+    <div class="field hidden" id="catWrap"><span>${t('f_cat')}</span><select id="fCat">${['protein','dairy','starch','veg','fruit'].map(c=>`<option value="${c}">${esc(plain('cat_'+c))}</option>`).join('')}</select></div>
+    <div class="two">
+      <div class="field"><span>${t('f_qty')}</span><input id="fQty" type="number" min="0" step="0.1" value="1" inputmode="decimal"></div>
+      <div class="field"><span>${t('f_unit')}</span><select id="fUnit">${['kg','g','L','pcs','pack','box','can'].map(u=>`<option value="${u}">${esc(plain(unitO(u)))}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><span>${t('f_expiry')}</span><input id="fExp" type="date">
+      <div class="quick">${[0,1,3,7,30].map(n=>`<button type="button" class="chip" data-act="qd" data-n="${n}">+${n}</button>`).join('')}</div></div>
+    <div class="field"><span>${t('f_source')}</span><div class="chips">
+      <label class="chip"><input type="radio" name="fSrc" value="buy" checked style="width:auto;min-height:0"> ${esc(plain('src_buy'))}</label>
+      <label class="chip"><input type="radio" name="fSrc" value="donate" style="width:auto;min-height:0"> ${esc(plain('src_donate'))}</label></div></div>
+    <button class="btn full" type="submit">${t('btn_save')}</button>
+   </form>
+   <section>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
+      <h2>${t('stock_t')}</h2>
+      ${S.filter!=='all'?`<button class="btn ghost sm" data-act="filter" data-v="all">${t('show_all')}</button>`:''}
+    </div>
+    <p class="note">${t('fifo_note')}</p>
+    ${S.sample?`<div class="sample">${t('sample_note')}<button class="btn ghost sm" data-act="clear">${t('clear_all')}</button></div>`:''}
+    <div class="list">${list.length?list.map(itemRow).join(''):`<div class="empty">${t('inv_empty')}</div>`}</div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" data-act="view" data-v="planner">${t('to_planner')} →</button>
+      ${!S.sample?`<button class="btn ghost" data-act="sample">${t('load_sample')}</button><button class="btn ghost" data-act="clear">${t('clear_all')}</button>`:''}
+    </div>
+   </section>
+  </div></div>`;
+}
+function itemRow(it){
+  const st=status(it);
+  return `<div class="item ${st}"><div class="bar"></div>
+   <div><div class="nm">${bi(label(it),'row')}</div>
+    <div class="meta"><span class="when">${bi(whenO(it),'row')}</span><span>${esc(it.exp)}</span><span>${esc(it.qty)} ${esc(pick(unitO(it.unit),P()))}</span><span>${bi(obj(it.src==='donate'?'src_donate':'src_buy'),'row')}</span></div></div>
+   <div class="acts"><button class="btn ghost sm" data-act="used" data-id="${it.id}">${t('btn_used')}</button><button class="btn ghost sm" data-act="discard" data-id="${it.id}">${t('btn_discard')}</button></div></div>`;
+}
+
+/* ---------- OCR ---------- */
+let tessP;
+function loadTess(){if(window.Tesseract)return Promise.resolve();if(!tessP)tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(s)});return tessP}
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function findExpiry(raw){
+  const txt=raw.replace(/(\d)[oO](?=\d)/g,'$10').replace(/(\d)[lI|](?=\d)/g,'$11').replace(/(\d)\s*[oO]\b/g,'$10');
+  const out=[];
+  const ok=(y,m,d)=>{if(y<2000||y>2100||m<1||m>12||d<1||d>31)return null;const dt=new Date(y,m-1,d);return dt.getMonth()===m-1?iso(dt):null};
+  const push=(idx,y,m,d)=>{const v=ok(y,m,d);if(v){const pre=txt.slice(Math.max(0,idx-24),idx);out.push({v,kw:/有效|到期|期限|賞味|保存|EXP|BB|BEST|USE|HSD|ED\b|kadaluarsa|หมดอายุ/i.test(pre)})}};
+  let m;
+  const R=[[/(\d{4})\s*[.\/\-年]\s*(\d{1,2})\s*[.\/\-月]\s*(\d{1,2})/g,x=>[+x[1],+x[2],+x[3]]],
+   [/(?<!\d)(\d{3})[.\/\-](\d{1,2})[.\/\-](\d{1,2})(?!\d)/g,x=>[+x[1]+1911,+x[2],+x[3]]],
+   [/(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)/g,x=>[+x[1],+x[2],+x[3]]],
+   [/(?<!\d)(\d{1,2})[.\/\-](\d{1,2})[.\/\-](\d{4})(?!\d)/g,x=>+x[2]>12?[+x[3],+x[1],+x[2]]:[+x[3],+x[2],+x[1]]],
+   [/(?<![\d.\/\-])(\d{2})[.\/\-](\d{2})[.\/\-](\d{2})(?![\d.\/\-])/g,x=>[2000+ +x[1],+x[2],+x[3]]],
+   [/(\d{1,2})\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*(\d{4}|\d{2})/gi,x=>[x[3].length===2?2000+ +x[3]:+x[3],MON[x[2].toLowerCase()],+x[1]]]];
+  for(const [re,f] of R){re.lastIndex=0;while((m=re.exec(txt))){const [y,mo,d]=f(m);push(m.index,y,mo,d)}}
+  if(!out.length)return null;
+  const kw=out.filter(o=>o.kw);const pool=kw.length?kw:out;
+  return pool.map(o=>o.v).sort().pop();
+}
+async function runOCR(file){
+  const box=document.getElementById('ocrBox'),img=document.getElementById('ocrImg'),msg=document.getElementById('ocrMsg');
+  box.classList.remove('hidden');img.src=URL.createObjectURL(file);
+  msg.className='msg';msg.innerHTML=`<span style="display:flex;gap:8px;align-items:center"><span class="spin"></span>${t('ocr_running')}</span>`;
+  try{
+    await loadTess();
+    const r=await window.Tesseract.recognize(file,'eng');
+    const d=findExpiry(r.data.text||'');
+    if(d){document.getElementById('fExp').value=d;msg.className='msg ok';msg.innerHTML=`${t('ocr_found')} <b>${esc(d)}</b>`}
+    else{msg.className='msg bad';msg.innerHTML=t('ocr_none')}
+  }catch(e){msg.className='msg bad';msg.innerHTML=t('ocr_fail')}
+}
+function addItem(e){
+  e.preventDefault();
+  const g=id=>document.getElementById(id);
+  const cid=g('fCid').value,name=g('fName').value.trim(),exp=g('fExp').value;
+  if(!cid&&!name){toast('need_name');return}
+  if(!exp){toast('need_date');return}
+  const useCid=name?'':cid;
+  S.inv.push({id:uid(),cid:useCid,name,cat:useCid?CATBY[useCid].cat:g('fCat').value,qty:+g('fQty').value||0,unit:g('fUnit').value,exp,src:document.querySelector('input[name=fSrc]:checked').value,added:addDays(0)});
+  S.planSel=null;save();toast('added');render();
+}
+
+/* ---------------- planner ---------------- */
+function stats(){const m={};S.records.forEach(r=>{const x=m[r.key]||(m[r.key]={sum:0,n:0,names:r.names});x.sum+=r.pct;x.n++;x.names=r.names});Object.values(m).forEach(x=>x.avg=x.sum/x.n);return m}
+const usable=()=>sorted().filter(i=>status(i)!=='expired');
+function defaultSel(){return usable().filter(i=>['red','yellow'].includes(status(i))).map(i=>i.id)}
+function resolve(it){const c=it.cid&&CATBY[it.cid];return {it,id:it.cid||('c_'+it.id),cat:it.cat,p:c?c.p:CATDEF[it.cat].p,price:c?c.price:CATDEF[it.cat].price,lab:label(it)}}
+const toKg=(q,u)=>u==='kg'||u==='L'?q:u==='g'?q/1000:null;
+function planLocal(ids,servings,tex){
+  const st=stats();let notes=[];
+  const items=ids.map(id=>S.inv.find(i=>i.id===id)).filter(Boolean).sort((a,b)=>a.exp.localeCompare(b.exp)).map(resolve);
+  const by=c=>items.filter(x=>x.cat===c);
+  const soft=['6','5','4'].includes(tex);
+  const used=new Set();const dishes=[];
+  const mkDish=(tplList,x,grams,buy)=>{
+    let chosen=tplList[0],changed=false;
+    for(const k of tplList){const s=st[k+':'+x.id];if(!s||s.avg<50){chosen=k;break}chosen=tplList[tplList.length-1]}
+    const s0=st[tplList[0]+':'+x.id];if(chosen!==tplList[0]&&s0&&s0.avg>=50)changed=true;
+    const tp=TPL[chosen];
+    const steps=(tp.m==='m_drink'?[tp.m,...(['5','4'].includes(tex)?['liquid_tip']:[]),'s_temp']:['s_wash',tp.m,'texd_'+tex,'s_salt','s_temp']).map(k=>obj(k));
+    const d={key:chosen+':'+x.id,course:tp.course,names:tname(chosen,x.lab),steps,ings:[{lab:x.lab,g:grams,buy:!!buy,inv:x.it}],protein:grams*x.p/100,cost:grams/1000*x.price,note:changed?obj('low_score_note'):null};
+    if(x.it)used.add(x.it.id);dishes.push(d);return d};
+  // main
+  const prots=by('protein');
+  if(prots.length)mkDish(['steam','braise'],prots[0],80);
+  else{const egg=resolve({cid:'egg',cat:'protein'});egg.it=null;mkDish(['steam','braise'],egg,80,true);notes.push(obj('no_protein'))}
+  // veg
+  const vegs=by('veg');
+  if(vegs[0])mkDish(soft?['vstew','vfry']:['vfry','vstew'],vegs[0],100);
+  // staple
+  const sts=by('starch');
+  if(sts[0]){const x=sts[0];const list=x.id==='noodle'?['nsoup']:['rice','oats'].includes(x.id)?['congee']:['mash','congee'];mkDish(list,x,['rice','oats','noodle'].includes(x.id)?40:120)}
+  else{const r=resolve({cid:'rice',cat:'starch'});r.it=null;mkDish(['congee'],r,40)}
+  // soup
+  const soupSrc=vegs[1]||prots[1];
+  if(soupSrc)mkDish(['soup'],soupSrc,soupSrc.cat==='protein'?50:80);
+  // dessert / drink
+  const fr=by('fruit')[0],dy=by('dairy')[0];
+  if(fr)mkDish(['4','5'].includes(tex)?['fpuree']:['fsoft','fpuree'],fr,80);
+  if(dy)mkDish(['drink'],dy,240);
+  // leftovers join the soup or the veg dish
+  const rest=items.filter(x=>!used.has(x.it.id));
+  if(rest.length){const host=dishes.find(d=>d.course==='soup')||dishes.find(d=>d.course==='veg')||dishes[0];rest.forEach(x=>{const g=x.cat==='protein'?30:40;host.ings.push({lab:x.lab,g,inv:x.it});host.protein+=g*x.p/100;host.cost+=g/1000*x.price;used.add(x.it.id)})}
+  if(sts.length>=2||(sts.length&&!prots.length))notes.push(obj('starch_warn'));
+  // stock check
+  dishes.forEach(d=>d.ings.forEach(i=>{if(!i.inv)return;const have=toKg(i.inv.qty,i.inv.unit);const need=i.g*servings/1000;if(have!=null&&have<need)notes.push(obj('short_stock',{x:i.lab,a:need.toFixed(1)+' kg',b:have.toFixed(1)+' kg'}))}));
+  if(['5','4'].includes(tex))notes.push(obj('liquid_tip'));
+  return finish({mode:'local',dishes,notes},servings,tex,st);
+}
+function finish(menu,servings,tex,st){
+  menu.servings=servings;menu.tex=tex;menu.created=new Date().toISOString();
+  menu.protein=menu.protein??menu.dishes.reduce((a,d)=>a+d.protein,0);
+  const gap=Math.max(0,TARGET-menu.protein);menu.gap=gap;
+  menu.buy=gap>0?[
+    obj('buy_line',{x:CATBY.egg.names,n:Math.ceil(gap/7),u:obj('u_pcs'),t:Math.ceil(gap/7)*servings}),
+    obj('buy_line',{x:CATBY.tofu.names,n:Math.ceil(gap/8*10)*10,u:'g',t:Math.ceil(gap/8*10)*10*servings}),
+    obj('buy_line',{x:CATBY.soymilk.names,n:Math.ceil(gap/3.6*10)*10,u:'ml',t:Math.ceil(gap/3.6*10)*10*servings}),
+  ]:menu.buy||[];
+  menu.records=Object.values(st).reduce((a,x)=>a+x.n,0);
+  return menu;
+}
+/* ---------- Claude ---------- */
+async function planAI(ids,servings,tex){
+  const st=stats();
+  const items=ids.map(id=>S.inv.find(i=>i.id===id)).filter(Boolean).map(it=>({name_zh:label(it).zh,name_en:label(it).en,category:it.cat,days_left:daysTo(it.exp),quantity:it.qty+' '+it.unit,source:it.src}));
+  const prefs=Object.values(st).map(x=>({dish:x.names.zh+' / '+x.names.en,avg_leftover_pct:Math.round(x.avg),times:x.n}));
+  const pl=LANGS[P()].label,sl=SL()?LANGS[SL()].label:pl;
+  const tx={type:'object',additionalProperties:false,required:['a','b'],properties:{a:{type:'string'},b:{type:'string'}}};
+  const schema={type:'object',additionalProperties:false,required:['dishes','protein_per_person_g','shopping','notes'],properties:{
+    dishes:{type:'array',items:{type:'object',additionalProperties:false,required:['course','name','ingredients','grams_per_serving','protein_g','cost_ntd','texture','steps'],properties:{
+      course:{type:'string',enum:['main','veg','staple','soup','dessert']},name:tx,ingredients:{type:'array',items:tx},grams_per_serving:{type:'number'},protein_g:{type:'number'},cost_ntd:{type:'number'},texture:tx,steps:{type:'array',items:tx}}}},
+    protein_per_person_g:{type:'number'},shopping:{type:'array',items:tx},notes:{type:'array',items:tx}}};
+  const system=`You are a dietitian and head cook for a Taiwanese community meal center / long-term care kitchen that serves seniors. Plan one group lunch.
+Rules: use the listed ingredients that expire soonest first (FIFO); never use expired food; follow IDDSI texture level ${tex} for every dish and explain how to reach it; aim for at least ${TARGET} g protein per person per meal (ESPEN geriatric guidance, sarcopenia prevention); low salt and low oil; avoid hard, dry, sticky or bony foods. Prefer dishes with low past leftover rates and change the method or seasoning for dishes with high leftover rates.
+Steps must be short, concrete and easy for volunteer and migrant cooks. Every text field is an object: "a" written in ${pl}, "b" the same meaning written in ${sl}. Use 3 to 5 dishes. cost_ntd is the estimated ingredient cost per serving in New Taiwan dollars. If protein falls short, list foods to buy in "shopping" with amounts for all ${servings} servings.`;
+  const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');
+  const Anthropic=mod.default||mod.Anthropic;
+  const client=new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true});
+  const resp=await client.beta.messages.create({
+    model:'claude-opus-5-5',max_tokens:16000,
+    betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+    thinking:{type:'adaptive'},
+    output_config:{effort:'medium',format:{type:'json_schema',schema}},
+    system,
+    messages:[{role:'user',content:JSON.stringify({servings,iddsi_level:tex,ingredients:items,past_leftovers:prefs})}],
+  });
+  if(resp.stop_reason==='refusal')throw new Error('refusal');
+  if(resp.stop_reason==='max_tokens')throw new Error('output too long');
+  const text=resp.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+  const data=JSON.parse(text);
+  const p=P(),s=SL()||'en';
+  const T=x=>{const o={en:x.b};o[s]=x.b;o[p]=x.a;return o};
+  const dishes=data.dishes.map(d=>({key:'ai:'+d.name.a,course:d.course,names:T(d.name),steps:[T(d.texture),...d.steps.map(T)],ings:d.ingredients.map(i=>({lab:T(i),g:null})),protein:d.protein_g,cost:d.cost_ntd,note:null}));
+  const menu={mode:'ai',dishes,notes:[obj('ai_made'),...data.notes.map(T)],protein:data.protein_per_person_g,buy:data.shopping.map(T)};
+  const out=finish(menu,servings,tex,st);
+  if(out.gap>0&&data.shopping.length)out.buy=data.shopping.map(T);
+  return out;
+}
+function renderPlanner(){
+  const us=usable();
+  if(!S.planSel)S.planSel=defaultSel();
+  const sel=new Set(S.planSel);
+  return `<div class="wrap"><div class="grid2 wide">
+   <section class="panel">
+    <h2>${t('plan_pick')}</h2>
+    ${us.length?`<div class="pick">${us.map(i=>`<label><input type="checkbox" data-act="sel" value="${i.id}" ${sel.has(i.id)?'checked':''}><span class="dot ${status(i)}"></span><span style="flex:1">${bi(label(i),'row')}</span><span class="msg" style="white-space:nowrap">${esc(pick(whenO(i),P()))}</span></label>`).join('')}</div>`:`<div class="empty">${t('plan_no_items')}</div>`}
+    <div class="field"><span>${t('plan_servings')}</span><input id="pServ" type="number" min="1" max="500" value="${S.servings}" inputmode="numeric"></div>
+    <div class="field"><span>${t('plan_texture')}</span><div class="seg">${TEX.map(x=>`<label><input type="radio" name="pTex" value="${x}" ${S.tex===x?'checked':''}>${t('tex_'+x)}</label>`).join('')}</div></div>
+    <div class="field"><span>${t('plan_mode')}</span><div class="seg">
+      <label><input type="radio" name="pMode" value="local" ${S.mode==='local'?'checked':''}>${t('plan_mode_local')}</label>
+      <label><input type="radio" name="pMode" value="ai" ${S.mode==='ai'?'checked':''}>${t('plan_mode_ai')}</label></div></div>
+    <div class="field ${S.mode==='ai'?'':'hidden'}" id="keyWrap"><span>${t('ai_key')}</span><input id="pKey" type="password" placeholder="sk-ant-…" value="${esc(S.apiKey)}" autocomplete="off"><span class="msg">${t('ai_key_note')}</span></div>
+    <button class="btn full" id="goBtn" data-act="plan">${t('plan_go')}</button>
+    <div id="planMsg" class="msg" style="margin-top:10px"></div>
+   </section>
+   <section id="menuOut">${renderMenu()}</section>
+  </div></div>`;
+}
+function renderMenu(){
+  const m=S.menu;
+  if(!m)return `<div class="empty" style="padding:48px 24px">${t('plan_empty')}</div>`;
+  const pct=Math.min(100,m.protein/40*100),tg=TARGET/40*100;
+  return `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px">
+    <div><h1 style="margin:0">${t('menu_title')}</h1><div class="msg">${t('menu_for',{n:m.servings,t:obj('tex_'+m.tex)},'row')}${m.records?` · ${t('pref_used',{n:m.records},'row')}`:''}</div></div>
+    <button class="btn" data-act="tofb">${t('to_feedback')} →</button></div>
+   <div class="meter">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b>${t('protein_title')}</b><span class="msg">${t('protein_target',{n:TARGET},'row')}</span></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-top:6px"><span class="big" style="color:${m.gap>0?'var(--red)':'var(--green)'}">${m.protein.toFixed(0)}<small style="font-size:.45em"> g</small></span>
+     <div style="flex:1"><div class="mtrack"><div class="mfill" style="width:${pct}%;background:${m.gap>0?'var(--red)':'var(--green)'}"></div><div class="mtarget" style="left:${tg}%"></div></div></div></div>
+    ${m.gap>0?`<div class="warn">${t('protein_gap',{n:m.gap.toFixed(0)})}<ul style="margin:6px 0 0;padding-left:1.2em">${m.buy.map(b=>`<li>${bi(b)}</li>`).join('')}</ul></div>`:`<div class="okb">${t('protein_ok')}</div>`}
+    ${m.notes.map(n=>`<div class="warn" style="background:var(--amberbg)">${bi(n)}</div>`).join('')}
+   </div>
+   <div class="dishes">${m.dishes.map((d,i)=>`<article class="dish">
+    <div><span class="course">${esc(plain('course_'+d.course))}</span><h3>${bi(d.names)}</h3></div>
+    <div><b>${t('ingredients','','row')}</b>: ${d.ings.map(x=>`${esc(plain(x.lab))}${x.g?` ${x.g} g × ${m.servings} = ${(x.g*m.servings/1000).toFixed(1)} kg`:''}${x.buy?` <span class="flag">(${esc(plain('need_buy'))})</span>`:''}`).join('；')}</div>
+    <div class="tip"><b>${t('steps')}</b><ol>${d.steps.map(s=>`<li>${bi(s)}</li>`).join('')}</ol></div>
+    ${d.note?`<div class="flag">${bi(d.note)}</div>`:''}
+    <div class="foot"><span>${esc(pick(obj('protein_lbl'),P()))} ${d.protein.toFixed(1)} g ${esc(pick(obj('per_serv'),P()))}</span><span>≈ ${money(d.cost)} ${esc(pick(obj('per_serv'),P()))}</span>
+      <button class="btn ghost sm" data-act="speak" data-i="${i}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>${t('speak','','row')}</button></div>
+   </article>`).join('')}</div>`;
+}
+async function doPlan(){
+  const msg=document.getElementById('planMsg'),btn=document.getElementById('goBtn');
+  S.servings=Math.max(1,+document.getElementById('pServ').value||1);
+  S.tex=(document.querySelector('input[name=pTex]:checked')||{}).value||'6';
+  S.mode=(document.querySelector('input[name=pMode]:checked')||{}).value||'local';
+  const k=document.getElementById('pKey');if(k)S.apiKey=k.value.trim();
+  const ids=S.planSel.filter(id=>S.inv.some(i=>i.id===id&&status(i)!=='expired'));
+  if(!ids.length){msg.className='msg bad';msg.innerHTML=t('plan_none_sel');return}
+  save();
+  if(S.mode==='ai'&&S.apiKey){
+    btn.disabled=true;msg.className='msg';msg.innerHTML=`<span style="display:flex;gap:8px;align-items:center"><span class="spin"></span>${t('ai_running')}</span>`;
+    try{S.menu=await planAI(ids,S.servings,S.tex);msg.innerHTML=''}
+    catch(e){S.menu=planLocal(ids,S.servings,S.tex);S.menu.notes.unshift(obj('ai_error'));S.menu.notes.splice(1,0,all((e.status?e.status+' ':'')+(e.message||e).toString().slice(0,160)));msg.innerHTML=''}
+    btn.disabled=false;
+  }else S.menu=planLocal(ids,S.servings,S.tex);
+  save();document.getElementById('menuOut').innerHTML=renderMenu();
+  document.getElementById('menuOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function speak(i){
+  const d=S.menu&&S.menu.dishes[i];if(!d||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  [P(),SL()].filter(Boolean).forEach(l=>{const txt=[pick(d.names,l),...d.steps.map(s=>pick(s,l))].join('. ');const u=new SpeechSynthesisUtterance(txt);u.lang=LANGS[l].speech;u.rate=.95;speechSynthesis.speak(u)});
+}
+
+/* ---------------- feedback ---------------- */
+const LV=[0,25,50,75];
+function plate(p){
+  const f=p/100,r=22,cx=32,cy=32;let wedge='';
+  if(f>0){const a=2*Math.PI*f;const x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);wedge=`<path d="M${cx} ${cy}L${cx} ${cy-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="${p>=50?'var(--red)':'var(--amber)'}"/>`}
+  return `<svg width="72" height="64" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="35" rx="31" ry="27" fill="var(--line)"/><circle cx="32" cy="32" r="30" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-dasharray="2 3"/>${wedge}${f===0?'<path d="M22 33l7 7 13-15" stroke="var(--green)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
+}
+function renderFeedback(){
+  const fb=S.fb;
+  const rows=fb&&fb.dishes.length?fb.dishes.map((d,i)=>{const w=d.cost*d.servings*LV[d.lv]/100;return `<div class="fbrow"><div id="pl${i}">${plate(LV[d.lv])}</div>
+   <div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="nm">${bi(d.names)}</span><button class="btn ghost sm" data-act="fbdel" data-i="${i}">${t('fb_remove','','row')}</button></div>
+    <input type="range" min="0" max="3" step="1" value="${d.lv}" data-act="lv" data-i="${i}" aria-label="${esc(plain(d.names))}">
+    <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%+</span></div>
+    <div class="fbnums"><label>${esc(plain('fb_servings'))}<input type="number" min="1" value="${d.servings}" data-act="fbnum" data-f="servings" data-i="${i}"></label>
+     <label>${esc(plain('fb_cost'))}<input type="number" min="0" step="1" value="${Math.round(d.cost)}" data-act="fbnum" data-f="cost" data-i="${i}"></label>
+     <div><span class="msg">${t('fb_waste','','row')}</span><div class="waste" id="w${i}" style="color:${w>0?'var(--red)':'var(--green)'}">${money(w)}</div></div></div></div></div>`}).join(''):`<div class="empty">${t('fb_none')}</div>`;
+  const tot=fb?fb.dishes.reduce((a,d)=>a+d.cost*d.servings*LV[d.lv]/100,0):0;
+  return `<div class="wrap"><div class="grid2 fbgrid">
+   <section>
+    <h1>${t('fb_title')}</h1><p class="note">${t('fb_hint')}</p>
+    <div class="list" id="fbList">${rows}</div>
+    <form id="addDish" style="display:flex;gap:8px;margin-top:12px"><input id="dishName" placeholder="${esc(plain('fb_dish_ph'))}" maxlength="40"><button class="btn ghost" type="submit" style="flex:none">${t('fb_add_dish','','row')}</button></form>
+    ${fb&&fb.dishes.length?`<div class="panel" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="msg">${t('fb_total','','row')}</div><div class="big" id="wTot" style="color:var(--red)">${money(tot)}</div></div><button class="btn" data-act="fbsave">${t('fb_save')}</button></div>`:''}
+   </section>
+   <section class="panel">${renderDash()}</section>
+   </div></div>`;
+}
+function renderDash(){
+  const R=S.records;
+  if(!R.length)return `<h2>${t('dash_title')}</h2><div class="empty">${t('dash_empty')}</div>`;
+  const wk=addDays(-7);
+  const week=R.filter(r=>r.date>=wk).reduce((a,r)=>a+r.cost*r.servings*r.pct/100,0);
+  const avg=R.reduce((a,r)=>a+r.pct,0)/R.length;
+  const st=Object.values(stats()).sort((a,b)=>b.avg-a.avg);
+  return `<h2>${t('dash_title')}</h2>
+   <div class="kpis"><div class="kpi"><b style="color:var(--red)">${money(week)}</b><span>${t('dash_week','','row')}</span></div>
+    <div class="kpi"><b>${avg.toFixed(0)}%</b><span>${t('dash_avg','','row')}</span></div>
+    <div class="kpi"><b>${R.length}</b><span>${t('dash_meals','','row')}</span></div></div>
+   <h3 style="font-size:16px">${t('dash_rank')}</h3>
+   <div class="rank">${st.map(x=>{const sc=Math.round(100-x.avg);const c=x.avg>=50?'var(--red)':x.avg>=25?'var(--amber)':'var(--green)';return `<div class="rk"><div class="t">${bi(x.names,'row')} <span class="msg">· ${esc(pick(obj('times',{n:x.n}),P()))}</span></div>
+     <div class="tr"><i style="width:${sc}%;background:${c}"></i></div><div class="v">${sc}</div>
+     <div class="adv msg">${x.avg>=50?t('advice_low','','row'):x.avg<20?t('advice_ok','','row'):''}</div></div>`}).join('')}</div>`;
+}
+function updateFbRow(i){
+  const d=S.fb.dishes[i];const w=d.cost*d.servings*LV[d.lv]/100;
+  document.getElementById('pl'+i).innerHTML=plate(LV[d.lv]);
+  const el=document.getElementById('w'+i);el.textContent=money(w);el.style.color=w>0?'var(--red)':'var(--green)';
+  const tot=S.fb.dishes.reduce((a,d)=>a+d.cost*d.servings*LV[d.lv]/100,0);
+  const te=document.getElementById('wTot');if(te)te.textContent=money(tot);
+}
+
+/* ---------------- about ---------------- */
+const ICON={
+ cam:'<svg viewBox="0 0 44 44"><rect x="3" y="11" width="38" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="6" width="14" height="6" rx="2" fill="currentColor"/></svg>',
+ light:'<svg viewBox="0 0 44 44"><rect x="12" y="2" width="20" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="12" r="4" fill="currentColor"/><circle cx="22" cy="22" r="4" fill="currentColor" opacity=".6"/><circle cx="22" cy="32" r="4" fill="currentColor" opacity=".35"/></svg>',
+ bowl:'<svg viewBox="0 0 44 44"><path d="M4 20h36a18 16 0 0 1-36 0z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 14c0-4 4-4 4-8M24 14c0-4 4-4 4-8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ slide:'<svg viewBox="0 0 44 44"><line x1="4" y1="22" x2="40" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="22" r="7" fill="currentColor"/><path d="M6 32h4M18 32h4M30 32h4" stroke="currentColor" stroke-width="3"/></svg>'};
+function renderAbout(){
+  return `<div class="wrap" style="padding-top:28px">
+   <h1>${t('about_h')}</h1>${para('about_lead')}
+   <div class="loop" style="margin-top:20px">${[['cam','loop1'],['light','loop2'],['bowl','loop3'],['slide','loop4']].map(([ic,k],i)=>`<div class="st">${ICON[ic]}<b>${i+1}. ${t(k)}</b></div>`).join('')}</div>
+   <div class="aboutgrid">
+    <section><h2>${t('about_bg_t')}</h2>${para('about_bg')}
+     <h2 style="margin-top:24px">${t('target_t')}</h2>${para('target')}
+     <h2 style="margin-top:24px">${t('multi_t')}</h2>${para('multi')}</section>
+    <section><h2>${t('about_prob_t')}</h2>
+     ${[1,2,3].map(n=>`<div class="prob"><h3>${t('prob'+n+'_t')}</h3>${para('prob'+n)}</div>`).join('')}</section>
+   </div>
+   <section style="margin-top:12px"><h2>${t('about_sol_t')}</h2>${para('about_sol')}
+    <div class="aboutgrid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))">
+     ${[['tab_inv','feat1'],['tab_plan','feat2'],['tab_fb','feat3']].map(([h,f])=>`<div class="feat"><h3>${t(h)}</h3>${para(f)}</div>`).join('')}</div></section>
+   <section style="margin-top:12px"><h2>${t('refs_t')}</h2><ol class="refs">
+    <li>Cichero, J. A., Lam, P., Steele, C. M., Hanson, B., Chen, J., Dantas, R. O., … &amp; Stanschus, S. (2017). Development of international terminology and definitions for texture-modified foods and thickened fluids used in dysphagia management: The IDDSI framework. <i>Dysphagia, 32</i>(2), 293–314.</li>
+    <li>Food and Agriculture Organization of the United Nations (FAO). (2019). <i>The state of food and agriculture 2019: Moving forward on food loss and waste reduction.</i> FAO.</li>
+    <li>Health Promotion Administration, Ministry of Health and Welfare (Taiwan). (2019). <i>Senior nutrition and food texture modification handbook</i> [高齡營養飲食質地衛教手冊]. Ministry of Health and Welfare.</li>
+    <li>Volkert, D., Beck, A. M., Cederholm, T., Cruz-Jentoft, A., Goisser, S., Hooper, L., … &amp; Bischoff, S. C. (2019). ESPEN guideline on clinical nutrition and hydration in geriatrics. <i>Clinical Nutrition, 38</i>(1), 10–47.</li></ol></section>
+  </div>`;
+}
+
+/* ---------------- render & events ---------------- */
+const main=document.getElementById('main');
+function render(){
+  renderHeader();
+  main.innerHTML=S.view==='planner'?renderPlanner():S.view==='feedback'?renderFeedback():S.view==='about'?renderAbout():renderInventory();
+  if(S.view==='inventory')document.getElementById('fExp').value=addDays(3);
+}
+function go(v){S.view=v;save();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
+let armed=null;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='view')go(b.dataset.v);
+  else if(a==='filter'){S.filter=S.filter===b.dataset.v?'all':b.dataset.v;save();render()}
+  else if(a==='qd'){document.getElementById('fExp').value=addDays(+b.dataset.n)}
+  else if(a==='used'||a==='discard'){S.inv=S.inv.filter(i=>i.id!==b.dataset.id);S.planSel=null;save();render()}
+  else if(a==='clear'){if(armed!==b){armed=b;b.innerHTML=t('confirm');return}S={...sample(),inv:[],records:[],sample:false,lang:S.lang};save();render()}
+  else if(a==='sample'){S={...sample(),lang:S.lang};save();render()}
+  else if(a==='plan')doPlan();
+  else if(a==='speak')speak(+b.dataset.i);
+  else if(a==='tofb'){const m=S.menu;S.fb={date:addDays(0),dishes:m.dishes.map(d=>({key:d.key,names:d.names,servings:m.servings,cost:Math.max(1,Math.round(d.cost)),lv:0}))};save();go('feedback')}
+  else if(a==='fbdel'){S.fb.dishes.splice(+b.dataset.i,1);save();render()}
+  else if(a==='fbsave'){S.fb.dishes.forEach(d=>S.records.push({date:addDays(0),key:d.key,names:d.names,servings:d.servings,cost:d.cost,pct:LV[d.lv]}));S.fb=null;save();toast('fb_saved');render()}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='langP'){S.lang.p=el.value;save();render()}
+  else if(el.id==='langS'){S.lang.s=el.value;save();render()}
+  else if(el.id==='snapFile'&&el.files[0])runOCR(el.files[0]);
+  else if(el.dataset.act==='sel'){const s=new Set(S.planSel);el.checked?s.add(el.value):s.delete(el.value);S.planSel=[...s];save()}
+  else if(el.name==='pMode'){S.mode=el.value;save();document.getElementById('keyWrap').classList.toggle('hidden',el.value!=='ai')}
+  else if(el.name==='pTex'){S.tex=el.value;save()}
+  else if(el.id==='pKey'){S.apiKey=el.value.trim();save()}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.act==='lv'){S.fb.dishes[+el.dataset.i].lv=+el.value;save();updateFbRow(+el.dataset.i)}
+  else if(el.dataset.act==='fbnum'){S.fb.dishes[+el.dataset.i][el.dataset.f]=Math.max(0,+el.value||0);save();updateFbRow(+el.dataset.i)}
+  else if(el.id==='fName'){document.getElementById('catWrap').classList.toggle('hidden',!el.value.trim())}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='addForm')addItem(e);
+  else if(e.target.id==='addDish'){e.preventDefault();const v=document.getElementById('dishName').value.trim();if(!v)return;S.fb=S.fb||{date:addDays(0),dishes:[]};S.fb.dishes.push({key:'custom:'+v,names:all(v),servings:S.servings||40,cost:20,lv:0});save();render()}
+});
+const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
+window.addEventListener('hashchange',fromHash);
+fromHash();render();
+window.SilverMeal={findExpiry,planLocal};
+}
+</script>
+</body>
+</html>
