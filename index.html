@@ -193,6 +193,11 @@ inv_add:['新增入庫','Add stock','Nhập kho','Tambah stok','เพิ่ม�
 snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để đọc hạn dùng','Foto label untuk membaca tanggal','ถ่ายฉลากเพื่ออ่านวันที่','Kunan ang label para mabasa ang petsa'],
 snap_hint:['拍下食品標籤，自動讀取有效日期，辨識後請再確認一次。','Photograph the food label and the date is read automatically. Please double-check it.','Chụp nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto label makanan, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan ang label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
 ocr_running:['辨識中…第一次需要下載辨識模型','Reading… the first time downloads the reader','Đang đọc… lần đầu cần tải mô hình','Membaca… pertama kali perlu mengunduh model','กำลังอ่าน… ครั้งแรกต้องดาวน์โหลดโมเดล','Binabasa… unang beses ay magda-download'],
+ocr_dl:['載入辨識模型','Loading the reader','Đang tải trình đọc','Memuat pembaca','กำลังโหลดตัวอ่าน','Nilo-load ang reader'],
+ocr_read:['辨識文字','Reading text','Đang đọc chữ','Membaca teks','กำลังอ่านข้อความ','Binabasa ang teksto'],
+ocr_cancel:['取消','Cancel','Hủy','Batal','ยกเลิก','Kanselahin'],
+ocr_timeout:['辨識太久，已自動停止，請直接在下方輸入日期。','This took too long and was stopped. Please type the date below.','Quá lâu nên đã dừng. Vui lòng nhập ngày bên dưới.','Terlalu lama dan dihentikan. Ketik tanggal di bawah.','ใช้เวลานานเกินไปจึงหยุด กรุณาพิมพ์วันที่ด้านล่าง','Masyadong matagal kaya itinigil. I-type ang petsa sa ibaba.'],
+ocr_manual:['已取消，請直接在下方輸入日期。','Cancelled. Please type the date below.','Đã hủy. Vui lòng nhập ngày bên dưới.','Dibatalkan. Ketik tanggal di bawah.','ยกเลิกแล้ว กรุณาพิมพ์วันที่ด้านล่าง','Kinansela. I-type ang petsa sa ibaba.'],
 ocr_found:['找到有效日期，已填入下方：','Expiry date found and filled in:','Đã tìm thấy hạn dùng:','Tanggal ditemukan:','พบวันหมดอายุ:','Nakita ang petsa:'],
 ocr_none:['讀不到日期，請手動輸入。','No date found. Please enter it by hand.','Không đọc được ngày, vui lòng nhập tay.','Tanggal tidak terbaca, isi manual.','อ่านวันที่ไม่ได้ กรุณากรอกเอง','Walang nabasang petsa, i-type na lang.'],
 ocr_fail:['無法載入辨識功能（可能離線），請手動輸入。','The reader could not load (maybe offline). Please enter the date by hand.','Không tải được trình đọc (có thể mất mạng), vui lòng nhập tay.','Pembaca gagal dimuat (mungkin offline), isi manual.','โหลดตัวอ่านไม่ได้ (อาจออฟไลน์) กรุณากรอกเอง','Hindi ma-load ang reader (offline?), i-type na lang.'],
@@ -508,8 +513,19 @@ function itemRow(it){
 }
 
 /* ---------- OCR ---------- */
-let tessP;
-function loadTess(){if(window.Tesseract)return Promise.resolve();if(!tessP)tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(s)});return tessP}
+const OCR_CDN='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const LOCAL_OCR=location.protocol!=='file:';
+const OCR_BASE=new URL('vendor/ocr/',location.href).href;
+let tessP,tessLocal=false;
+function addScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(new Error('load'))};document.head.appendChild(s)})}
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessP)tessP=(LOCAL_OCR?addScript(OCR_BASE+'tesseract.min.js').then(()=>{tessLocal=true}):Promise.reject(new Error('file'))).catch(()=>addScript(OCR_CDN)).catch(e=>{tessP=null;throw e});
+  return tessP;
+}
+function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.3)';x.drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
+let ocrJob=0,ocrWorker=null;
+function stopOCR(){ocrJob++;if(ocrWorker){const w=ocrWorker;ocrWorker=null;Promise.resolve().then(()=>w.terminate()).catch(()=>{})}}
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 function findExpiry(raw){
   const txt=raw.replace(/(\d)[oO](?=\d)/g,'$10').replace(/(\d)[lI|](?=\d)/g,'$11').replace(/(\d)\s*[oO]\b/g,'$10');
@@ -529,16 +545,33 @@ function findExpiry(raw){
   return pool.map(o=>o.v).sort().pop();
 }
 async function runOCR(file){
+  stopOCR();const job=ocrJob;
   const box=document.getElementById('ocrBox'),img=document.getElementById('ocrImg'),msg=document.getElementById('ocrMsg');
   box.classList.remove('hidden');img.src=URL.createObjectURL(file);
-  msg.className='msg';msg.innerHTML=`<span style="display:flex;gap:8px;align-items:center"><span class="spin"></span>${t('ocr_running')}</span>`;
+  const setMsg=(cls,html)=>{if(job!==ocrJob)return;msg.className='msg '+cls;msg.innerHTML=html};
+  const busy=(k,pct)=>setMsg('',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="spin"></span>${t(k,'','row')}${pct!=null?` <b>${pct}%</b>`:''}<button type="button" class="btn ghost sm" data-act="ocrcancel">${t('ocr_cancel','','row')}</button></span>`);
+  busy('ocr_running');
+  let last=Date.now(),dog;
+  const stall=new Promise((_,rej)=>{dog=setInterval(()=>{if(job!==ocrJob)rej(new Error('cancel'));else if(Date.now()-last>25000)rej(new Error('timeout'))},1000)});
+  let w=null;
   try{
-    await loadTess();
-    const r=await window.Tesseract.recognize(file,'eng');
+    await Promise.race([loadTess(),stall]);last=Date.now();
+    const opts={logger:m=>{last=Date.now();if(m.status==='recognizing text')busy('ocr_read',Math.round((m.progress||0)*100));else busy('ocr_dl',m.progress?Math.round(m.progress*100):null)},errorHandler:()=>{}};
+    if(tessLocal)Object.assign(opts,{workerPath:OCR_BASE+'worker.min.js',corePath:OCR_BASE,langPath:OCR_BASE.replace(/\/$/,''),gzip:false,workerBlobURL:false});
+    const wp=window.Tesseract.createWorker('eng',1,opts);
+    wp.then(x=>{w=x;if(job!==ocrJob)x.terminate().catch(()=>{});else ocrWorker=x}).catch(()=>{});
+    await Promise.race([wp,stall]);
+    const src=await shrink(file);last=Date.now();
+    const r=await Promise.race([w.recognize(src),stall]);
     const d=findExpiry(r.data.text||'');
-    if(d){document.getElementById('fExp').value=d;msg.className='msg ok';msg.innerHTML=`${t('ocr_found')} <b>${esc(d)}</b>`}
-    else{msg.className='msg bad';msg.innerHTML=t('ocr_none')}
-  }catch(e){msg.className='msg bad';msg.innerHTML=t('ocr_fail')}
+    if(d){document.getElementById('fExp').value=d;setMsg('ok',`${t('ocr_found')} <b>${esc(d)}</b>`)}
+    else setMsg('bad',t('ocr_none'));
+  }catch(e){
+    if(e.message!=='cancel')setMsg('bad',t(e.message==='timeout'?'ocr_timeout':'ocr_fail'));
+  }finally{
+    clearInterval(dog);
+    if(job===ocrJob){ocrWorker=null;if(w)w.terminate().catch(()=>{})}
+  }
 }
 function addItem(e){
   e.preventDefault();
@@ -814,6 +847,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='view')go(b.dataset.v);
   else if(a==='filter'){S.filter=S.filter===b.dataset.v?'all':b.dataset.v;save();render()}
+  else if(a==='ocrcancel'){stopOCR();const m=document.getElementById('ocrMsg');m.className='msg';m.innerHTML=t('ocr_manual');document.getElementById('fExp').focus()}
   else if(a==='qd'){document.getElementById('fExp').value=addDays(+b.dataset.n)}
   else if(a==='used'||a==='discard'){S.inv=S.inv.filter(i=>i.id!==b.dataset.id);S.planSel=null;save();render()}
   else if(a==='clear'){if(armed!==b){armed=b;b.innerHTML=t('confirm');return}S={...sample(),inv:[],records:[],sample:false,lang:S.lang};save();render()}
