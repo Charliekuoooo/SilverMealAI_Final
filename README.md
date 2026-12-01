@@ -12,6 +12,11 @@ AI-powered food expiration tracking & senior meal planning web app for community
 | 餐後回饋 Leftover feedback | 每道菜用滑桿記錄剩餘比例（0%–75%+），自動計算浪費金額並更新喜好度；剩很多的菜下次會自動換做法。<br>Slide to record leftovers per dish; waste cost and preference scores update, and often-left dishes get a new method next time. |
 | 多語言 Multilingual | 主要語言＋對照語言同時顯示：繁中、English、Tiếng Việt、Bahasa Indonesia、ภาษาไทย、Filipino；菜單可朗讀。<br>Any two of six languages side by side, with read-aloud recipes, for local and migrant kitchen staff. |
 
+## UI 流程 UI flow
+
+`docs/ui-flow.html`：七個步驟的操作流程、替代路徑、畫面架構。
+Seven-step user flow, alternate paths and screen map.
+
 ## 使用 How to run
 
 直接用瀏覽器開啟 `index.html` 即可，或開啟 GitHub Pages（Settings → Pages → 選擇此分支）。資料只存在使用者瀏覽器的 localStorage。

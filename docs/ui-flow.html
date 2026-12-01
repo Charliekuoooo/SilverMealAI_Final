@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SilverMeal UI Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document for a TA review: calm, exact, bilingual
+   IDEA the app's own screens laid out like a storyboard on the kitchen pass, one ticket per step
+   PICTURE seven phone wireframes in order, each with the tap that leads to the next, looping back
+   COLOUR the app's palette: white, leaf green brand, traffic red / amber / green as signals
+   TYPE Manrope 800 display + Noto Sans TC text
+   LAYOUT laptop: title band, then a 4-column storyboard grid; phone: one step per row, arrows turn downward */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14221a,#e7efe9);--mut:light-dark(#5a6b61,#9db0a4);
+--panel:light-dark(#f3f7f4,#17221b);--line:light-dark(#d6e2da,#2a3a30);--brand:light-dark(#17693f,#5cc48a);--bink:light-dark(#ffffff,#08140d);
+--red:light-dark(#d4372a,#ff6b5c);--amber:light-dark(#e9a90f,#f5c443);--green:light-dark(#2b9a57,#4cc47c);--dead:light-dark(#4a1712,#5a2018);
+--scr:light-dark(#ffffff,#121c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--brand);color:var(--bink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+h1,h2,h3{font-family:Manrope,"Noto Sans TC",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
+.en{display:block;font-weight:500;opacity:.78;font-size:.62em;margin-top:6px;letter-spacing:-.01em}
+.lead{max-width:62ch;margin:14px 0 0;font-size:17px}
+.lead span{display:block;opacity:.8;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 0;counter-reset:s}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:start}
+.card{display:flex;flex-direction:column;gap:10px}
+.num{display:flex;gap:10px;align-items:baseline}
+.num b{font:800 34px/1 Manrope,sans-serif;color:var(--brand)}
+.num h3{font-size:18px}
+.num h3 small{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:2px}
+.arrow{align-self:center;display:flex;justify-content:center;color:var(--brand)}
+.arrow svg{width:28px;height:28px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.act p{margin:0}.act p+p{margin-top:6px}
+.act b{color:var(--brand)}
+.act .en2{display:block;color:var(--mut);font-size:13px}
+.tap{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-right:4px}
+.ph{width:100%;max-width:250px;aspect-ratio:9/17.5;border:7px solid var(--ink);border-radius:30px;background:var(--scr);overflow:hidden;display:flex;flex-direction:column;font-size:10px;line-height:1.3;position:relative}
+.ph .sb{height:14px;display:flex;justify-content:space-between;padding:2px 12px 0;font-size:8px;background:var(--brand);color:var(--bink)}
+.ph .hd{background:var(--brand);color:var(--bink);padding:4px 9px 0}
+.ph .hd b{font:800 11px Manrope,"Noto Sans TC",sans-serif}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:4px}
+.tabs span{padding:3px 2px 4px;font-size:7.5px;text-align:center;border-radius:5px 5px 0 0;opacity:.85}
+.tabs span.on{background:var(--scr);color:var(--ink);opacity:1;font-weight:700}
+.sc{padding:8px;display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:-8px -8px 0}
+.g2 div{padding:6px 7px;color:#fff;font-size:8px}
+.g2 div b{display:block;font:800 22px/1 Manrope,sans-serif}
+.kd{background:var(--dead)}.kr{background:var(--red)}.ky{background:var(--amber);color:#2a1d00!important}.kg{background:var(--green)}
+.btn{background:var(--brand);color:var(--bink);border-radius:7px;padding:6px 8px;font-weight:700;text-align:center;font-size:10px}
+.btn small{display:block;font-weight:400;font-size:7.5px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.hl{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--red)}
+.row{display:grid;grid-template-columns:4px 1fr auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:5px 6px}
+.row i{align-self:stretch;border-radius:2px}
+.row small{color:var(--mut);display:block;font-size:8px}
+.row em{font-style:normal;font-size:8px;font-weight:700}
+.fld{border:1px solid var(--line);border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;gap:6px}
+.fld span{color:var(--mut)}
+.lab{color:var(--mut);font-size:8px;margin-bottom:-3px}
+.snapbox{border:1.5px dashed var(--brand);border-radius:8px;padding:8px;text-align:center;color:var(--brand);font-weight:700}
+.cam{background:#1d2520;border-radius:8px;height:92px;position:relative;display:grid;place-items:center}
+.lbl{background:#fff7df;color:#3a2a00;border-radius:4px;padding:6px 8px;font-size:8px;transform:rotate(-4deg);width:70%}
+.lbl b{display:block;font-size:10px}
+.frame{position:absolute;inset:16px 22px;border:2px solid #7ee0a4;border-radius:6px}
+.ok{background:light-dark(#e3f5ea,#13301f);color:var(--green);border-radius:6px;padding:5px 7px;font-weight:700}
+.toast{background:var(--ink);color:var(--bg);border-radius:7px;padding:5px 8px;text-align:center}
+.chk{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.chk u{width:10px;height:10px;border-radius:2px;background:var(--brand);flex:none}
+.chk u.off{background:transparent;border:1.5px solid var(--line)}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:3px}
+.chips span{border:1px solid var(--line);border-radius:5px;padding:2px 4px;font-size:8px}
+.chips span.on{background:var(--brand);color:var(--bink);border-color:var(--brand)}
+.meter{height:9px;border-radius:5px;background:var(--panel);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;width:72%;background:var(--green)}
+.meter u{position:absolute;top:0;bottom:0;left:62%;width:2px;background:var(--ink)}
+.dish{border:1px solid var(--line);border-radius:7px;padding:6px}
+.dish .c{display:inline-block;background:var(--ink);color:var(--bg);border-radius:3px;padding:0 4px;font-size:7.5px;font-weight:700}
+.dish b{display:block;font-size:11px;margin-top:3px}
+.dish small{color:var(--mut);display:block}
+.dish ol{margin:4px 0 0;padding-left:12px;font-size:8px}
+.fb{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:5px}
+.sl{height:4px;border-radius:2px;background:var(--line);position:relative;margin:6px 0 3px}
+.sl i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--brand);margin-left:-6px}
+.sl b{position:absolute;inset:0 auto 0 0;background:var(--brand);border-radius:2px}
+.tk{display:flex;justify-content:space-between;font-size:7px;color:var(--mut)}
+.money{font:800 13px Manrope,sans-serif}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.kp div{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:7.5px;color:var(--mut)}
+.kp b{display:block;font:800 14px Manrope,sans-serif;color:var(--ink)}
+.rk{font-size:8.5px}
+.rk div{height:6px;border-radius:3px;margin:2px 0 4px}
+.loop{grid-column:1/-1;display:flex;gap:14px;align-items:center;border:2px dashed var(--brand);border-radius:16px;padding:14px 18px;color:var(--ink);margin-top:4px}
+.loop svg{width:46px;height:46px;flex:none;color:var(--brand)}
+.alt{display:grid;gap:12px}
+.ar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 20px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.ar h3{font-size:17px}
+.ar h3 small{display:block;color:var(--mut);font-weight:500;font-size:14px;margin-top:2px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chain span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3}
+.chain span small{display:block;color:var(--mut);font-size:12.5px}
+.chain span.r{border-color:var(--red)}.chain span.g{border-color:var(--green)}
+.chain em{font-style:normal;color:var(--brand);font-weight:800}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.col{padding:16px;color:#fff}
+.col:nth-child(1){background:var(--brand)}.col:nth-child(2){background:var(--red)}.col:nth-child(3){background:var(--amber);color:#2a1d00}.col:nth-child(4){background:var(--green)}
+.col h3{font-size:18px}
+.col h3 small{display:block;font-weight:500;opacity:.85;font-size:13px}
+.col ul{margin:10px 0 0;padding-left:1.1em;font-size:14px}
+.col li{margin-bottom:6px}
+.col li small{display:block;opacity:.85;font-size:12.5px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:6px}
+.role{border-left:4px solid var(--brand);padding:2px 0 2px 12px}
+.role b{display:block}
+.role small{display:block;color:var(--mut)}
+.sec-en{color:var(--mut);margin:0 0 16px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:34px;margin-top:6px}.ph{max-width:270px;margin:0 auto}.map{grid-template-columns:1fr 1fr}.ar{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="in">
+  <h1>SilverMeal AI 使用流程<span class="en">SilverMeal AI user flow</span></h1>
+  <p class="lead">廚房人員從「拍照入庫」到「餐後回饋」的完整操作路徑，最後回到下一次配膳，形成閉環。
+    <span>The full path a kitchen worker takes, from snapping a label to recording leftovers, then back to the next meal plan as a closed loop.</span></p>
+  <div class="legend"><span><i style="background:#fff"></i>畫面 Screen</span><span><i style="background:#ff6b5c"></i>紅框＝要點的按鈕 Red ring = the button to tap</span><span><i style="background:#7ee0a4"></i>每一步都中英／多語對照 Every step bilingual</span></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>主要流程 Main flow</h2>
+  <p class="sec-en">七個畫面，依序操作。Seven screens, in order.</p>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+  <h2>替代路徑與例外 Alternate paths &amp; errors</h2>
+  <p class="sec-en">流程不順時，畫面怎麼回應。What the screens do when things don't go to plan.</p>
+  <div class="alt" id="alt"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>畫面架構 Screen map</h2>
+  <p class="sec-en">上方四個分頁，任何畫面都能切換語言。Four top tabs; language can be changed on any screen.</p>
+  <div class="map" id="map"></div>
+  <h2 style="margin-top:32px">使用者 Who uses it</h2>
+  <div class="roles" id="roles"></div>
+</div></section>
+
+<script>
+{
+const tabs=on=>`<div class="sb"><span>9:41</span><span>●●● 76%</span></div><div class="hd"><b>SilverMeal AI 銀膳智庫</b><div class="tabs">${[['效期','Expiry'],['配膳','Planner'],['回饋','Feedback'],['說明','About']].map((x,i)=>`<span class="${i===on?'on':''}">${x[0]}<br>${x[1]}</span>`).join('')}</div></div>`;
+const row=(c,zh,en,when,col)=>`<div class="row"><i style="background:var(--${c})"></i><div><b>${zh}</b> <small>${en}</small></div><em style="color:var(--${col||c})">${when}</em></div>`;
+const S=[
+ {zh:'開啟 App：效期紅綠燈',en:'Open app: expiry board',screen:tabs(0)+`<div class="sc">
+   <div class="g2"><div class="kd"><b>1</b>已過期 Expired</div><div class="kr"><b>1</b>紅燈 Today</div><div class="ky"><b>5</b>黃燈 ≤3 days</div><div class="kg"><b>4</b>綠燈 Safe</div></div>
+   <div class="snapbox hl">📷 拍照辨識效期<br><small style="font-weight:400">Snap label to read date</small></div>
+   ${row('dead','板豆腐','Tofu','過期 1 天','red')}${row('red','鮮奶','Milk','今天到期')}${row('amber','香蕉','Banana','剩 1 天','amber')}</div>`,
+  act:['點「拍照辨識效期」','Tap “Snap label”'],sys:['一打開就看到紅黃綠燈數量，知道今天要先處理什麼。','The counts show at once what must be used today.']},
+ {zh:'拍照＋OCR 讀取日期',en:'Photo + OCR reads the date',screen:tabs(0)+`<div class="sc">
+   <div class="cam"><div class="lbl">品名 地瓜<b>有效日期 2026.12.05</b>製造 2026.11.20</div><div class="frame"></div></div>
+   <div class="ok">✓ 找到有效日期 2026-12-05<br><small style="font-weight:400">Expiry date found</small></div>
+   <div class="lab">品項 Item</div><div class="fld">地瓜 Sweet potato<span>▾</span></div>
+   <div class="lab">數量 Qty · 來源 Source</div><div class="fld">20 kg<span>愛心捐贈 Donated</span></div>
+   <div class="btn hl">入庫<small>Add to stock</small></div></div>`,
+  act:['確認日期，選品項、數量、來源，按「入庫」','Check the date, pick item, quantity and source, tap “Add to stock”'],sys:['OCR 自動填入日期；讀不到就請使用者手動輸入。','OCR fills the date; if it can’t, the user types it.']},
+ {zh:'庫存清單（FIFO）',en:'Stock list (FIFO)',screen:tabs(0)+`<div class="sc">
+   <div class="toast">已入庫 Added to stock</div>
+   <div class="lab">依先進先出排序 Sorted FIFO</div>
+   ${row('red','鮮奶','Milk','今天到期')}${row('amber','高麗菜','Cabbage','剩 1 天','amber')}${row('amber','地瓜','Sweet potato','剩 2 天','amber')}${row('amber','虱目魚','Milkfish','剩 3 天','amber')}${row('green','雞蛋','Egg','剩 12 天')}
+   <div class="btn hl">用紅黃燈食材配膳 →<small>Plan with red &amp; yellow items</small></div></div>`,
+  act:['點「用紅黃燈食材配膳」','Tap “Plan with red & yellow items”'],sys:['最快到期的排最上面；黑色過期品提示「請勿使用」。','Soonest expiry on top; expired items say “Do not use”.']},
+ {zh:'配膳設定',en:'Meal plan setup',screen:tabs(1)+`<div class="sc">
+   <div class="lab">優先消化的食材 Items to use first</div>
+   ${[['red','鮮奶 Milk',1],['amber','高麗菜 Cabbage',1],['amber','地瓜 Sweet potato',1],['amber','虱目魚 Milkfish',1],['green','雞蛋 Egg',0]].map(([c,n,on])=>`<div class="chk"><u class="${on?'':'off'}"></u><span class="dot" style="background:var(--${c})"></span>${n}</div>`).join('')}
+   <div class="lab">人數 Servings</div><div class="fld">40</div>
+   <div class="lab">質地 IDDSI texture</div><div class="chips"><span>7 一般</span><span>7 易咀嚼</span><span class="on">6 軟質</span><span>5 細碎</span><span>4 泥狀</span></div>
+   <div class="chips"><span class="on">快速配膳 Quick</span><span>生成式 AI</span></div>
+   <div class="btn hl">產生菜單<small>Create menu</small></div></div>`,
+  act:['確認勾選、人數、質地等級，按「產生菜單」','Confirm items, servings and texture level, tap “Create menu”'],sys:['紅黃燈食材已自動勾好，過期品不能選。','Red and yellow items are pre-ticked; expired ones can’t be chosen.']},
+ {zh:'雙語菜單',en:'Bilingual menu',screen:tabs(1)+`<div class="sc">
+   <b style="font-size:12px">今日團膳菜單 <small style="font-weight:400;color:var(--mut)">Today’s menu</small></b>
+   <div class="lab">每人蛋白質 Protein per person · 目標 Target 25 g</div><div style="display:flex;gap:6px;align-items:center"><b class="money" style="color:var(--green)">29 g</b><div class="meter" style="flex:1"><i></i><u></u></div></div>
+   <div class="dish"><span class="c">主菜 Main</span><b>清蒸虱目魚</b><small>Steamed milkfish</small><ol><li>切成 1.5 公分小塊<br><small>Cut into 1.5 cm pieces</small></li><li>大火蒸到全熟<br><small>Steam until fully cooked</small></li></ol><div class="chips" style="margin-top:4px"><span>🔊 朗讀 Read aloud</span></div></div>
+   <div class="dish"><span class="c">主食 Staple</span><b>地瓜泥</b><small>Mashed sweet potato</small></div>
+   <div class="btn hl">餐後回饋：記錄剩食 →<small>After the meal: record leftovers</small></div></div>`,
+  act:['照做法煮；用餐後點「餐後回饋」','Cook from the steps; after the meal tap “Record leftovers”'],sys:['每道菜附質地做法、用量、蛋白質；蛋白質不足會建議採購。','Each dish has texture steps, amounts and protein; a protein gap shows what to buy.']},
+ {zh:'剩食滑桿',en:'Leftover sliders',screen:tabs(2)+`<div class="sc">
+   <b style="font-size:12px">每道菜剩多少？<br><small style="font-weight:400;color:var(--mut)">How much was left?</small></b>
+   ${[['清蒸虱目魚','Steamed milkfish',75,'720'],['燴高麗菜','Stewed cabbage',0,'0'],['地瓜泥','Mashed sweet potato',25,'50']].map(([z,e,p,w])=>`<div class="fb"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--scr)" stroke="var(--line)"/>${p?`<path d="M15 15L15 4A11 11 0 ${p>50?1:0} 1 ${(15+11*Math.sin(p/100*2*Math.PI)).toFixed(1)} ${(15-11*Math.cos(p/100*2*Math.PI)).toFixed(1)}Z" fill="${p>=50?'var(--red)':'var(--amber)'}"/>`:'<path d="M10 15l3 3 7-7" stroke="var(--green)" stroke-width="2.5" fill="none"/>'}</svg><div><b>${z}</b> <small style="color:var(--mut)">${e}</small><div class="sl"><b style="width:${p/0.75}%"></b><i style="left:${p/0.75}%"></i></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%+</span></div><div style="color:${p?'var(--red)':'var(--green)'};font-weight:800">NT$${w}</div></div></div>`).join('')}
+   <div class="btn hl">儲存今日紀錄<small>Save today’s record</small></div></div>`,
+  act:['每道菜滑動剩餘比例，按「儲存」','Slide the leftover amount for each dish, tap “Save”'],sys:['盤子圖示與浪費金額即時更新。','The plate icon and waste cost update as you slide.']},
+ {zh:'剩食分析',en:'Leftover analysis',screen:tabs(2)+`<div class="sc">
+   <b style="font-size:12px">剩食分析 <small style="font-weight:400;color:var(--mut)">Analysis</small></b>
+   <div class="kp"><div><b style="color:var(--red)">NT$1,394</b>近 7 天浪費 Waste, 7 days</div><div><b>26%</b>平均剩食 Avg leftover</div></div>
+   <div class="lab">喜好度 Preference score</div>
+   <div class="rk">紅燒豬絞肉 Braised pork · 43<div style="width:43%;background:var(--red)"></div>清炒高麗菜 Sautéed cabbage · 65<div style="width:65%;background:var(--amber)"></div>地瓜粥 Sweet potato congee · 85<div style="width:85%;background:var(--green)"></div>清蒸虱目魚 Steamed milkfish · 85<div style="width:85%;background:var(--green)"></div></div>
+   <div class="ok" style="color:var(--red);background:light-dark(#fde8e5,#3a1714)">常剩下 → 下次自動換做法<br><small style="font-weight:400">Often left → method changes next time</small></div></div>`,
+  act:['下次配膳時回到步驟 4','Next meal: go back to step 4'],sys:['剩超過一半的菜，下次會改用別的做法（例如紅燒改清蒸）。','Dishes over half left get another method next time (e.g. braised → steamed).']},
+];
+const ARW='<svg viewBox="0 0 28 28"><path d="M4 14h18M15 7l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById('flow').innerHTML=S.map((s,i)=>`<div class="step"><div class="card">
+  <div class="num"><b>${i+1}</b><h3>${s.zh}<small>${s.en}</small></h3></div>
+  <div class="ph">${s.screen}</div>
+  <div class="act"><p><span class="tap">動作 Action</span><b>${s.act[0]}</b><span class="en2">${s.act[1]}</span></p><p><span class="tap">系統 System</span>${s.sys[0]}<span class="en2">${s.sys[1]}</span></p></div>
+ </div>${i<S.length-1?`<div class="arrow">${ARW}</div>`:'<div></div>'}</div>`).join('')+
+ `<div class="loop"><svg viewBox="0 0 46 46"><path d="M36 15a15 15 0 1 0 3 12" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 5v11H27" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><b>閉環：步驟 7 的喜好度回到步驟 4，下一份菜單會避開長輩不愛吃的做法。</b><br><span style="color:var(--mut)">Closed loop: the scores from step 7 feed step 4, so the next menu avoids methods seniors leave on the plate.</span></div></div>`;
+
+const A=[
+ ['A','讀不到日期','Date not readable',[['r','OCR 失敗','OCR fails'],['','顯示「請手動輸入」','“Please enter by hand”'],['','快速鈕 +1／+3／+7／+30 天','Quick buttons +1/+3/+7/+30 days'],['g','入庫','Added']]],
+ ['B','已過期食材','Expired item',[['r','黑色「已過期・請勿使用」','Black “Expired · Do not use”'],['','配膳時不能勾選','Cannot be chosen for a plan'],['','按「丟棄」','Tap “Discard”'],['g','從清單移除','Removed from list']]],
+ ['C','使用生成式 AI','Using generative AI',[['','選「生成式 AI」並輸入金鑰','Choose AI and enter key'],['','載入中 30–60 秒','Loading 30–60 s'],['g','AI 菜單＋「請確認後再烹調」','AI menu + “check before cooking”']]],
+ ['C2','AI 失敗','AI fails',[['r','網路或金鑰錯誤','Network or key error'],['','自動改用快速配膳','Falls back to Quick plan'],['g','仍有菜單，並顯示原因','Menu still shown, with the reason']]],
+ ['D','蛋白質不足','Protein too low',[['r','紅色計量條','Red protein bar'],['','列出採購建議（雞蛋、豆腐、豆漿數量）','Shopping list (eggs, tofu, soy milk amounts)'],['g','補足後達標','Target met once bought']]],
+ ['E','庫存不夠','Not enough stock',[['r','「鮮奶庫存不足：需要 9.6 kg，現有 2 kg」','“Milk short: need 9.6 kg, have 2 kg”'],['','減少人數或改選食材','Fewer servings or other items']]],
+ ['F','切換語言','Change language',[['','任何畫面右上角','Top right, any screen'],['','選主要語言＋對照語言','Main + second language'],['g','整頁即時改變，朗讀也換語言','Whole page switches, read-aloud too']]],
+ ['G','點紅綠燈色塊','Tap a colour block',[['','例如點「黃燈」','e.g. tap “Yellow”'],['g','清單只顯示 3 天內到期的食材','List shows only items due within 3 days']]],
+];
+document.getElementById('alt').innerHTML=A.map(([k,z,e,c])=>`<div class="ar"><h3>${k}. ${z}<small>${e}</small></h3><div class="chain">${c.map(([cl,a,b],i)=>`${i?'<em>→</em>':''}<span class="${cl}">${a}<small>${b}</small></span>`).join('')}</div></div>`).join('');
+
+const M=[['效期紅綠燈','Expiry tracker',[['紅黃綠燈數量（可點選篩選）','Status counts (tap to filter)'],['拍照入庫表單','Snap-to-stock form'],['FIFO 庫存清單','FIFO stock list']]],
+ ['AI 高齡配膳','AI meal planner',[['食材勾選、人數、IDDSI','Items, servings, IDDSI'],['快速／AI 模式','Quick / AI mode'],['雙語菜單與朗讀','Bilingual menu, read aloud']]],
+ ['餐後回饋','Leftover feedback',[['每道菜剩食滑桿','Per-dish leftover slider'],['浪費金額','Waste cost'],['喜好度分析','Preference analysis']]],
+ ['專案說明','About',[['背景與問題','Background & problem'],['解決方案','Solution'],['參考文獻','References']]]];
+document.getElementById('map').innerHTML=M.map(([z,e,l])=>`<div class="col"><h3>${z}<small>${e}</small></h3><ul>${l.map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('')}</ul></div>`).join('');
+
+const R=[['廚房人員／志工','Kitchen staff / volunteers','步驟 1–6','Steps 1–6'],['外籍廚工','Migrant cooks','用母語＋中文看菜單、聽朗讀','Read menus in their language + Chinese, listen to read-aloud'],['機構主管／營養師','Managers / dietitians','步驟 7 看浪費金額與喜好度','Step 7: waste cost and preferences']];
+document.getElementById('roles').innerHTML=R.map(([a,b,c,d])=>`<div class="role"><b>${a}</b><small>${b}</small><span>${c}</span><small>${d}</small></div>`).join('');
+}
+</script>
+</body>
+</html>
