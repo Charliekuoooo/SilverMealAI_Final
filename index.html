@@ -25,7 +25,19 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:30}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink)}
+header{background:var(--brand);color:var(--brand-ink)}
+.navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink)}
+.langbtn{display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.langbtn .chev2{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 2px}
+header.open .langbtn .chev2{transform:rotate(-135deg);margin-top:3px}
+.cell .short,nav .short{display:none}
+.addbox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.addbox summary::-webkit-details-marker{display:none}
+.addbox summary h2{margin:0}
+.addbox[open] summary{margin-bottom:14px}
+.chev{flex:none;width:14px;height:14px;border-right:3px solid var(--brand);border-bottom:3px solid var(--brand);transform:rotate(45deg);margin:-6px 6px 0}
+.addbox[open] .chev{transform:rotate(-135deg);margin-top:6px}
+#menuOut{scroll-margin-top:84px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
 .logo{font:800 22px/1.1 Manrope,"Noto Sans TC",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo small{display:block;font:500 13px/1.3 "Noto Sans TC",sans-serif;letter-spacing:0;opacity:.85}
@@ -154,9 +166,32 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);b
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:50;font-size:15px;max-width:90vw}
 .spin{width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite}
+@media(max-width:760px){
+.top{padding-block:8px;gap:8px}
+.logo{font-size:18px;gap:8px}
+.logo svg{width:28px;height:28px}
+.logo small{display:none}
+.langbtn{display:inline-flex}
+.langs{display:none;width:100%;padding-bottom:6px}
+header.open .langs{display:flex}
+.langs label{flex:1 1 9em}
+.langs select{width:100%}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}
+nav button{padding:7px 4px 8px;text-align:center;font-size:14px;border-radius:8px 8px 0 0}
+nav .bi{align-items:center}
+nav .bi .s{font-size:10.5px}
+.cell{min-height:0;padding:10px 8px 9px;gap:2px}
+.cell b{font-size:30px}
+.cell .full{display:none}
+.cell .short{display:block;font-size:14px}
+.grid2{margin-top:16px;gap:16px}
+.panel{padding:16px}
+h1{font-size:28px}
+}
+@media(max-width:500px){nav .full{display:none}nav .short{display:block}nav button{font-size:13.5px;padding:8px 2px}.snap>svg{display:none}.snap{padding:12px}.langbtn .lw{display:none}.langbtn{padding:6px 10px;flex:none;white-space:nowrap}.logo{font-size:16px;white-space:nowrap;min-width:0}.logo svg{display:none}.top{flex-wrap:nowrap}}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
-@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:112px}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:8px minmax(0,1fr)}.item .acts{grid-column:2;justify-content:flex-start}.logo{font-size:19px}}
+@media(max-width:700px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:8px minmax(0,1fr)}.item .acts{grid-column:2;justify-content:flex-start}.logo{font-size:19px}}
 </style>
 </head>
 <body>
@@ -166,13 +201,14 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);b
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="currentColor" opacity=".18"/><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12.5" cy="17" r="2.6" fill="#ff6b5c"/><circle cx="17" cy="13" r="2.6" fill="#f5c443"/><circle cx="21.5" cy="17" r="2.6" fill="#7ee0a4"/></svg>
       <div>SilverMeal AI 銀膳智庫<small id="sub"></small></div>
     </div>
-    <div class="langs">
+    <button type="button" class="langbtn" id="langBtn" data-act="langs" aria-expanded="false" aria-controls="langs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langNow"></span><span class="chev2"></span></button>
+    <div class="langs" id="langs">
       <label><span id="lblP"></span><select id="langP"></select></label>
       <label><span id="lblS"></span><select id="langS"></select></label>
     </div>
   </div>
-  <div class="wrap"><nav id="nav"></nav></div>
 </header>
+<div class="navbar"><div class="wrap"><nav id="nav"></nav></div></div>
 <main id="main"></main>
 <div id="toast" class="toast hidden" role="status"></div>
 <script>
@@ -180,10 +216,20 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);b
 /* ---------------- languages ---------------- */
 const LANGS={zh:{label:'繁體中文',speech:'zh-TW',html:'zh-Hant'},en:{label:'English',speech:'en-US',html:'en'},vi:{label:'Tiếng Việt',speech:'vi-VN',html:'vi'},id:{label:'Bahasa Indonesia',speech:'id-ID',html:'id'},th:{label:'ภาษาไทย',speech:'th-TH',html:'th'},tl:{label:'Filipino',speech:'fil-PH',html:'fil'}};
 const LK=Object.keys(LANGS);
+const SHORT={zh:'中文',en:'EN',vi:'VI',id:'ID',th:'ไทย',tl:'FIL'};
 const D={
 app_sub:['社區共餐與長照機構的效期監控與高齡配膳','Expiry tracking & senior meal planning for community kitchens','Theo dõi hạn dùng & thực đơn cho người cao tuổi','Pelacakan kedaluwarsa & menu lansia','ติดตามวันหมดอายุและวางเมนูผู้สูงอายุ','Pagsubaybay ng expiry at menu ng nakatatanda'],
 lang_primary:['主要語言','Main language','Ngôn ngữ chính','Bahasa utama','ภาษาหลัก','Pangunahing wika'],
 lang_second:['對照語言','Second language','Ngôn ngữ đối chiếu','Bahasa kedua','ภาษาที่สอง','Pangalawang wika'],
+tab_inv_s:['效期','Expiry','Hạn dùng','Kedaluwarsa','หมดอายุ','Expiry'],
+tab_plan_s:['配膳','Menu','Thực đơn','Menu','เมนู','Menu'],
+tab_fb_s:['回饋','Leftovers','Đồ thừa','Sisa','ของเหลือ','Tira'],
+tab_about_s:['說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol'],
+lang_btn:['語言','Language','Ngôn ngữ','Bahasa','ภาษา','Wika'],
+st_expired_s:['過期','Expired','Hết hạn','Kedaluwarsa','หมดอายุ','Expired'],
+st_red_s:['今天','Today','Hôm nay','Hari ini','วันนี้','Ngayon'],
+st_yellow_s:['3 天內','≤3 days','≤3 ngày','≤3 hari','≤3 วัน','≤3 araw'],
+st_green_s:['安全','Safe','An toàn','Aman','ปลอดภัย','Ligtas'],
 lang_none:['不顯示','None','Không','Tidak ada','ไม่แสดง','Wala'],
 tab_inv:['效期紅綠燈','Expiry tracker','Hạn sử dụng','Kedaluwarsa','วันหมดอายุ','Expiry tracker'],
 tab_plan:['AI 高齡配膳','AI meal planner','Lên thực đơn AI','Perencana menu AI','วางแผนอาหาร AI','AI meal planner'],
@@ -456,12 +502,13 @@ function renderHeader(){
   document.documentElement.lang=LANGS[P()].html;
   document.getElementById('sub').textContent=plain('app_sub');
   document.getElementById('lblP').textContent=plain('lang_primary');
+  document.getElementById('langNow').innerHTML=`<span class="lw">${esc(pick(obj('lang_btn'),P()))} · </span>${SHORT[P()]}${SL()?' + '+SHORT[SL()]:''}`;
   document.getElementById('lblS').textContent=plain('lang_second');
   const lp=document.getElementById('langP'),ls=document.getElementById('langS');
   lp.innerHTML=LK.map(l=>`<option value="${l}" ${l===S.lang.p?'selected':''}>${LANGS[l].label}</option>`).join('');
   ls.innerHTML=`<option value="">${esc(pick(obj('lang_none'),P()))}</option>`+LK.map(l=>`<option value="${l}" ${l===S.lang.s?'selected':''}>${LANGS[l].label}</option>`).join('');
   const tabs=[['inventory','tab_inv'],['planner','tab_plan'],['feedback','tab_fb'],['about','tab_about']];
-  document.getElementById('nav').innerHTML=tabs.map(([v,k])=>`<button data-act="view" data-v="${v}" aria-current="${S.view===v}">${t(k)}</button>`).join('');
+  document.getElementById('nav').innerHTML=tabs.map(([v,k])=>`<button data-act="view" data-v="${v}" aria-current="${S.view===v}"><span class="full">${t(k)}</span><span class="short">${t(k+'_s')}</span></button>`).join('');
 }
 
 /* ---------------- inventory ---------------- */
@@ -472,10 +519,11 @@ function renderInventory(){
   const list=sorted().filter(i=>S.filter==='all'||status(i)===S.filter);
   const catOpts=CAT.map(c=>`<option value="${c.id}">${esc(plain(c.names))}</option>`).join('');
   return `
-  <section class="board">${cells.map(([k,c,l])=>`<button class="cell ${c}" data-act="filter" data-v="${k}" aria-pressed="${S.filter===k}"><b>${groups[k]}</b>${t(l)}</button>`).join('')}</section>
+  <section class="board">${cells.map(([k,c,l])=>`<button class="cell ${c}" data-act="filter" data-v="${k}" aria-pressed="${S.filter===k}"><b>${groups[k]}</b><span class="full">${t(l)}</span><span class="short">${t(l+'_s')}</span></button>`).join('')}</section>
   <div class="wrap"><div class="grid2">
-   <form id="addForm" class="panel" autocomplete="off">
-    <h2>${t('inv_add')}</h2>
+   <details class="panel addbox" id="addBox" ${(S.addOpen??(window.innerWidth>760))?'open':''}>
+    <summary><h2>${t('inv_add')}</h2><span class="chev" aria-hidden="true"></span></summary>
+   <form id="addForm" autocomplete="off">
     <div class="snap" id="snapBox">
       <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="32" rx="7" fill="var(--brand)"/><rect x="17" y="7" width="18" height="8" rx="3" fill="var(--brand)"/><circle cx="26" cy="28" r="10" fill="var(--bg)"/><circle cx="26" cy="28" r="6" fill="var(--brand)"/><circle cx="40" cy="19" r="2" fill="var(--bg)"/></svg>
       <div><b>${t('snap')}</b><br><span class="msg">${t('snap_hint')}</span>
@@ -502,6 +550,7 @@ function renderInventory(){
       <label class="chip"><input type="radio" name="fSrc" value="donate" style="width:auto;min-height:0"> ${esc(plain('src_donate'))}</label></div></div>
     <button class="btn full" type="submit">${t('btn_save')}</button>
    </form>
+   </details>
    <section>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
       <h2>${t('stock_t')}</h2>
@@ -860,6 +909,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='view')go(b.dataset.v);
   else if(a==='filter'){S.filter=S.filter===b.dataset.v?'all':b.dataset.v;save();render()}
+  else if(a==='langs'){const h=document.querySelector('header');const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)}
   else if(a==='ocrcancel'){stopOCR();const m=document.getElementById('ocrMsg');m.className='msg';m.innerHTML=t('ocr_manual');document.getElementById('fExp').focus()}
   else if(a==='qd'){document.getElementById('fExp').value=addDays(+b.dataset.n)}
   else if(a==='used'||a==='discard'){S.inv=S.inv.filter(i=>i.id!==b.dataset.id);S.planSel=null;save();render()}
@@ -896,6 +946,7 @@ document.addEventListener('submit',e=>{
 ['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box){e.preventDefault();box.classList.add('drag')}}));
 document.addEventListener('dragleave',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box&&!box.contains(e.relatedTarget))box.classList.remove('drag')});
 document.addEventListener('drop',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(!box)return;e.preventDefault();box.classList.remove('drag');const f=[...(e.dataTransfer.files||[])].find(x=>x.type.startsWith('image/'));if(f)runOCR(f)});
+document.addEventListener('toggle',e=>{if(e.target.id==='addBox'){S.addOpen=e.target.open;save()}},true);
 const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
 window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
