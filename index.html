@@ -557,7 +557,7 @@ async function runOCR(file){
   try{
     await Promise.race([loadTess(),stall]);last=Date.now();
     const opts={logger:m=>{last=Date.now();if(m.status==='recognizing text')busy('ocr_read',Math.round((m.progress||0)*100));else busy('ocr_dl',m.progress?Math.round(m.progress*100):null)},errorHandler:()=>{}};
-    if(tessLocal)Object.assign(opts,{workerPath:OCR_BASE+'worker.min.js',corePath:OCR_BASE,langPath:OCR_BASE.replace(/\/$/,''),gzip:false,workerBlobURL:false});
+    if(tessLocal)Object.assign(opts,{workerPath:OCR_BASE+'worker.min.js',corePath:OCR_BASE,langPath:OCR_BASE+'eng-lang-data.wasm?f=',gzip:false,workerBlobURL:false});
     const wp=window.Tesseract.createWorker('eng',1,opts);
     wp.then(x=>{w=x;if(job!==ocrJob)x.terminate().catch(()=>{});else ocrWorker=x}).catch(()=>{});
     await Promise.race([wp,stall]);
