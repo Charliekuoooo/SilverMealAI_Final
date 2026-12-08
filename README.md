@@ -7,7 +7,7 @@ AI-powered food expiration tracking & senior meal planning web app for community
 
 | 網頁 App（模擬器 simulator） | UI 流程 UI flow |
 |---|---|
-| **[keziasarahhhh.github.io/SilverMealAI_Final](https://keziasarahhhh.github.io/SilverMealAI_Final/)** | **[docs/ui-flow.html](https://keziasarahhhh.github.io/SilverMealAI_Final/docs/ui-flow.html)** |
+| **[charliekuoooo.github.io/SilverMealAI_Final](https://charliekuoooo.github.io/SilverMealAI_Final/)** | **[docs/ui-flow.html](https://charliekuoooo.github.io/SilverMealAI_Final/docs/ui-flow.html)** |
 | <img src="docs/qr-app.png" width="180" alt="QR code for the app"> | <img src="docs/qr-ui-flow.png" width="180" alt="QR code for the UI flow"> |
 
 手機、平板、電腦都能直接開啟，不用安裝也不用登入。掃 QR code 就能在手機上試用。
