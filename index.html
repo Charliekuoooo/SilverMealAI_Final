@@ -82,6 +82,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srg
 .snap svg{flex:none}
 .snapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .snapbtns .btn{cursor:pointer}
+.cam{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
+.cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+.cam .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px));background:#000;color:#fff}
+.cam .bar .btn{min-width:96px}
+.cam .shoot{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #000;cursor:pointer;flex:none}
+.cam .shoot:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.cam .tip{position:absolute;top:max(16px,env(safe-area-inset-top,0px));left:16px;right:16px;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000}
 .droptip{display:block;margin-top:6px}
 .snap.drag{background:color-mix(in srgb,var(--brand) 14%,var(--bg));border-style:solid}
 @media(hover:none){.droptip{display:none}}
@@ -243,6 +250,8 @@ inv_add:['新增入庫','Add stock','Nhập kho','Tambah stok','เพิ่ม�
 snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để đọc hạn dùng','Foto label untuk membaca tanggal','ถ่ายฉลากเพื่ออ่านวันที่','Kunan ang label para mabasa ang petsa'],
 snap_hint:['拍照或上傳食品標籤照片，自動讀取有效日期，辨識後請再確認一次。','Take or upload a photo of the food label and the date is read automatically. Please double-check it.','Chụp hoặc tải ảnh nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto atau unggah gambar label, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายหรืออัปโหลดรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan o i-upload ang larawan ng label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
 snap_cam:['拍照','Take a photo','Chụp ảnh','Ambil foto','ถ่ายรูป','Kumuha ng litrato'],
+cam_tip:['把有效日期對準畫面中間，再按白色按鈕','Point at the expiry date, then tap the white button','Hướng vào hạn sử dụng rồi bấm nút trắng','Arahkan ke tanggal kedaluwarsa, lalu tekan tombol putih','เล็งไปที่วันหมดอายุ แล้วกดปุ่มสีขาว','Itutok sa petsa ng expiry, saka pindutin ang puting button'],
+cam_shoot:['拍下','Take picture','Chụp','Ambil gambar','ถ่าย','Kunan'],
 snap_pick:['上傳照片','Upload a photo','Tải ảnh lên','Unggah foto','อัปโหลดรูป','Mag-upload ng litrato'],
 snap_drop:['也可以把照片拖曳到這裡','You can also drag a photo here','Hoặc kéo ảnh vào đây','Atau seret foto ke sini','หรือลากรูปมาวางที่นี่','O i-drag ang litrato dito'],
 ocr_running:['辨識中…第一次需要下載辨識模型','Reading… the first time downloads the reader','Đang đọc… lần đầu cần tải mô hình','Membaca… pertama kali perlu mengunduh model','กำลังอ่าน… ครั้งแรกต้องดาวน์โหลดโมเดล','Binabasa… unang beses ay magda-download'],
@@ -950,6 +959,32 @@ document.addEventListener('toggle',e=>{if(e.target.id==='addBox'){S.addOpen=e.ta
 const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
 window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
+// Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,
+// so "Take a photo" opens the camera itself and falls back to the file picker only if that fails.
+let camStream=null;
+const camClose=()=>{if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}document.getElementById('camView')?.remove();document.body.style.overflow=''};
+const camOpen=async()=>{
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  catch(err){camStream=null;document.getElementById('snapFile').click();return}
+  const w=document.createElement('div');w.className='cam';w.id='camView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="pickFile" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  const v=w.querySelector('video');v.srcObject=camStream;try{await v.play()}catch(_){}
+  w.querySelector('.shoot').focus();
+};
+document.addEventListener('click',e=>{
+  const lab=e.target.closest('label[for="snapFile"]');
+  if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen();return}
+  const c=e.target.closest('[data-cam]');if(!c)return;
+  if(c.dataset.cam==='close')camClose();
+  else if(c.dataset.cam==='pick')setTimeout(camClose,0);
+  else if(c.dataset.cam==='shoot'){
+    const v=document.querySelector('#camView video');if(!v||!v.videoWidth)return;
+    const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);
+    cv.toBlob(b=>{camClose();if(b)runOCR(new File([b],'label.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
+  }
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('camView'))camClose()});
 window.SilverMeal={findExpiry,planLocal};
 }
 </script>
