@@ -75,8 +75,8 @@ The project is moving toward a home-care nutrition and multilingual meal-prep pl
 3. **居服員端 Home-care worker**：15 秒快篩（冰箱與餐桌、進食狀態、精神外觀），符合規則亮紅燈，產生回報文字給家屬與營養師。
    15-second check-in with rule-based red flags and a report to send to family and the dietitian.
 
-所有飲食規則與示警門檻需經營養師確認；系統把營養師的醫囑轉成看護看得懂的樣子，不自行開立醫囑。
-All diet rules and alert thresholds must be confirmed by a dietitian; the app translates the dietitian's orders, it does not make them.
+醫囑、飲食規則與示警門檻都需經營養師或醫師等醫療專業人員把關後才生效；系統把醫囑轉成看護看得懂的樣子，不自行開立醫囑。本專案不做實際場域試用（需 IRB 審查），以模擬個案測試，不使用真實病患資料。
+Orders, diet rules and alert thresholds take effect only after a dietitian or doctor signs them off; the app translates orders, it does not make them. There is no field trial (that would need IRB review): testing uses simulated cases and no real patient data.
 
 ## 參考文獻 References
 
