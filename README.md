@@ -35,7 +35,6 @@ Data stays in your own browser and doesn't affect anyone else. To start over, us
 | AI 高齡配膳 AI meal planner | 勾選即期食材，產生優先消化的團膳菜單，附 IDDSI 質地等級做法、蛋白質估算與缺口採購建議。可離線規則配膳，或輸入 Claude API 金鑰使用生成式 AI。<br>Choose expiring items to get a group menu with IDDSI texture steps, protein estimate and shopping tips. Works offline with rules, or with generative AI via a Claude API key. |
 | 餐後回饋 Leftover feedback | 每道菜用滑桿記錄剩餘比例（0%–75%+），自動計算浪費金額並更新喜好度；剩很多的菜下次會自動換做法。<br>Slide to record leftovers per dish; waste cost and preference scores update, and often-left dishes get a new method next time. |
 | 重量估算 Weight estimate | 不用秤：煮了幾公斤來自菜單用量，吃掉／剩下幾公斤來自剩食滑桿；儲存後自動扣除庫存。<br>No weighing: kg cooked comes from the menu amounts, kg eaten and left from the leftover slider; saving takes the amounts off the stock. |
-| 長輩用餐追蹤 Meal intake | 每位長輩餐前、餐後各拍一張，AI 比對照片估算吃了幾成（沒有 AI 時按五段按鈕判斷）；近 3 餐平均不到一半標紅色，提醒護理師或營養師評估。照片只存在本機，14 天後自動刪除。<br>Photograph each resident's tray before and after the meal; the AI estimates how much was eaten (or tap one of five buttons). Residents averaging under half over the last 3 meals are flagged red for the nurse or dietitian. Photos stay on the device and are deleted after 14 days. |
 | 多語言 Multilingual | 主要語言＋對照語言同時顯示：繁中、English、Tiếng Việt、Bahasa Indonesia、ภาษาไทย、Filipino；菜單可朗讀。<br>Any two of six languages side by side, with read-aloud recipes, for local and migrant kitchen staff. |
 
 ## UI 流程 UI flow

@@ -82,35 +82,6 @@ input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srg
 .snap svg{flex:none}
 .snapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .snapbtns .btn{cursor:pointer}
-.ec{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
-.ec.lv-red{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.ec.lv-amber{box-shadow:inset 4px 0 0 var(--amber)}
-.ech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.ech b{font-size:18px;margin-right:auto}
-.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.chip.red{background:var(--redbg);color:var(--red)}.chip.amber{background:var(--amberbg);color:light-dark(#8a5d00,var(--amber))}.chip.green{background:var(--greenbg);color:var(--green)}.chip.none{background:var(--panel);color:var(--mut)}
-.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:stretch}
-.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;border:2px dashed var(--line);border-radius:12px;background:var(--panel);color:var(--brand);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px;overflow:hidden}
-.slot:focus-visible,.qb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.slot.has{border-style:solid;padding:0}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .tag{position:absolute;left:6px;bottom:6px;background:rgb(0 0 0/.62);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
-.res{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 4px}
-.res .pct{font:800 34px/1 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.qrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-.qb{min-height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;line-height:1.2;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.qb i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid var(--brand)}
-.qb[aria-pressed=true]{border-color:var(--brand);background:var(--greenbg);font-weight:700}
-.dl{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
-.mealseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.mealseg button{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
-.mealseg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
-.er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
-.er .bars{display:flex;align-items:flex-end;gap:3px;height:30px}
-.er .bars i{display:block;width:10px;border-radius:2px 2px 0 0;min-height:2px}
-.er .v{font:800 20px/1 Manrope,sans-serif;text-align:right;white-space:nowrap}
-.er .adv{grid-column:1/-1;font-size:13px}
-@media(max-width:520px){.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.res{grid-column:1/-1}.qb{font-size:12px}}
 .cam{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
 .cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
 .cam .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px));background:#000;color:#fff}
@@ -212,7 +183,7 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--brand);b
 header.open .langs{display:flex}
 .langs label{flex:1 1 9em}
 .langs select{width:100%}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}
 nav button{padding:7px 4px 8px;text-align:center;font-size:14px;border-radius:8px 8px 0 0}
 nav .bi{align-items:center}
 nav .bi .s{font-size:10.5px}
@@ -260,7 +231,6 @@ lang_second:['對照語言','Second language','Ngôn ngữ đối chiếu','Baha
 tab_inv_s:['效期','Expiry','Hạn dùng','Kedaluwarsa','หมดอายุ','Expiry'],
 tab_plan_s:['配膳','Menu','Thực đơn','Menu','เมนู','Menu'],
 tab_fb_s:['回饋','Leftovers','Đồ thừa','Sisa','ของเหลือ','Tira'],
-tab_in_s:['用餐','Intake','Ăn uống','Asupan','การกิน','Kain'],
 tab_about_s:['說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol'],
 lang_btn:['語言','Language','Ngôn ngữ','Bahasa','ภาษา','Wika'],
 st_expired_s:['過期','Expired','Hết hạn','Kedaluwarsa','หมดอายุ','Expired'],
@@ -271,46 +241,6 @@ lang_none:['不顯示','None','Không','Tidak ada','ไม่แสดง','Wala
 tab_inv:['效期紅綠燈','Expiry tracker','Hạn sử dụng','Kedaluwarsa','วันหมดอายุ','Expiry tracker'],
 tab_plan:['AI 高齡配膳','AI meal planner','Lên thực đơn AI','Perencana menu AI','วางแผนอาหาร AI','AI meal planner'],
 tab_fb:['餐後回饋','Leftover feedback','Phản hồi sau bữa ăn','Umpan balik sisa','บันทึกอาหารเหลือ','Feedback sa tira'],
-tab_in:['長輩用餐追蹤','Meal intake','Theo dõi ăn uống','Asupan makan','ติดตามการกิน','Intake ng pagkain'],
-in_title:['每位長輩吃了多少？','How much did each resident eat?','Mỗi cụ đã ăn bao nhiêu?','Berapa banyak tiap lansia makan?','ผู้สูงอายุแต่ละท่านกินไปเท่าไร','Gaano karami ang nakain ng bawat residente?'],
-in_hint:['餐前拍一張、餐後再拍一張剩下的，系統估算吃了幾成。照片只存在這台裝置，14 天後自動刪除；請用床號或代號，不要寫全名。','Take one photo before the meal and one of what is left after; the app estimates how much was eaten. Photos stay on this device and are deleted after 14 days. Use a bed number or code, not a full name.','Chụp một ảnh trước bữa ăn và một ảnh phần còn lại sau bữa ăn; ứng dụng ước tính lượng đã ăn. Ảnh chỉ lưu trên máy này và tự xóa sau 14 ngày. Hãy dùng số giường hoặc mã, không ghi họ tên.','Ambil satu foto sebelum makan dan satu foto sisanya setelah makan; aplikasi memperkirakan berapa yang dimakan. Foto hanya ada di perangkat ini dan dihapus setelah 14 hari. Gunakan nomor tempat tidur atau kode, bukan nama lengkap.','ถ่ายรูปก่อนกินหนึ่งรูป และรูปของที่เหลือหลังกินอีกหนึ่งรูป แอปจะประเมินว่ากินไปเท่าไร รูปเก็บในเครื่องนี้เท่านั้นและลบเองหลัง 14 วัน ใช้เลขเตียงหรือรหัส ไม่ใช้ชื่อจริง','Kumuha ng isang litrato bago kumain at isa ng natira pagkatapos; tinatantya ng app kung gaano karami ang nakain. Sa device na ito lang ang mga litrato at binubura pagkalipas ng 14 araw. Gumamit ng numero ng kama o code, hindi buong pangalan.'],
-meal_b:['早餐','Breakfast','Bữa sáng','Sarapan','อาหารเช้า','Almusal'],
-meal_l:['午餐','Lunch','Bữa trưa','Makan siang','อาหารกลางวัน','Tanghalian'],
-meal_d:['晚餐','Dinner','Bữa tối','Makan malam','อาหารเย็น','Hapunan'],
-in_pre:['餐前','Before','Trước bữa','Sebelum','ก่อนกิน','Bago'],
-in_post:['餐後','After','Sau bữa','Sesudah','หลังกิน','Pagkatapos'],
-in_shoot:['拍照','Take photo','Chụp ảnh','Ambil foto','ถ่ายรูป','Kumuha'],
-in_eaten:['吃了','Ate','Đã ăn','Makan','กินไป','Nakain'],
-in_none:['還沒記錄','Not recorded','Chưa ghi','Belum dicatat','ยังไม่บันทึก','Wala pang tala'],
-in_need_post:['拍完餐後照片再判斷','Take the after photo next','Chụp ảnh sau bữa ăn','Ambil foto sesudah makan','ถ่ายรูปหลังกินต่อ','Kunan ang litrato pagkatapos'],
-q100:['全部吃完','All eaten','Ăn hết','Habis','กินหมด','Ubos lahat'],
-q75:['剩約 1/4','1/4 left','Còn 1/4','Sisa 1/4','เหลือ 1/4','1/4 natira'],
-q50:['剩約一半','Half left','Còn 1/2','Sisa 1/2','เหลือครึ่ง','Kalahati natira'],
-q25:['剩約 3/4','3/4 left','Còn 3/4','Sisa 3/4','เหลือ 3/4','3/4 natira'],
-q0:['幾乎沒吃','Hardly any','Gần như không ăn','Hampir tidak','แทบไม่กิน','Halos wala'],
-in_ai:['AI 估算','AI estimate','AI ước tính','Perkiraan AI','AI ประเมิน','Tantya ng AI'],
-in_manual:['人工判斷','By eye','Ước lượng bằng mắt','Perkiraan mata','ประเมินด้วยตา','Sa tingin'],
-in_low:['AI 不太確定，請再確認一次','The AI is unsure; please check','AI chưa chắc chắn, hãy kiểm tra lại','AI kurang yakin, mohon periksa','AI ไม่แน่ใจ กรุณาตรวจอีกครั้ง','Hindi sigurado ang AI; pakisuri'],
-in_ai_run:['AI 正在比對兩張照片…','The AI is comparing the photos…','AI đang so sánh hai ảnh…','AI sedang membandingkan foto…','AI กำลังเปรียบเทียบรูป…','Inihahambing ng AI ang mga litrato…'],
-in_ai_fail:['AI 估算失敗，請用下方按鈕選擇。','The AI estimate failed. Choose with the buttons below.','AI ước tính thất bại, hãy chọn bằng nút bên dưới.','Perkiraan AI gagal. Pilih dengan tombol di bawah.','AI ประเมินไม่สำเร็จ กรุณาเลือกจากปุ่มด้านล่าง','Hindi nagawa ng AI. Pumili gamit ang mga button sa ibaba.'],
-in_ai_tip:['想讓 AI 自動估算：到「AI 高齡配膳」選生成式 AI 並輸入 Claude API 金鑰。沒有金鑰時，用照片對照後按下方按鈕即可。','For automatic AI estimates, choose generative AI and add a Claude API key in the meal planner. Without a key, compare the photos and tap a button.','Để AI tự ước tính, chọn AI tạo sinh và nhập khóa Claude API trong phần thực đơn. Không có khóa thì so ảnh rồi bấm nút.','Untuk perkiraan AI otomatis, pilih AI generatif dan masukkan kunci API Claude di perencana menu. Tanpa kunci, bandingkan foto lalu tekan tombol.','หากต้องการให้ AI ประเมินอัตโนมัติ ให้เลือก AI และใส่คีย์ Claude API ในหน้าวางแผนอาหาร ถ้าไม่มีคีย์ ให้ดูรูปแล้วกดปุ่ม','Para awtomatikong tumantya ang AI, piliin ang generative AI at maglagay ng Claude API key sa meal planner. Kung walang key, ihambing ang mga litrato at pumindot ng button.'],
-in_add:['新增長輩','Add resident','Thêm người','Tambah lansia','เพิ่มผู้สูงอายุ','Magdagdag'],
-in_name_ph:['床號或代號，例如 105 床','Bed number or code, e.g. Bed 105','Số giường hoặc mã, ví dụ giường 105','Nomor bed atau kode, mis. Bed 105','เลขเตียงหรือรหัส เช่น เตียง 105','Numero ng kama o code, hal. Bed 105'],
-in_del:['移除','Remove','Xóa','Hapus','ลบ','Alisin'],
-in_empty:['還沒有長輩，請在下方新增。','No residents yet. Add one below.','Chưa có ai. Hãy thêm bên dưới.','Belum ada lansia. Tambahkan di bawah.','ยังไม่มีผู้สูงอายุ เพิ่มได้ด้านล่าง','Wala pang residente. Magdagdag sa ibaba.'],
-in_dash:['攝食追蹤','Intake overview','Tổng quan ăn uống','Ringkasan asupan','ภาพรวมการกิน','Buod ng intake'],
-in_k_done:['本餐已記錄','Recorded this meal','Đã ghi bữa này','Tercatat','บันทึกมื้อนี้แล้ว','Naitala'],
-in_k_avg:['本餐平均吃了','Average eaten','TB đã ăn','Rata-rata dimakan','เฉลี่ยกินไป','Karaniwang nakain'],
-in_k_alert:['需要關注','Need attention','Cần chú ý','Perlu perhatian','ต้องติดตาม','Bantayan'],
-in_trend:['最近 9 餐，越高吃得越多','Last 9 meals; taller means more eaten','9 bữa gần nhất; cột cao là ăn nhiều','9 makan terakhir; makin tinggi makin banyak','9 มื้อล่าสุด แท่งสูงคือกินมาก','Huling 9 kain; mas mataas, mas marami'],
-in_avg3:['近 3 餐','Last 3 meals','3 bữa gần nhất','3 makan terakhir','3 มื้อล่าสุด','Huling 3 kain'],
-in_alert:['近 3 餐平均吃不到一半，請通知護理師或營養師評估。','Less than half eaten on average over the last 3 meals. Tell the nurse or dietitian.','3 bữa gần nhất ăn trung bình chưa tới một nửa. Hãy báo điều dưỡng hoặc chuyên gia dinh dưỡng.','Rata-rata 3 makan terakhir kurang dari setengah. Beri tahu perawat atau ahli gizi.','3 มื้อล่าสุดกินเฉลี่ยไม่ถึงครึ่ง กรุณาแจ้งพยาบาลหรือนักโภชนาการ','Wala pang kalahati ang nakain sa huling 3 kain. Sabihan ang nars o dietitian.'],
-in_watch:['近 3 餐平均吃不到 3/4，請多留意。','Less than 3/4 eaten on average over the last 3 meals. Keep an eye on it.','3 bữa gần nhất ăn trung bình chưa tới 3/4. Hãy chú ý.','Rata-rata 3 makan terakhir kurang dari 3/4. Perhatikan.','3 มื้อล่าสุดกินเฉลี่ยไม่ถึง 3/4 กรุณาเฝ้าดู','Wala pang 3/4 ang nakain sa huling 3 kain. Bantayan.'],
-in_lv_red:['吃太少','Eating too little','Ăn quá ít','Makan terlalu sedikit','กินน้อยเกินไป','Kulang sa kain'],
-in_lv_amber:['留意','Watch','Chú ý','Pantau','เฝ้าดู','Bantayan'],
-in_lv_green:['正常','OK','Bình thường','Baik','ปกติ','Ayos'],
-in_sample:['101～203 床是範例資料。','Beds 101 to 203 are sample data.','Giường 101–203 là dữ liệu mẫu.','Bed 101–203 adalah data contoh.','เตียง 101–203 เป็นข้อมูลตัวอย่าง','Sample data ang Bed 101–203.'],
-feat4:['每位長輩餐前、餐後各拍一張照片，AI 比對兩張照片估算吃了幾成（沒有 AI 時用五段按鈕判斷）；近 3 餐平均吃不到一半就標紅色，提醒護理師或營養師及早評估營養不良風險。','Take a photo of each resident’s tray before and after the meal. The AI compares the two to estimate how much was eaten (or tap one of five buttons). When the last 3 meals average under half, the resident is marked red so a nurse or dietitian can check for malnutrition early.','Chụp khay của mỗi cụ trước và sau bữa ăn; AI so sánh để ước tính lượng đã ăn (hoặc bấm một trong năm nút). Nếu 3 bữa gần nhất trung bình dưới một nửa, cụ được đánh dấu đỏ để điều dưỡng hoặc chuyên gia dinh dưỡng kiểm tra sớm.','Foto nampan tiap lansia sebelum dan sesudah makan; AI membandingkan keduanya untuk memperkirakan berapa yang dimakan (atau tekan salah satu dari lima tombol). Jika rata-rata 3 makan terakhir di bawah setengah, lansia ditandai merah agar perawat atau ahli gizi memeriksa lebih awal.','ถ่ายถาดอาหารของผู้สูงอายุแต่ละท่านก่อนและหลังกิน AI เปรียบเทียบเพื่อประเมินว่ากินไปเท่าไร (หรือกดปุ่มหนึ่งในห้าปุ่ม) ถ้า 3 มื้อล่าสุดเฉลี่ยไม่ถึงครึ่ง จะขึ้นสีแดงให้พยาบาลหรือนักโภชนาการตรวจโดยเร็ว','Kunan ang tray ng bawat residente bago at pagkatapos kumain; inihahambing ng AI ang dalawa para tantyahin kung gaano karami ang nakain (o pindutin ang isa sa limang button). Kapag wala pang kalahati ang karaniwan sa huling 3 kain, mamarkahan itong pula para masuri agad ng nars o dietitian.'],
 tab_about:['專案說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol dito'],
 st_expired:['已過期・請勿使用','Expired · Do not use','Đã hết hạn · Không dùng','Kedaluwarsa · Jangan dipakai','หมดอายุ · ห้ามใช้','Expired · Huwag gamitin'],
 st_red:['紅燈・今日到期','Red · Expires today','Đỏ · Hết hạn hôm nay','Merah · Habis hari ini','แดง · หมดอายุวันนี้','Pula · Expire ngayon'],
@@ -557,13 +487,6 @@ function sample(){
 }
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||S.v!==1)S=sample();
-function sampleIntake(){
-  const elders=[['e1','101 床'],['e2','102 床'],['e3','105 床'],['e4','203 床']].map(([id,name])=>({id,name}));
-  const pat={e1:[100,75,100,100,75,100,100,100,75],e2:[100,75,75,50,75,50,75,50,75],e3:[75,75,50,50,50,25,50,25,25],e4:[100,100,100,75,100,100,100,100,100]};
-  const intake=[];Object.entries(pat).forEach(([eid,a])=>a.forEach((pct,i)=>{intake.push({id:uid(),eid,date:addDays(-3+Math.floor(i/3)),meal:'bld'[i%3],pre:false,post:false,pct,method:'manual'})}));
-  return {elders,intake};
-}
-if(!S.elders){const x=sampleIntake();S.elders=x.elders;S.intake=x.intake}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------------- i18n helpers ---------------- */
@@ -594,7 +517,7 @@ function renderHeader(){
   const lp=document.getElementById('langP'),ls=document.getElementById('langS');
   lp.innerHTML=LK.map(l=>`<option value="${l}" ${l===S.lang.p?'selected':''}>${LANGS[l].label}</option>`).join('');
   ls.innerHTML=`<option value="">${esc(pick(obj('lang_none'),P()))}</option>`+LK.map(l=>`<option value="${l}" ${l===S.lang.s?'selected':''}>${LANGS[l].label}</option>`).join('');
-  const tabs=[['inventory','tab_inv'],['planner','tab_plan'],['feedback','tab_fb'],['intake','tab_in'],['about','tab_about']];
+  const tabs=[['inventory','tab_inv'],['planner','tab_plan'],['feedback','tab_fb'],['about','tab_about']];
   document.getElementById('nav').innerHTML=tabs.map(([v,k])=>`<button data-act="view" data-v="${v}" aria-current="${S.view===v}"><span class="full">${t(k)}</span><span class="short">${t(k+'_s')}</span></button>`).join('');
 }
 
@@ -974,7 +897,7 @@ function renderAbout(){
    </div>
    <section style="margin-top:12px"><h2>${t('about_sol_t')}</h2>${para('about_sol')}
     <div class="aboutgrid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))">
-     ${[['tab_inv','feat1'],['tab_plan','feat2'],['tab_fb','feat3'],['tab_in','feat4']].map(([h,f])=>`<div class="feat"><h3>${t(h)}</h3>${para(f)}</div>`).join('')}</div></section>
+     ${[['tab_inv','feat1'],['tab_plan','feat2'],['tab_fb','feat3']].map(([h,f])=>`<div class="feat"><h3>${t(h)}</h3>${para(f)}</div>`).join('')}</div></section>
    <section style="margin-top:12px"><h2>${t('refs_t')}</h2><ol class="refs">
     <li>Cichero, J. A., Lam, P., Steele, C. M., Hanson, B., Chen, J., Dantas, R. O., … &amp; Stanschus, S. (2017). Development of international terminology and definitions for texture-modified foods and thickened fluids used in dysphagia management: The IDDSI framework. <i>Dysphagia, 32</i>(2), 293–314.</li>
     <li>Food and Agriculture Organization of the United Nations (FAO). (2019). <i>The state of food and agriculture 2019: Moving forward on food loss and waste reduction.</i> FAO.</li>
@@ -983,128 +906,12 @@ function renderAbout(){
   </div>`;
 }
 
-/* ---------------- meal intake ---------------- */
-const MEALS=['b','l','d'];
-let inMeal=(h=>h<10?'b':h<15?'l':'d')(new Date().getHours());
-const inBusy=new Set(),inErr=new Set(),inArm={};
-const QV=[100,75,50,25,0];
-const ord=r=>r.date+MEALS.indexOf(r.meal);
-const pctColor=p=>p<50?'var(--red)':p<75?'var(--amber)':'var(--green)';
-function elderHist(eid){return S.intake.filter(r=>r.eid===eid&&r.pct!=null).sort((a,b)=>ord(a).localeCompare(ord(b)))}
-function elderLevel(eid){const h=elderHist(eid).slice(-3);if(!h.length)return {lv:'none',avg:null};const avg=h.reduce((a,r)=>a+r.pct,0)/h.length;return {lv:avg<50?'red':avg<75?'amber':'green',avg}}
-const curRec=eid=>S.intake.find(r=>r.eid===eid&&r.date===addDays(0)&&r.meal===inMeal);
-function ensureRec(eid){let r=curRec(eid);if(!r){r={id:uid(),eid,date:addDays(0),meal:inMeal,pre:false,post:false,pct:null,method:null};S.intake.push(r)}return r}
-const aiReady=()=>S.mode==='ai'&&!!S.apiKey;
-function elderCard(e){
-  const r=curRec(e.id),L=elderLevel(e.id);
-  const slot=st=>{const has=r&&r[st];return `<button type="button" class="slot${has?' has':''}" data-act="inshot" data-e="${esc(e.id)}" data-s="${st}">${has?`<img data-ph="${esc(r.id+'_'+st)}" alt=""><span class="tag">${esc(plain('in_'+st))}</span>`:`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6l2-3h4l2 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t('in_'+st,'','row')}`}</button>`};
-  let res;
-  if(r&&inBusy.has(r.id))res=`<div class="msg" style="display:flex;gap:8px;align-items:center"><span class="spin"></span>${t('in_ai_run','','row')}</div>`;
-  else if(r&&r.pct!=null)res=`<div class="msg">${t(r.method==='ai'?'in_ai':'in_manual','','row')}</div><div class="pct" style="color:${pctColor(r.pct)}">${esc(pick(obj('in_eaten'),P()))} ${r.pct}%</div>${r.conf==='low'?`<div class="msg bad">${t('in_low','','row')}</div>`:''}`;
-  else res=`<div class="msg">${t(r&&r.pre?'in_need_post':'in_none','','row')}</div>`;
-  if(r&&inErr.has(r.id))res+=`<div class="msg bad">${t('in_ai_fail','','row')}</div>`;
-  const dishes=r&&r.dishes&&r.dishes.length?`<ul class="dl">${r.dishes.map(d=>`<li>${bi(d.name,'row')} · ${d.pct}%</li>`).join('')}</ul>`:'';
-  const note=r&&r.note?`<div class="msg" style="margin-top:6px">${bi(r.note,'row')}</div>`:'';
-  return `<div class="ec lv-${L.lv}"><div class="ech"><b>${esc(e.name)}</b>${L.avg!=null?`<span class="chip ${L.lv}">${esc(plain('in_lv_'+L.lv))} · ${esc(pick(obj('in_avg3'),P()))} ${Math.round(L.avg)}%</span>`:''}
-    <button class="btn ghost sm" data-act="indel" data-e="${esc(e.id)}">${inArm.del===e.id?t('confirm','','row'):t('in_del','','row')}</button></div>
-   <div class="slots">${slot('pre')}${slot('post')}<div class="res">${res}</div></div>${dishes}${note}
-   <div class="qrow" role="group" aria-label="${esc(plain('in_eaten'))}">${QV.map(v=>`<button type="button" class="qb" data-act="inq" data-e="${esc(e.id)}" data-v="${v}" aria-pressed="${!!(r&&r.pct===v)}"><i style="background:conic-gradient(var(--brand) ${v}%,transparent 0)"></i>${t('q'+v,'','row')}</button>`).join('')}</div></div>`;
-}
-function renderIntake(){
-  const E=S.elders;
-  const done=E.map(e=>curRec(e.id)).filter(r=>r&&r.pct!=null);
-  const avg=done.length?done.reduce((a,r)=>a+r.pct,0)/done.length:null;
-  const lv=Object.fromEntries(E.map(e=>[e.id,elderLevel(e.id)]));
-  const rank={red:0,amber:1,none:2,green:3};
-  const sortedE=[...E].sort((a,b)=>rank[lv[a.id].lv]-rank[lv[b.id].lv]||(lv[a.id].avg??101)-(lv[b.id].avg??101));
-  const alerts=E.filter(e=>lv[e.id].lv==='red').length;
-  const isSample=E.some(e=>['e1','e2','e3','e4'].includes(e.id));
-  return `<div class="wrap"><div class="grid2 fbgrid">
-   <section>
-    <h1>${t('in_title')}</h1><p class="note">${t('in_hint')}</p>
-    <div class="mealseg" role="group">${MEALS.map(m=>`<button type="button" data-act="inmeal" data-v="${m}" aria-pressed="${inMeal===m}">${t('meal_'+m,'','row')}</button>`).join('')}<span class="msg" style="align-self:center">${esc(addDays(0))}</span></div>
-    <div class="list">${E.length?E.map(elderCard).join(''):`<div class="empty">${t('in_empty')}</div>`}</div>
-    <form id="addElder" style="display:flex;gap:8px;margin-top:12px"><input id="elderName" placeholder="${esc(plain('in_name_ph'))}" maxlength="20" aria-label="${esc(plain('in_add'))}"><button class="btn ghost" type="submit" style="flex:none">${t('in_add','','row')}</button></form>
-    ${aiReady()?'':`<p class="msg" style="margin-top:12px">${t('in_ai_tip','','row')}</p>`}
-    ${isSample?`<p class="msg">${t('in_sample','','row')}</p>`:''}
-    <input type="file" id="inFile" accept="image/*" capture="environment" class="hidden"><input type="file" id="inPick" accept="image/*" class="hidden">
-   </section>
-   <section class="panel"><h2>${t('in_dash')}</h2>
-    <div class="kpis"><div class="kpi"><b>${done.length}/${E.length}</b><span>${t('in_k_done','','row')}</span></div>
-     <div class="kpi"><b style="color:${avg==null?'var(--mut)':pctColor(avg)}">${avg==null?'–':Math.round(avg)+'%'}</b><span>${t('in_k_avg','','row')}</span></div>
-     <div class="kpi"><b style="color:${alerts?'var(--red)':'var(--green)'}">${alerts}</b><span>${t('in_k_alert','','row')}</span></div></div>
-    <p class="msg" style="margin:0 0 4px">${t('in_trend','','row')}</p>
-    ${sortedE.map(e=>{const L=lv[e.id],h=elderHist(e.id).slice(-9);return `<div class="er"><div><b>${esc(e.name)}</b><div class="bars" aria-hidden="true">${h.map(r=>`<i style="height:${Math.max(6,r.pct)}%;background:${pctColor(r.pct)}"></i>`).join('')}</div></div>
-      <div class="v" style="color:${L.avg==null?'var(--mut)':pctColor(L.avg)}">${L.avg==null?'–':Math.round(L.avg)+'%'}</div>
-      ${L.lv==='red'?`<div class="adv msg bad">${t('in_alert','','row')}</div>`:L.lv==='amber'?`<div class="adv msg">${t('in_watch','','row')}</div>`:''}</div>`}).join('')}
-   </section></div></div>`;
-}
-// photos live in IndexedDB, never in localStorage
-let pdbP=null;
-const pdb=()=>pdbP||(pdbP=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no indexedDB'));const q=indexedDB.open('silvermeal-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
-const idb=(mode,fn)=>pdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('p',mode);const q=fn(tx.objectStore('p'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
-const photoPut=(k,b)=>idb('readwrite',s=>s.put(b,k));
-const photoGet=k=>idb('readonly',s=>s.get(k));
-const photoDel=k=>idb('readwrite',s=>s.delete(k)).catch(()=>{});
-const photoClear=()=>{Object.values(phURL).forEach(u=>URL.revokeObjectURL(u));for(const k in phURL)delete phURL[k];idb('readwrite',s=>s.clear()).catch(()=>{})};
-const phURL={};
-function hydratePhotos(){document.querySelectorAll('img[data-ph]').forEach(im=>{const k=im.dataset.ph;if(phURL[k]){im.src=phURL[k];return}photoGet(k).then(b=>{if(b){phURL[k]=URL.createObjectURL(b);im.src=phURL[k]}}).catch(()=>{})})}
-function toJpeg(file,max=900,q=.74){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/jpeg',q)};im.onerror=()=>rej(new Error('image'));im.src=URL.createObjectURL(file)})}
-const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob)});
-let inTarget=null;
-async function onIntakePhoto(file){
-  if(!inTarget)return;const {eid,st}=inTarget;inTarget=null;
-  let blob;try{blob=await toJpeg(file)}catch(e){toast('ocr_fail');return}
-  const r=ensureRec(eid),k=r.id+'_'+st;
-  try{await photoPut(k,blob)}catch(e){}
-  if(phURL[k])URL.revokeObjectURL(phURL[k]);phURL[k]=URL.createObjectURL(blob);
-  r[st]=true;inErr.delete(r.id);save();render();
-  if(st==='post'&&r.pre&&aiReady())intakeAI(r);
-}
-async function intakeAI(r){
-  inBusy.add(r.id);inErr.delete(r.id);render();
-  try{
-    const [pre,post]=await Promise.all([photoGet(r.id+'_pre'),photoGet(r.id+'_post')]);
-    if(!pre||!post)throw new Error('missing photo');
-    const pl=LANGS[P()].label,sl=SL()?LANGS[SL()].label:pl;
-    const tx={type:'object',additionalProperties:false,required:['a','b'],properties:{a:{type:'string'},b:{type:'string'}}};
-    const schema={type:'object',additionalProperties:false,required:['eaten_pct','confidence','dishes','note'],properties:{
-      eaten_pct:{type:'integer'},confidence:{type:'string',enum:['high','medium','low']},
-      dishes:{type:'array',items:{type:'object',additionalProperties:false,required:['name','eaten_pct'],properties:{name:tx,eaten_pct:{type:'integer'}}}},note:tx}};
-    const system=`You estimate how much an older resident of a Taiwanese long-term care home ate, from two photos of the same meal tray: the first taken before eating, the second after.
-Compare the visible amount of each dish in the two photos and estimate the share of the served food that was eaten, from 0 to 100, rounded to the nearest 5. Weigh dishes by how much food they held at the start; ignore bones, peel, garnish, the tray and cutlery. Soup or liquid counts by its visible level.
-Set confidence to low if the photos do not seem to show the same tray, the food is hidden or blurred, or one photo shows no food; then explain the problem in the note. Otherwise the note is one short observation useful to a nurse, such as which food was left.
-Every text field is an object: "a" written in ${pl}, "b" the same meaning written in ${sl}.`;
-    const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');
-    const Anthropic=mod.default||mod.Anthropic;
-    const client=new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true});
-    const img=async b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(b)}});
-    const resp=await client.beta.messages.create({
-      model:'claude-opus-5-5',max_tokens:4000,
-      betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
-      thinking:{type:'adaptive'},
-      output_config:{effort:'medium',format:{type:'json_schema',schema}},
-      system,
-      messages:[{role:'user',content:[{type:'text',text:'Photo 1: before the meal.'},await img(pre),{type:'text',text:'Photo 2: after the meal.'},await img(post),{type:'text',text:'How much was eaten?'}]}],
-    });
-    if(resp.stop_reason==='refusal'||resp.stop_reason==='max_tokens')throw new Error(resp.stop_reason);
-    const data=JSON.parse(resp.content.filter(b=>b.type==='text').map(b=>b.text).join(''));
-    const p=P(),s2=SL()||'en';const T=x=>{const o={en:x.b};o[s2]=x.b;o[p]=x.a;return o};
-    const clamp=v=>Math.max(0,Math.min(100,Math.round((+v||0)/5)*5));
-    r.pct=clamp(data.eaten_pct);r.method='ai';r.conf=data.confidence;r.dishes=data.dishes.map(d=>({name:T(d.name),pct:clamp(d.eaten_pct)}));r.note=T(data.note);r.at=Date.now();
-  }catch(e){console.error(e);inErr.add(r.id)}
-  inBusy.delete(r.id);save();if(S.view==='intake')render();
-}
-// delete photos older than 14 days; the eaten % is kept
-(function prune(){const cut=addDays(-14);S.intake.forEach(r=>{if(r.date<cut&&(r.pre||r.post)){photoDel(r.id+'_pre');photoDel(r.id+'_post');r.pre=r.post=false}});save()})();
-
 /* ---------------- render & events ---------------- */
 const main=document.getElementById('main');
 function render(){
   renderHeader();
-  main.innerHTML=S.view==='planner'?renderPlanner():S.view==='feedback'?renderFeedback():S.view==='intake'?renderIntake():S.view==='about'?renderAbout():renderInventory();
+  main.innerHTML=S.view==='planner'?renderPlanner():S.view==='feedback'?renderFeedback():S.view==='about'?renderAbout():renderInventory();
   if(S.view==='inventory')document.getElementById('fExp').value=addDays(3);
-  if(S.view==='intake')hydratePhotos();
 }
 function go(v){S.view=v;save();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
 let armed=null;
@@ -1116,12 +923,8 @@ document.addEventListener('click',e=>{
   else if(a==='ocrcancel'){stopOCR();const m=document.getElementById('ocrMsg');m.className='msg';m.innerHTML=t('ocr_manual');document.getElementById('fExp').focus()}
   else if(a==='qd'){document.getElementById('fExp').value=addDays(+b.dataset.n)}
   else if(a==='used'||a==='discard'){S.inv=S.inv.filter(i=>i.id!==b.dataset.id);S.planSel=null;save();render()}
-  else if(a==='clear'){if(armed!==b){armed=b;b.innerHTML=t('confirm');return}S={...sample(),inv:[],records:[],sample:false,lang:S.lang,elders:[],intake:[]};photoClear();save();render()}
-  else if(a==='sample'){S={...sample(),lang:S.lang,...sampleIntake()};photoClear();save();render()}
-  else if(a==='inmeal'){inMeal=b.dataset.v;render()}
-  else if(a==='inq'){const r=ensureRec(b.dataset.e);r.pct=+b.dataset.v;r.method='manual';r.conf=null;r.at=Date.now();inErr.delete(r.id);save();render()}
-  else if(a==='inshot'){inTarget={eid:b.dataset.e,st:b.dataset.s};if(inApp||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext))document.getElementById('inFile').click();else camOpen(onIntakePhoto,'inFile','inPick')}
-  else if(a==='indel'){const id=b.dataset.e;if(inArm.del!==id){inArm.del=id;render();return}inArm.del=null;S.intake.filter(r=>r.eid===id).forEach(r=>{photoDel(r.id+'_pre');photoDel(r.id+'_post')});S.intake=S.intake.filter(r=>r.eid!==id);S.elders=S.elders.filter(e=>e.id!==id);save();render()}
+  else if(a==='clear'){if(armed!==b){armed=b;b.innerHTML=t('confirm');return}S={...sample(),inv:[],records:[],sample:false,lang:S.lang};save();render()}
+  else if(a==='sample'){S={...sample(),lang:S.lang};save();render()}
   else if(a==='plan')doPlan();
   else if(a==='speak')speak(+b.dataset.i);
   else if(a==='tofb'){const m=S.menu;S.fb={date:addDays(0),dishes:m.dishes.map(d=>({key:d.key,names:d.names,servings:m.servings,cost:Math.max(1,Math.round(d.cost)),lv:0,kgPer:d.ings.reduce((a,i)=>a+(i.g||0),0)/1000,uses:d.ings.filter(i=>i.inv&&i.g).map(i=>({id:i.inv.id,kgPer:i.g/1000}))}))};save();go('feedback')}
@@ -1135,7 +938,6 @@ document.addEventListener('change',e=>{
   if(el.id==='langP'){S.lang.p=el.value;save();render()}
   else if(el.id==='langS'){S.lang.s=el.value;save();render()}
   else if((el.id==='snapFile'||el.id==='pickFile')&&el.files[0]){runOCR(el.files[0]);el.value=''}
-  else if((el.id==='inFile'||el.id==='inPick')&&el.files[0]){const f=el.files[0];el.value='';onIntakePhoto(f)}
   else if(el.dataset.act==='sel'){const s=new Set(S.planSel);el.checked?s.add(el.value):s.delete(el.value);S.planSel=[...s];save()}
   else if(el.name==='pMode'){S.mode=el.value;save();document.getElementById('keyWrap').classList.toggle('hidden',el.value!=='ai')}
   else if(el.name==='pTex'){S.tex=el.value;save()}
@@ -1149,29 +951,26 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='addForm')addItem(e);
-  else if(e.target.id==='addElder'){e.preventDefault();const v=document.getElementById('elderName').value.trim();if(!v)return;S.elders.push({id:uid(),name:v});save();render()}
   else if(e.target.id==='addDish'){e.preventDefault();const v=document.getElementById('dishName').value.trim();if(!v)return;S.fb=S.fb||{date:addDays(0),dishes:[]};S.fb.dishes.push({key:'custom:'+v,names:all(v),servings:S.servings||40,cost:20,lv:0});save();render()}
 });
 ['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box){e.preventDefault();box.classList.add('drag')}}));
 document.addEventListener('dragleave',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box&&!box.contains(e.relatedTarget))box.classList.remove('drag')});
 document.addEventListener('drop',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(!box)return;e.preventDefault();box.classList.remove('drag');const f=[...(e.dataTransfer.files||[])].find(x=>x.type.startsWith('image/'));if(f)runOCR(f)});
 document.addEventListener('toggle',e=>{if(e.target.id==='addBox'){S.addOpen=e.target.open;save()}},true);
-const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','intake','about'].includes(h)&&h!==S.view){S.view=h;render()}};
+const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
 window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
 // Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,
 // so "Take a photo" opens the camera itself and falls back to the file picker only if that fails.
 let camStream=null;
 const inApp=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
-const camMsg=why=>{const m=document.getElementById('ocrMsg'),bx=document.getElementById('ocrBox'),im=document.getElementById('ocrImg');if(!m||!bx){toast('cam_fail');return}bx.classList.remove('hidden');im.removeAttribute('src');im.style.display='none';m.className='msg bad';m.innerHTML=t('cam_fail')+` <small>(${esc(why)})</small>`};
+const camMsg=why=>{const m=document.getElementById('ocrMsg'),bx=document.getElementById('ocrBox'),im=document.getElementById('ocrImg');if(!m||!bx)return;bx.classList.remove('hidden');im.removeAttribute('src');im.style.display='none';m.className='msg bad';m.innerHTML=t('cam_fail')+` <small>(${esc(why)})</small>`};
 const camClose=()=>{if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}document.getElementById('camView')?.remove();document.body.style.overflow=''};
-let camCb=null;
-const camOpen=async(cb,fb,pk)=>{
-  camCb=cb;
+const camOpen=async()=>{
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
-  catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById(fb).click();return}
+  catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById('snapFile').click();return}
   const w=document.createElement('div');w.className='cam';w.id='camView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="${pk}" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
+  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="pickFile" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';
   const v=w.querySelector('video');v.srcObject=camStream;try{await v.play()}catch(_){}
   w.querySelector('.shoot').focus();
@@ -1179,7 +978,7 @@ const camOpen=async(cb,fb,pk)=>{
 document.addEventListener('click',e=>{
   const lab=e.target.closest('label[for="snapFile"]');
   if(lab&&inApp){camMsg('in-app browser');return}
-  if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen(runOCR,'snapFile','pickFile');return}
+  if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen();return}
   if(lab){camMsg(window.isSecureContext?'no camera API':'not https');return}
   const c=e.target.closest('[data-cam]');if(!c)return;
   if(c.dataset.cam==='close')camClose();
@@ -1187,7 +986,7 @@ document.addEventListener('click',e=>{
   else if(c.dataset.cam==='shoot'){
     const v=document.querySelector('#camView video');if(!v||!v.videoWidth)return;
     const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);
-    const cb=camCb;cv.toBlob(b=>{camClose();if(b&&cb)cb(new File([b],'photo.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
+    cv.toBlob(b=>{camClose();if(b)runOCR(new File([b],'label.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
   }
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('camView'))camClose()});
