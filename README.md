@@ -35,6 +35,7 @@ Data stays in your own browser and doesn't affect anyone else. To start over, us
 | AI 高齡配膳 AI meal planner | 勾選即期食材，產生優先消化的團膳菜單，附 IDDSI 質地等級做法、蛋白質估算與缺口採購建議。可離線規則配膳，或輸入 Claude API 金鑰使用生成式 AI。<br>Choose expiring items to get a group menu with IDDSI texture steps, protein estimate and shopping tips. Works offline with rules, or with generative AI via a Claude API key. |
 | 餐後回饋 Leftover feedback | 每道菜用滑桿記錄剩餘比例（0%–75%+），自動計算浪費金額並更新喜好度；剩很多的菜下次會自動換做法。<br>Slide to record leftovers per dish; waste cost and preference scores update, and often-left dishes get a new method next time. |
 | 重量估算 Weight estimate | 不用秤：煮了幾公斤來自菜單用量，吃掉／剩下幾公斤來自剩食滑桿；儲存後自動扣除庫存。<br>No weighing: kg cooked comes from the menu amounts, kg eaten and left from the leftover slider; saving takes the amounts off the stock. |
+| 市場行情 Market prices | 每天自動讀取農業部「農產品交易行情」開放資料，挑出比近一個月便宜、交易量大的當季蔬果，並標出一週內大漲三成以上（常見於颱風、豪雨後）的品項；零售價以批發價 × 1.5 估算（可調）。AI 配膳會優先建議划算的當季食材。<br>Reads the Ministry of Agriculture's daily wholesale prices, lists produce cheaper than its monthly average and traded in volume (in season), and flags items up 30% or more in a week (often after typhoons). Retail is estimated as wholesale × 1.5 (adjustable). The AI planner prefers the good-value items. |
 | 多語言 Multilingual | 主要語言＋對照語言同時顯示：繁中、English、Tiếng Việt、Bahasa Indonesia、ภาษาไทย、Filipino；菜單可朗讀。<br>Any two of six languages side by side, with read-aloud recipes, for local and migrant kitchen staff. |
 
 ## UI 流程 UI flow
@@ -61,6 +62,21 @@ Open `index.html` in a browser, or enable GitHub Pages. Data stays in the browse
   The API key is stored only in this browser; for production, call the API from a backend instead.
 - 越南文、印尼文、泰文、菲律賓文翻譯建議再請母語人士校對。
   Vietnamese, Indonesian, Thai and Filipino text should be reviewed by native speakers.
+
+## 未來規劃 Roadmap
+
+專案方向調整為「高齡居家營養與跨語言備餐協作平台」，連接營養師的醫囑和外籍看護、居服員的備餐現場。
+The project is moving toward a home-care nutrition and multilingual meal-prep platform that links a dietitian's orders to the caregivers who cook.
+
+1. **營養師端 Dietitian**：建立長輩檔案（床號或代號、診斷、限鉀／限磷／限鈉、限水、蛋白質目標、IDDSI 質地、過敏）。診斷只預先帶入常見限制，由營養師確認；系統比對食品營養成分，並標出互相衝突的建議（例如腎臟病限蛋白 vs. 肌少症高蛋白）。產生醫囑 QR code，不需要後端。
+   Resident profile with diagnosis-based defaults the dietitian confirms; foods checked against the national food composition database; conflicting advice is flagged; the order is shared by QR code.
+2. **看護端 Caregiver**：掃描醫囑後以印尼文、越南文等母語搭配中文顯示紅綠燈食材卡、依冰箱食材與今日行情產生的備餐步驟（含質地檢查與增加蛋白質的技巧）、拍照或點選食材避雷、語音朗讀。
+   Native-language traffic-light food cards, recipes from what is in the fridge and what is cheap today, photo or tap-to-check ingredients, read-aloud.
+3. **居服員端 Home-care worker**：15 秒快篩（冰箱與餐桌、進食狀態、精神外觀），符合規則亮紅燈，產生回報文字給家屬與營養師。
+   15-second check-in with rule-based red flags and a report to send to family and the dietitian.
+
+所有飲食規則與示警門檻需經營養師確認；系統把營養師的醫囑轉成看護看得懂的樣子，不自行開立醫囑。
+All diet rules and alert thresholds must be confirmed by a dietitian; the app translates the dietitian's orders, it does not make them.
 
 ## 參考文獻 References
 

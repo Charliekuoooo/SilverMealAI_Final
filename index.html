@@ -82,6 +82,18 @@ input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srg
 .snap svg{flex:none}
 .snapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .snapbtns .btn{cursor:pointer}
+.mkt{margin-top:24px}
+.mkt h2{margin-bottom:4px}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:14px}
+.mcols h3{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.mcols h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.mrow b{font-size:16px}
+.mrow .pr{font:800 17px/1.1 Manrope,"Noto Sans TC",sans-serif;white-space:nowrap;text-align:right}
+.mrow .ch{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.mrow .ch .dn{color:var(--green);font-weight:700}.mrow .ch .up{color:var(--red);font-weight:700}
+.mset{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
+.mset input{width:5.5em;min-height:40px;font:inherit;font-size:16px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .cam{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
 .cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
 .cam .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px));background:#000;color:#fff}
@@ -241,6 +253,20 @@ lang_none:['不顯示','None','Không','Tidak ada','ไม่แสดง','Wala
 tab_inv:['效期紅綠燈','Expiry tracker','Hạn sử dụng','Kedaluwarsa','วันหมดอายุ','Expiry tracker'],
 tab_plan:['AI 高齡配膳','AI meal planner','Lên thực đơn AI','Perencana menu AI','วางแผนอาหาร AI','AI meal planner'],
 tab_fb:['餐後回饋','Leftover feedback','Phản hồi sau bữa ăn','Umpan balik sisa','บันทึกอาหารเหลือ','Feedback sa tira'],
+mkt_t:['今日市場行情：便宜又當季的食材','Market prices: cheap, in-season produce','Giá chợ hôm nay: rau quả rẻ, đúng mùa','Harga pasar: sayur dan buah murah musiman','ราคาตลาดวันนี้: ผักผลไม้ถูกและตามฤดู','Presyo sa palengke: mura at napapanahon'],
+mkt_lead:['依農產品批發市場每日行情自動挑選。價格為每斤估計零售價，以批發價 × {k} 估算，實際價格會因市場與天候不同。','Picked automatically from daily wholesale market prices. Prices are estimated retail per catty, taken as wholesale × {k}; real prices vary by shop and weather.','Tự động chọn theo giá bán buôn hằng ngày. Giá lẻ ước tính = giá sỉ × {k}; giá thực tế tùy chợ và thời tiết.','Dipilih otomatis dari harga grosir harian. Harga eceran diperkirakan = grosir × {k}; harga nyata tergantung toko dan cuaca.','เลือกอัตโนมัติจากราคาขายส่งรายวัน ราคาปลีกประมาณ = ราคาส่ง × {k} ราคาจริงขึ้นกับร้านและสภาพอากาศ','Awtomatikong pinili mula sa araw-araw na presyong pakyawan. Tantya ng tingi = pakyawan × {k}; iba-iba ang totoong presyo.'],
+mkt_veg:['划算當季蔬菜','Good-value vegetables','Rau đang rẻ','Sayur murah','ผักราคาดี','Murang gulay'],
+mkt_fruit:['划算當季水果','Good-value fruit','Trái cây đang rẻ','Buah murah','ผลไม้ราคาดี','Murang prutas'],
+mkt_up:['近期大漲，建議找替代','Sharp rises: consider swaps','Tăng giá mạnh: nên thay thế','Naik tajam: pertimbangkan ganti','ขึ้นราคาแรง: ควรหาของแทน','Biglang mahal: maghanap ng kapalit'],
+mkt_up_note:['價格一週內上漲三成以上，可能受颱風、豪雨或寒流影響。','Up 30% or more within a week, often after typhoons, heavy rain or cold snaps.','Tăng từ 30% trong một tuần, thường do bão, mưa lớn hoặc rét.','Naik 30% atau lebih dalam seminggu, sering karena topan, hujan lebat atau cuaca dingin.','ขึ้น 30% ขึ้นไปในหนึ่งสัปดาห์ มักเกิดหลังพายุ ฝนหนัก หรืออากาศหนาว','Tumaas ng 30% o higit sa isang linggo, madalas dahil sa bagyo, malakas na ulan o lamig.'],
+mkt_none:['目前沒有明顯大漲的品項。','Nothing has risen sharply.','Không có mặt hàng tăng mạnh.','Tidak ada yang naik tajam.','ไม่มีรายการที่ขึ้นราคาแรง','Walang biglang tumaas.'],
+mkt_vs:['比近一個月平均','vs. last month','so với tháng trước','dibanding bulan lalu','เทียบกับเดือนก่อน','kumpara noong nakaraang buwan'],
+mkt_vs_wk:['比上週平均','vs. last week','so với tuần trước','dibanding minggu lalu','เทียบกับสัปดาห์ก่อน','kumpara noong nakaraang linggo'],
+mkt_per:['元/斤','NT$/catty','NT$/cân Đài','NT$/kati','NT$/ชั่ง','NT$/catty'],
+mkt_factor:['零售價倍率','Retail multiplier','Hệ số giá lẻ','Pengali eceran','ตัวคูณราคาปลีก','Multiplier ng tingi'],
+mkt_src:['資料：農業部資料開放平台「農產品交易行情」，全台各批發市場依交易量加權平均；{d} 更新。1 斤 = 0.6 公斤。','Data: Ministry of Agriculture open data (wholesale market prices), volume-weighted over all markets; updated {d}. 1 catty = 0.6 kg.','Dữ liệu: dữ liệu mở Bộ Nông nghiệp (giá chợ đầu mối), bình quân theo sản lượng; cập nhật {d}. 1 cân Đài = 0,6 kg.','Data: data terbuka Kementerian Pertanian (harga pasar induk), rata-rata tertimbang volume; diperbarui {d}. 1 kati = 0,6 kg.','ข้อมูล: ข้อมูลเปิดกระทรวงเกษตร (ราคาตลาดค้าส่ง) เฉลี่ยถ่วงตามปริมาณ อัปเดต {d} 1 ชั่ง = 0.6 กก.','Datos: open data ng Ministry of Agriculture (presyo sa pakyawan), timbang ayon sa dami; na-update {d}. 1 catty = 0.6 kg.'],
+mkt_fail:['目前讀不到行情資料，請稍後再試。','Market prices are not available right now.','Hiện chưa đọc được giá chợ.','Harga pasar belum tersedia.','ยังอ่านราคาตลาดไม่ได้','Wala pang presyo ngayon.'],
+mkt_names:['品名為批發市場的中文名稱。','Names are the markets’ Chinese crop names.','Tên là tên tiếng Trung của chợ.','Nama mengikuti nama Mandarin pasar.','ชื่อเป็นชื่อภาษาจีนของตลาด','Ang mga pangalan ay mula sa palengke, sa Chinese.'],
 tab_about:['專案說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol dito'],
 st_expired:['已過期・請勿使用','Expired · Do not use','Đã hết hạn · Không dùng','Kedaluwarsa · Jangan dipakai','หมดอายุ · ห้ามใช้','Expired · Huwag gamitin'],
 st_red:['紅燈・今日到期','Red · Expires today','Đỏ · Hết hạn hôm nay','Merah · Habis hari ini','แดง · หมดอายุวันนี้','Pula · Expire ngayon'],
@@ -728,7 +754,7 @@ async function planAI(ids,servings,tex){
     protein_per_person_g:{type:'number'},shopping:{type:'array',items:tx},notes:{type:'array',items:tx}}};
   const system=`You are a dietitian and head cook for a Taiwanese community meal center / long-term care kitchen that serves seniors. Plan one group lunch.
 Rules: use the listed ingredients that expire soonest first (FIFO); never use expired food; follow IDDSI texture level ${tex} for every dish and explain how to reach it; aim for at least ${TARGET} g protein per person per meal (ESPEN geriatric guidance, sarcopenia prevention); low salt and low oil; avoid hard, dry, sticky or bony foods. Prefer dishes with low past leftover rates and change the method or seasoning for dishes with high leftover rates.
-Steps must be short, concrete and easy for volunteer and migrant cooks. Every text field is an object: "a" written in ${pl}, "b" the same meaning written in ${sl}. Use 3 to 5 dishes. cost_ntd is the estimated ingredient cost per serving in New Taiwan dollars. If protein falls short, list foods to buy in "shopping" with amounts for all ${servings} servings.`;
+Steps must be short, concrete and easy for volunteer and migrant cooks. Every text field is an object: "a" written in ${pl}, "b" the same meaning written in ${sl}. Use 3 to 5 dishes. cost_ntd is the estimated ingredient cost per serving in New Taiwan dollars. If protein falls short, list foods to buy in "shopping" with amounts for all ${servings} servings. When you suggest produce to buy, prefer items in market_deals.cheap_in_season (cheap and in season this week, from wholesale market data) and avoid items in market_deals.sharply_more_expensive.`;
   const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');
   const Anthropic=mod.default||mod.Anthropic;
   const client=new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true});
@@ -738,7 +764,7 @@ Steps must be short, concrete and easy for volunteer and migrant cooks. Every te
     thinking:{type:'adaptive'},
     output_config:{effort:'medium',format:{type:'json_schema',schema}},
     system,
-    messages:[{role:'user',content:JSON.stringify({servings,iddsi_level:tex,ingredients:items,past_leftovers:prefs})}],
+    messages:[{role:'user',content:JSON.stringify({servings,iddsi_level:tex,ingredients:items,past_leftovers:prefs,market_deals:(()=>{const m=marketPicks();return m?{cheap_in_season:[...m.veg,...m.fruit].map(c=>c.n),sharply_more_expensive:m.up.map(c=>c.n)}:null})()})}],
   });
   if(resp.stop_reason==='refusal')throw new Error('refusal');
   if(resp.stop_reason==='max_tokens')throw new Error('output too long');
@@ -751,6 +777,38 @@ Steps must be short, concrete and easy for volunteer and migrant cooks. Every te
   const out=finish(menu,servings,tex,st);
   if(out.gap>0&&data.shopping.length)out.buy=data.shopping.map(T);
   return out;
+}
+/* ---------------- market prices ---------------- */
+let PR=null,prState='idle';
+function loadPrices(){
+  if(prState!=='idle')return;prState='loading';
+  fetch('data/prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+   .then(j=>{PR=j;prState='ok'}).catch(()=>{prState='fail'})
+   .finally(()=>{const el=document.getElementById('mkt');if(el)el.innerHTML=renderMarket()});
+}
+const retailK=()=>S.retail>0?S.retail:1.5;
+const perJin=p=>Math.round(p*retailK()*0.6);
+function marketPicks(){
+  if(!PR)return null;
+  const all=Object.entries(PR.crops).map(([n,c])=>({n,...c,r30:c.p/c.a30,rwk:c.p/c.wk}));
+  // in season and good value: cheaper than its own recent average while plenty is traded
+  const good=t=>all.filter(c=>c.t===t&&c.v30>=3000&&c.r30<=0.9&&c.v>=c.v30*0.7).sort((a,b)=>a.r30-b.r30).slice(0,8);
+  const up=all.filter(c=>c.v30>=3000&&c.rwk>=1.3).sort((a,b)=>b.rwk-a.rwk).slice(0,6);
+  return {veg:good('veg'),fruit:good('fruit'),up};
+}
+function renderMarket(){
+  loadPrices();
+  const head=`<h2>${t('mkt_t')}</h2><p class="note">${t('mkt_lead',{k:retailK()},'row')}</p>`;
+  if(prState==='fail')return head+`<div class="empty">${t('mkt_fail')}</div>`;
+  if(!PR)return head+`<div class="msg" style="display:flex;gap:8px;align-items:center"><span class="spin"></span></div>`;
+  const m=marketPicks();
+  const pct=x=>Math.round((x-1)*100);
+  const row=(c,up)=>{const d=pct(up?c.rwk:c.r30);return `<div class="mrow"><b>${esc(c.n)}</b><span class="pr">${perJin(c.p)} <small class="msg">${esc(pick(obj('mkt_per'),P()))}</small></span>
+    <span class="ch"><span class="${d<0?'dn':'up'}">${d>0?'+':''}${d}%</span> ${esc(pick(obj(up?'mkt_vs_wk':'mkt_vs'),P()))}</span></div>`};
+  const col=(k,list,c,up,empty)=>`<div><h3><i style="background:${c}"></i>${t(k,'','row')}</h3>${list.length?list.map(x=>row(x,up)).join(''):`<p class="msg">${t(empty||'mkt_none','','row')}</p>`}${up?`<p class="msg" style="margin-top:8px">${t('mkt_up_note','','row')}</p>`:''}</div>`;
+  return head+`<div class="mcols">${col('mkt_veg',m.veg,'var(--green)')}${col('mkt_fruit',m.fruit,'var(--green)')}${col('mkt_up',m.up,'var(--red)',true)}</div>
+   <div class="mset"><label>${esc(plain('mkt_factor'))} <input id="mRetail" type="number" min="1" max="3" step="0.1" value="${retailK()}" inputmode="decimal"></label>
+    <span>${t('mkt_src',{d:PR.updated},'row')}</span><span>${t('mkt_names','','row')}</span></div>`;
 }
 function renderPlanner(){
   const us=usable();
@@ -770,7 +828,7 @@ function renderPlanner(){
     <div id="planMsg" class="msg" style="margin-top:10px"></div>
    </section>
    <section id="menuOut">${renderMenu()}</section>
-  </div></div>`;
+  </div><section class="panel mkt" id="mkt">${renderMarket()}</section></div>`;
 }
 function renderMenu(){
   const m=S.menu;
@@ -942,6 +1000,7 @@ document.addEventListener('change',e=>{
   else if(el.name==='pMode'){S.mode=el.value;save();document.getElementById('keyWrap').classList.toggle('hidden',el.value!=='ai')}
   else if(el.name==='pTex'){S.tex=el.value;save()}
   else if(el.id==='pKey'){S.apiKey=el.value.trim();save()}
+  else if(el.id==='mRetail'){const v=+el.value;if(v>=1&&v<=3){S.retail=v;save();document.getElementById('mkt').innerHTML=renderMarket()}}
 });
 document.addEventListener('input',e=>{
   const el=e.target;
