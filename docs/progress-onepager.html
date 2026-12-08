@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilverMeal AI 進度簡報</title>
+<meta name="claude:search" content="A one-page A4 progress brief for SilverMeal AI, a food expiry and senior meal planning web app, in Traditional Chinese with English side by side. It shows a green header band with a roadmap of milestones, what is finished, the difficulties and the help needed, and the goals for the final report. Looks like a printed project status handout or one-page poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a printed status handout for a course review, calm and exact
+   IDEA the kitchen's fridge-door traffic-light board, reused as a project status board
+   PICTURE a roadmap track across the header band: done (green), now (amber), next (outline)
+   COLOUR white sheet, leaf green #17693f band, traffic red / amber / green as status inks
+   TYPE Manrope 800 for latin display + Noto Sans TC for text
+   LAYOUT A4 portrait: band with title + roadmap; progress | difficulties two columns; final goals across */
+:root{color-scheme:light dark;--desk:light-dark(#e6ece8,#0c120e);--bg:#fff;--ink:#14221a;--mut:#56685d;--line:#d6e2da;--panel:#f3f7f4;--brand:#17693f;--red:#d4372a;--amber:#e9a90f;--green:#2b9a57;--redbg:#fde8e5;--amberbg:#fff4d6;--greenbg:#e3f5ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:12px/1.4 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding:24px 16px}
+.sheet{width:210mm;height:297mm;margin:0 auto;background:var(--bg);box-shadow:0 2px 12px rgb(0 0 0/.18);display:flex;flex-direction:column;overflow:hidden}
+.en{display:block;color:var(--mut);font-size:10.5px;line-height:1.3;font-weight:400}
+.band{background:var(--brand);color:#fff;padding:8mm 11mm 5mm}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6mm;align-items:start}
+h1{font:800 27px/1.08 Manrope,"Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0}
+h1 small{display:block;font:700 15px/1.3 "Noto Sans TC",sans-serif;letter-spacing:0;margin-top:5px;opacity:.95}
+.lede{margin:7px 0 0;font-size:12.5px;max-width:130mm}
+.lede .en{color:#d4eadc}
+.qr{background:#fff;color:var(--ink);border-radius:8px;padding:5px;text-align:center;width:30mm}
+.qr img{width:100%;display:block}
+.qr b{display:block;font-size:10.5px;line-height:1.25;margin-top:3px;white-space:nowrap}
+.qr span{display:block;font-size:8px;color:var(--mut);line-height:1.25;white-space:nowrap}
+.road{list-style:none;margin:4mm 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:4px;background:linear-gradient(90deg,#7fd3a2 0 62%,rgb(255 255 255/.35) 62%);border-radius:2px}
+.road li{position:relative;text-align:center;font-size:12px;font-weight:700;line-height:1.3;padding:0 4px}
+.road li::before{content:"";display:block;width:22px;height:22px;margin:0 auto 6px;border-radius:50%;background:#7fd3a2;border:3px solid var(--brand);box-shadow:0 0 0 2px #7fd3a2;position:relative}
+.road li.now::before{background:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.road li.next::before{background:var(--brand);box-shadow:0 0 0 2px rgb(255 255 255/.6)}
+.road .en{color:#cfe6d8;font-size:10.5px}
+.road em{display:block;font-style:normal;font-weight:500;font-size:10.5px;color:#fff;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:2.6mm 11mm 2.4mm;border-right:1px solid var(--line);font-size:12px;font-weight:500;line-height:1.3;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
+.stats div .en{grid-column:2}
+.stats div:last-child{border-right:0}
+.stats strong{grid-row:1/3;font:800 26px/1 Manrope,sans-serif;color:var(--brand)}
+.stats div{padding-inline:6mm}
+.stats div:first-child{padding-left:11mm}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0 7mm;padding:4mm 11mm 0}
+h2{font:700 15px/1.25 "Noto Sans TC",sans-serif;margin:0 0 2.4mm;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+h2 .en{display:inline;font:600 12px/1 Manrope,sans-serif;color:var(--mut)}
+h2 i{flex:none;width:11px;height:11px;border-radius:50%;align-self:center}
+ul.done{list-style:none;margin:0;padding:0}
+ul.done li{position:relative;padding:0 0 1.8mm 19px;font-weight:500}
+ul.done li::before{content:"";position:absolute;left:1px;top:3px;width:6px;height:10px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.issues{display:grid;gap:1.8mm}
+.issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.issue>div{padding:1.6mm 2.4mm;font-weight:500;line-height:1.35}
+.issue>div:first-child{background:var(--redbg)}
+.issue>div:last-child{background:var(--amberbg)}
+.issue .en{font-size:10.3px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:11px;font-weight:700;color:var(--mut);margin-bottom:1.4mm}
+.cap span{padding-left:2.6mm}
+.goals{margin:3.5mm 11mm 0;padding:3mm 0 0;border-top:2px solid var(--ink)}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm}
+.g{background:var(--greenbg);border-radius:6px;padding:2.4mm 3mm}
+.g h3{margin:0 0 1.2mm;font-size:13px;line-height:1.3}
+.g h3 .en{font:600 11px/1.3 Manrope,sans-serif;color:var(--brand)}
+.g ul{margin:0;padding-left:15px}
+.g li{margin-bottom:1mm;font-weight:500}
+.g li::marker{color:var(--brand)}
+.target{font:800 13px/1 Manrope,sans-serif;color:var(--brand);white-space:nowrap}
+footer{margin-top:auto;padding:2.5mm 11mm 5mm;display:flex;justify-content:space-between;gap:8mm;font-size:10.5px;color:var(--mut);line-height:1.35}
+footer b{color:var(--ink);font-weight:500}
+@page{size:A4;margin:0}
+@media print{body{background:#fff;padding:0}.sheet{box-shadow:none;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen and (max-width:840px){body{padding:0}.sheet{width:auto;height:auto;box-shadow:none}.band{padding:24px 16px 18px}.body{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 16px 0}.goals{margin:18px 16px 0}.gl{grid-template-columns:minmax(0,1fr)}.stats div,.stats div:first-child{padding:12px 10px}footer{padding:16px;flex-direction:column;gap:6px}}
+@media screen and (max-width:560px){.stats div{display:block}.stats strong{display:block;margin-bottom:3px}.head{grid-template-columns:minmax(0,1fr)}.qr{width:120px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.road li{font-size:11px;padding:0 1px}.road .en,.road em{font-size:9.5px}.issue{grid-template-columns:minmax(0,1fr)}.cap{display:none}.issue>div:first-child::before{content:"困難 Difficulty";display:block;font-size:11px;font-weight:700;color:var(--red)}.issue>div:last-child::before{content:"需要的協助 Help needed";display:block;font-size:11px;font-weight:700;color:#9a6c00}}
+</style>
+</head>
+<body>
+<article class="sheet">
+  <section class="band">
+    <div class="head">
+      <div>
+        <h1>SilverMeal AI 銀膳智庫<small>期中進度報告<span class="en" style="color:#d4eadc;font-size:12.5px">Progress report</span></small></h1>
+        <p class="lede">網頁原型已上線，五大功能都能操作；下一步是到真實的共餐據點試用，用實際資料證明能減少食物浪費。<span class="en">The web prototype is live and all five features work. Next: a pilot in a real community kitchen, with real data showing less food waste.</span></p>
+      </div>
+      <div class="qr"><img src="data:image/png;base64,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" alt="網頁 App 的 QR code"><b>掃描試用 Try it</b><span>charliekuoooo.github.io<br>/SilverMealAI_Final</span></div>
+    </div>
+    <ol class="road">
+      <li>需求與設計<span class="en">Research &amp; design</span><em>已完成 Done</em></li>
+      <li>網頁原型<span class="en">Web prototype</span><em>已完成 Done</em></li>
+      <li>公開上線<span class="en">Live demo</span><em>已完成 Done</em></li>
+      <li class="now">實地試用<span class="en">Field pilot</span><em>下一步 Next</em></li>
+      <li class="next">期末成果<span class="en">Final report</span><em>目標 Goal</em></li>
+    </ol>
+  </section>
+
+  <div class="stats">
+    <div><strong>5</strong>功能模組<span class="en">features working</span></div>
+    <div><strong>6</strong>介面語言<span class="en">languages, 2 at once</span></div>
+    <div><strong>7</strong>步驟 UI 流程<span class="en">step UI flow</span></div>
+    <div><strong>0</strong>額外硬體<span class="en">extra hardware</span></div>
+  </div>
+
+  <div class="body">
+    <section>
+      <h2><i style="background:var(--green)"></i>目前進度 <span class="en">Progress so far</span></h2>
+      <ul class="done">
+        <li>效期紅綠燈：拍照或上傳標籤，OCR 讀日期，自動分燈號、依 FIFO 排序<span class="en">Expiry tracker: photo or upload a label, OCR reads the date, sorted by colour and FIFO</span></li>
+        <li>AI 高齡配膳：優先用即期食材，附 IDDSI 質地做法、蛋白質估算<span class="en">AI meal planner: uses expiring items first, with IDDSI texture steps and protein estimate</span></li>
+        <li>餐後回饋：滑桿記錄剩食，自動算浪費金額與喜好度<span class="en">Leftover feedback: sliders log leftovers, cost and preference update</span></li>
+        <li>重量估算：不用秤，算出煮了、吃了、剩下幾公斤並扣庫存<span class="en">Weight estimate: kg cooked, eaten and left without a scale; stock updates</span></li>
+        <li>六種語言雙語對照，菜單可朗讀<span class="en">Six languages side by side, with read-aloud recipes</span></li>
+        <li>GitHub Pages 上線，手機、平板、電腦免安裝即可試用<span class="en">Live on GitHub Pages; no install on phone, tablet or computer</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><i style="background:var(--red)"></i>困難與需要的協助 <span class="en">Difficulties &amp; help needed</span></h2>
+      <div class="cap"><span>遇到的困難 Difficulty</span><span>需要的協助 Help needed</span></div>
+      <div class="issues">
+        <div class="issue"><div>還沒有真實使用者測試過<span class="en">Not yet tested with real users</span></div><div>協助聯繫共餐據點或長照機構試用<span class="en">An introduction to a meal centre or care home for a pilot</span></div></div>
+        <div class="issue"><div>OCR 對反光、彎曲包裝、各種日期格式不穩<span class="en">OCR struggles with glare, curved packs and date formats</span></div><div>真實食品標籤照片，用來測試與調整<span class="en">Real label photos to test and tune with</span></div></div>
+        <div class="issue"><div>AI 菜單與 IDDSI 做法未經專業確認<span class="en">AI menus and IDDSI steps not yet checked by experts</span></div><div>營養師審閱菜單規則與質地做法<span class="en">A dietitian to review menu rules and textures</span></div></div>
+        <div class="issue"><div>越、印、泰、菲文翻譯未經校對<span class="en">VI, ID, TH and FIL text not proofread</span></div><div>母語人士（如外籍同學）協助校對<span class="en">Native speakers, e.g. classmates, to proofread</span></div></div>
+        <div class="issue"><div>API 金鑰存在瀏覽器、資料無法多裝置同步<span class="en">API key in the browser; data can't sync between devices</span></div><div>後端與雲端資料庫的建議與經費<span class="en">Advice and budget for a backend and cloud database</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="goals">
+    <h2><i style="background:var(--brand)"></i>期末報告目標 <span class="en">Goals for the final report</span></h2>
+    <div class="gl">
+      <div class="g"><h3>實地試用與數據<span class="en">Pilot &amp; evidence</span></h3><ul>
+        <li>在 1 個據點試用 <span class="target">2 週</span><span class="en">Run a 2-week pilot at 1 site</span></li>
+        <li>比較試用前後的剩食公斤數與浪費金額<span class="en">Compare leftover kg and waste cost before and after</span></li>
+        <li>收集廚工與長輩回饋（SUS 問卷）<span class="en">Collect staff and elder feedback (SUS survey)</span></li>
+      </ul></div>
+      <div class="g"><h3>系統完善<span class="en">A sturdier system</span></h3><ul>
+        <li>OCR 真實標籤辨識率 <span class="target">≥ 80%</span><span class="en">OCR reads ≥ 80% of real labels</span></li>
+        <li>後端代呼叫 AI，金鑰不放瀏覽器<span class="en">Backend calls the AI; no key in the browser</span></li>
+        <li>雲端同步，多台裝置共用庫存<span class="en">Cloud sync so devices share one stock list</span></li>
+      </ul></div>
+      <div class="g"><h3>品質與成果展示<span class="en">Quality &amp; showcase</span></h3><ul>
+        <li>營養師審閱的菜單與質地做法<span class="en">Dietitian-reviewed menus and textures</span></li>
+        <li>母語人士校對的四種外語<span class="en">Four languages proofread by native speakers</span></li>
+        <li>3 分鐘示範影片與期末簡報<span class="en">A 3-minute demo video and final slides</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>網頁 App Web app</b>：charliekuoooo.github.io/SilverMealAI_Final<br><b>UI 流程 UI flow</b>：…/SilverMealAI_Final/docs/ui-flow.html</span>
+    <span style="text-align:right">期末目標中的數字為預定目標，尚未達成。<br>Figures in the goals are targets, not results yet.</span>
+  </footer>
+</article>
+</body>
+</html>
