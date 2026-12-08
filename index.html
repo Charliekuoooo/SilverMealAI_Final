@@ -251,6 +251,7 @@ snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để
 snap_hint:['拍照或上傳食品標籤照片，自動讀取有效日期，辨識後請再確認一次。','Take or upload a photo of the food label and the date is read automatically. Please double-check it.','Chụp hoặc tải ảnh nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto atau unggah gambar label, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายหรืออัปโหลดรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan o i-upload ang larawan ng label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
 snap_cam:['拍照','Take a photo','Chụp ảnh','Ambil foto','ถ่ายรูป','Kumuha ng litrato'],
 cam_tip:['把有效日期對準畫面中間，再按白色按鈕','Point at the expiry date, then tap the white button','Hướng vào hạn sử dụng rồi bấm nút trắng','Arahkan ke tanggal kedaluwarsa, lalu tekan tombol putih','เล็งไปที่วันหมดอายุ แล้วกดปุ่มสีขาว','Itutok sa petsa ng expiry, saka pindutin ang puting button'],
+cam_fail:['無法開啟相機，所以改開相簿。常見原因：在 LINE、Facebook、Instagram 裡開啟（請改用 Safari 或 Chrome）或曾拒絕相機權限（請到瀏覽器設定允許相機）。','The camera could not open, so the photo library opened instead. Usually this is because the page was opened inside LINE, Facebook or Instagram (open it in Safari or Chrome instead), or camera access was refused (allow it in the browser settings).','Không mở được máy ảnh. Hãy mở trang bằng Safari hoặc Chrome và cho phép dùng máy ảnh.','Kamera tidak bisa dibuka. Buka halaman di Safari atau Chrome dan izinkan kamera.','เปิดกล้องไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome และอนุญาตกล้อง','Hindi mabuksan ang camera. Buksan ang page sa Safari o Chrome at payagan ang camera.'],
 cam_shoot:['拍下','Take picture','Chụp','Ambil gambar','ถ่าย','Kunan'],
 snap_pick:['上傳照片','Upload a photo','Tải ảnh lên','Unggah foto','อัปโหลดรูป','Mag-upload ng litrato'],
 snap_drop:['也可以把照片拖曳到這裡','You can also drag a photo here','Hoặc kéo ảnh vào đây','Atau seret foto ke sini','หรือลากรูปมาวางที่นี่','O i-drag ang litrato dito'],
@@ -618,7 +619,7 @@ function findExpiry(raw){
 async function runOCR(file){
   stopOCR();const job=ocrJob;
   const box=document.getElementById('ocrBox'),img=document.getElementById('ocrImg'),msg=document.getElementById('ocrMsg');
-  box.classList.remove('hidden');img.src=URL.createObjectURL(file);
+  box.classList.remove('hidden');img.style.display='';img.src=URL.createObjectURL(file);
   const setMsg=(cls,html)=>{if(job!==ocrJob)return;msg.className='msg '+cls;msg.innerHTML=html};
   const busy=(k,pct)=>setMsg('',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="spin"></span>${t(k,'','row')}${pct!=null?` <b>${pct}%</b>`:''}<button type="button" class="btn ghost sm" data-act="ocrcancel">${t('ocr_cancel','','row')}</button></span>`);
   busy('ocr_running');
@@ -962,10 +963,12 @@ fromHash();render();save();
 // Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,
 // so "Take a photo" opens the camera itself and falls back to the file picker only if that fails.
 let camStream=null;
+const inApp=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+const camMsg=why=>{const m=document.getElementById('ocrMsg'),bx=document.getElementById('ocrBox'),im=document.getElementById('ocrImg');if(!m||!bx)return;bx.classList.remove('hidden');im.removeAttribute('src');im.style.display='none';m.className='msg bad';m.innerHTML=t('cam_fail')+` <small>(${esc(why)})</small>`};
 const camClose=()=>{if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}document.getElementById('camView')?.remove();document.body.style.overflow=''};
 const camOpen=async()=>{
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
-  catch(err){camStream=null;document.getElementById('snapFile').click();return}
+  catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById('snapFile').click();return}
   const w=document.createElement('div');w.className='cam';w.id='camView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
   w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="pickFile" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';
@@ -974,7 +977,9 @@ const camOpen=async()=>{
 };
 document.addEventListener('click',e=>{
   const lab=e.target.closest('label[for="snapFile"]');
+  if(lab&&inApp){camMsg('in-app browser');return}
   if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen();return}
+  if(lab){camMsg(window.isSecureContext?'no camera API':'not https');return}
   const c=e.target.closest('[data-cam]');if(!c)return;
   if(c.dataset.cam==='close')camClose();
   else if(c.dataset.cam==='pick')setTimeout(camClose,0);
