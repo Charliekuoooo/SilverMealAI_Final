@@ -265,6 +265,7 @@ mkt_vs_wk:['比上週平均','vs. last week','so với tuần trước','dibandi
 mkt_per:['元/斤','NT$/catty','NT$/cân Đài','NT$/kati','NT$/ชั่ง','NT$/catty'],
 mkt_factor:['零售價倍率','Retail multiplier','Hệ số giá lẻ','Pengali eceran','ตัวคูณราคาปลีก','Multiplier ng tingi'],
 mkt_src:['資料：農業部資料開放平台「農產品交易行情」，全台各批發市場依交易量加權平均；{d} 更新。1 斤 = 0.6 公斤。','Data: Ministry of Agriculture open data (wholesale market prices), volume-weighted over all markets; updated {d}. 1 catty = 0.6 kg.','Dữ liệu: dữ liệu mở Bộ Nông nghiệp (giá chợ đầu mối), bình quân theo sản lượng; cập nhật {d}. 1 cân Đài = 0,6 kg.','Data: data terbuka Kementerian Pertanian (harga pasar induk), rata-rata tertimbang volume; diperbarui {d}. 1 kati = 0,6 kg.','ข้อมูล: ข้อมูลเปิดกระทรวงเกษตร (ราคาตลาดค้าส่ง) เฉลี่ยถ่วงตามปริมาณ อัปเดต {d} 1 ชั่ง = 0.6 กก.','Datos: open data ng Ministry of Agriculture (presyo sa pakyawan), timbang ayon sa dami; na-update {d}. 1 catty = 0.6 kg.'],
+mkt_live:['正在向農業部更新最新行情…','Fetching the latest prices from the Ministry of Agriculture…','Đang cập nhật giá mới nhất…','Memperbarui harga terbaru…','กำลังอัปเดตราคาล่าสุด…','Kinukuha ang pinakabagong presyo…'],
 mkt_fail:['目前讀不到行情資料，請稍後再試。','Market prices are not available right now.','Hiện chưa đọc được giá chợ.','Harga pasar belum tersedia.','ยังอ่านราคาตลาดไม่ได้','Wala pang presyo ngayon.'],
 mkt_names:['品名為批發市場的中文名稱。','Names are the markets’ Chinese crop names.','Tên là tên tiếng Trung của chợ.','Nama mengikuti nama Mandarin pasar.','ชื่อเป็นชื่อภาษาจีนของตลาด','Ang mga pangalan ay mula sa palengke, sa Chinese.'],
 tab_about:['專案說明','About','Giới thiệu','Tentang','เกี่ยวกับ','Tungkol dito'],
@@ -779,12 +780,74 @@ Steps must be short, concrete and easy for volunteer and migrant cooks. Every te
   return out;
 }
 /* ---------------- market prices ---------------- */
-let PR=null,prState='idle';
+let PR=null,prState='idle',prLive=false;
+/* The daily file is built by a GitHub job, but the Ministry of Agriculture site often refuses
+   servers abroad. Visitors in Taiwan can reach it, and it allows cross-site reads, so when the
+   file is behind, the browser fetches the missing days itself and recomputes the same figures. */
+const MOA='https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx',PR_KEY='silvermeal.prices';
+const twToday=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const isoAdd=(iso,n)=>new Date(Date.parse(iso)+n*864e5).toISOString().slice(0,10);
+const rocOf=iso=>{const [y,m,d]=iso.split('-');return `${y-1911}.${m}.${d}`};
+const r1=n=>Math.round(n*10)/10;
+function prDerive(days,raw){ // raw[name]={t,s:[price|null],q:[kg|null]} aligned with days; same rules as scripts/fetch-prices.mjs
+  const crops={},n=days.length;
+  for(const [name,c] of Object.entries(raw)){
+    const ser=days.map((_,i)=>c.s[i]!=null&&c.q[i]>0?{p:c.s[i],v:c.q[i]}:null);
+    const have=ser.filter(Boolean);if(have.length<8||!ser[n-1])continue;
+    const today=ser[n-1],prev=ser.slice(0,-1).filter(Boolean),wk=ser.slice(-8,-1).filter(Boolean);
+    const wavg=a=>a.reduce((x,y)=>x+y.p*y.v,0)/a.reduce((x,y)=>x+y.v,0);
+    const a30=wavg(prev);
+    crops[name]={t:c.t,p:r1(today.p),v:Math.round(today.v),a30:r1(a30),wk:r1(wk.length?wavg(wk):a30),
+      v30:Math.round(prev.reduce((x,y)=>x+y.v,0)/prev.length),s:c.s.map(x=>x==null?null:r1(x)),q:c.q.map(x=>x==null?null:Math.round(x))};
+  }
+  return crops;
+}
+async function prFetchLive(base){
+  const from=isoAdd(base.updated,1),to=twToday(),want=[];
+  for(let d=from<isoAdd(to,-13)?isoAdd(to,-13):from;d<=to;d=isoAdd(d,1))for(const tc of ['N04','N05'])want.push({d,tc});
+  if(!want.length)return null;
+  const agg={};let ok=0;
+  const one=async({d,tc})=>{
+    const r=await fetch(MOA+'?'+new URLSearchParams({StartDate:rocOf(d),EndDate:rocOf(d),TcType:tc,$top:20000,$skip:0}));
+    if(!r.ok)throw new Error(r.status);const list=await r.json();if(!Array.isArray(list))throw new Error('bad');ok++;
+    for(const x of list){const avg=+x['平均價'],vol=+x['交易量'],nm=x['作物名稱'];
+      if(!nm||!(avg>0)||!(vol>0)||nm.includes('休市'))continue;
+      const g=nm.split('-')[0].trim(),a=(agg[g]||={t:tc==='N04'?'veg':'fruit',d:{}}),e=(a.d[d]||={sum:0,vol:0});e.sum+=avg*vol;e.vol+=vol}
+  };
+  for(let i=0;i<want.length;i+=4){const got=await Promise.allSettled(want.slice(i,i+4).map(one));if(!ok&&got.every(g=>g.status==='rejected'))return null}
+  const newDays=[...new Set(Object.values(agg).flatMap(a=>Object.keys(a.d)))].sort();
+  if(!newDays.length)return null;
+  const last=newDays.at(-1),cut=isoAdd(last,-34);
+  const days=[...new Set([...base.days,...newDays])].filter(d=>d>=cut).sort();
+  const raw={};
+  for(const [name,c] of Object.entries(base.crops)){ // older files have no daily kg: use the crop's average day
+    const at=new Map(base.days.map((d,i)=>[d,i]));
+    raw[name]={t:c.t,s:days.map(d=>at.has(d)?c.s[at.get(d)]:null),q:days.map(d=>at.has(d)&&c.s[at.get(d)]!=null?(c.q?c.q[at.get(d)]:c.v30):null)};
+  }
+  for(const [name,a] of Object.entries(agg)){
+    const r=(raw[name]||={t:a.t,s:days.map(()=>null),q:days.map(()=>null)});
+    days.forEach((d,i)=>{if(a.d[d]){r.s[i]=a.d[d].sum/a.d[d].vol;r.q[i]=a.d[d].vol}});
+  }
+  return {...base,updated:last,days,crops:prDerive(days,raw),live:true};
+}
+function prShow(){const el=document.getElementById('mkt');if(el)el.innerHTML=renderMarket()}
 function loadPrices(){
   if(prState!=='idle')return;prState='loading';
+  let cached=null;try{cached=JSON.parse(localStorage.getItem(PR_KEY)||'null')}catch(e){}
   fetch('data/prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-   .then(j=>{PR=j;prState='ok'}).catch(()=>{prState='fail'})
-   .finally(()=>{const el=document.getElementById('mkt');if(el)el.innerHTML=renderMarket()});
+   .catch(e=>{if(cached)return cached.data;throw e})
+   .then(j=>{PR=cached&&cached.data.updated>j.updated?cached.data:j;prState='ok'})
+   .catch(()=>{prState='fail'})
+   .finally(()=>{
+     prShow();
+     // behind today, and not tried in the last three hours: fetch the missing days in the background
+     if(!PR||PR.updated>=twToday()||(cached&&Date.now()-cached.at<3*3600e3&&cached.data.updated>=PR.updated))return;
+     prLive=true;prShow();
+     prFetchLive(PR).then(j=>{
+       if(j){PR=j}
+       try{localStorage.setItem(PR_KEY,JSON.stringify({at:Date.now(),data:PR}))}catch(e){}
+     }).catch(()=>{}).finally(()=>{prLive=false;prShow()});
+   });
 }
 const retailK=()=>S.retail>0?S.retail:1.5;
 const perJin=p=>Math.round(p*retailK()*0.6);
@@ -808,7 +871,7 @@ function renderMarket(){
   const col=(k,list,c,up,empty)=>`<div><h3><i style="background:${c}"></i>${t(k,'','row')}</h3>${list.length?list.map(x=>row(x,up)).join(''):`<p class="msg">${t(empty||'mkt_none','','row')}</p>`}${up?`<p class="msg" style="margin-top:8px">${t('mkt_up_note','','row')}</p>`:''}</div>`;
   return head+`<div class="mcols">${col('mkt_veg',m.veg,'var(--green)')}${col('mkt_fruit',m.fruit,'var(--green)')}${col('mkt_up',m.up,'var(--red)',true)}</div>
    <div class="mset"><label>${esc(plain('mkt_factor'))} <input id="mRetail" type="number" min="1" max="3" step="0.1" value="${retailK()}" inputmode="decimal"></label>
-    <span>${t('mkt_src',{d:PR.updated},'row')}</span><span>${t('mkt_names','','row')}</span></div>`;
+    <span>${t('mkt_src',{d:PR.updated},'row')}${prLive?` <span class="spin"></span> ${esc(plain('mkt_live'))}`:''}</span><span>${t('mkt_names','','row')}</span></div>`;
 }
 function renderPlanner(){
   const us=usable();

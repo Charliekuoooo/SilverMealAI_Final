@@ -89,6 +89,7 @@ for (const [name, a] of Object.entries(agg)) {
     wk: r1(wkAvg),             // average of the previous 7 trading days, NT$/kg
     v30: Math.round(vol30),    // average daily kg traded
     s: series.map(x => x ? r1(x.p) : null),
+    q: series.map(x => x ? Math.round(x.v) : null),   // daily kg, so the page can extend the series itself
   };
 }
 
