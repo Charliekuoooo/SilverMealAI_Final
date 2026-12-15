@@ -36,11 +36,21 @@ const agg = {}; // agg[group][date] = {sum, vol}, plus type
 let rows = 0;
 // one request per day and type, five at a time (each takes several seconds)
 const jobs = Object.entries(TYPES).flatMap(([tc, type]) => days.map(d => ({ tc, type, d })));
+// The site is sometimes unreachable from abroad (GitHub runners). Skip days that fail; if too
+// few came back, keep the last good data/prices.json and stop without an error.
 const results = [];
+let failed = 0, lastErr;
 for (let i = 0; i < jobs.length; i += 5) {
   const batch = jobs.slice(i, i + 5);
-  const got = await Promise.all(batch.map(j => get({ StartDate: j.d, EndDate: j.d, TcType: j.tc, $top: 20000, $skip: 0 })));
-  batch.forEach((j, k) => results.push({ type: j.type, list: got[k] }));
+  const got = await Promise.allSettled(batch.map(j => get({ StartDate: j.d, EndDate: j.d, TcType: j.tc, $top: 20000, $skip: 0 })));
+  batch.forEach((j, k) => got[k].status === 'fulfilled'
+    ? results.push({ type: j.type, list: got[k].value })
+    : (failed++, lastErr = got[k].reason));
+  if (i === 0 && failed === batch.length) break;          // nothing answers: don't wait for the rest
+}
+if (!results.length || failed > jobs.length / 4) {
+  console.log(`::warning::Market price site unreachable (${failed} of ${jobs.length} requests failed: ${lastErr?.cause?.code || lastErr?.message}). Keeping the previous data/prices.json.`);
+  process.exit(0);
 }
 for (const { type, list } of results) {
   {
