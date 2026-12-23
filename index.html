@@ -96,6 +96,11 @@ input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srg
 .mset input{width:5.5em;min-height:40px;font:inherit;font-size:16px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .cam{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
 .cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+.cam .vwrap{flex:1;min-height:0;position:relative;overflow:hidden;display:flex}
+.cam .vwrap video{width:100%;height:100%}
+.cam .guide{position:absolute;left:7%;right:7%;top:39%;height:22%;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
+.cam .vwrap img{width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none}
+.cam .sel{position:absolute;border:3px solid var(--amber);background:rgba(255,191,0,.12);pointer-events:none;display:none}
 .cam .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px));background:#000;color:#fff}
 .cam .bar .btn{min-width:96px}
 .cam .shoot{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #000;cursor:pointer;flex:none}
@@ -307,7 +312,7 @@ inv_add:['新增入庫','Add stock','Nhập kho','Tambah stok','เพิ่ม�
 snap:['拍照辨識效期','Snap the label to read the date','Chụp nhãn để đọc hạn dùng','Foto label untuk membaca tanggal','ถ่ายฉลากเพื่ออ่านวันที่','Kunan ang label para mabasa ang petsa'],
 snap_hint:['拍照或上傳食品標籤照片，自動讀取有效日期，辨識後請再確認一次。','Take or upload a photo of the food label and the date is read automatically. Please double-check it.','Chụp hoặc tải ảnh nhãn thực phẩm, hệ thống tự đọc hạn dùng. Vui lòng kiểm tra lại.','Foto atau unggah gambar label, tanggal dibaca otomatis. Mohon periksa kembali.','ถ่ายหรืออัปโหลดรูปฉลากอาหาร ระบบจะอ่านวันที่ให้ กรุณาตรวจสอบอีกครั้ง','Kunan o i-upload ang larawan ng label at awtomatikong babasahin ang petsa. Pakisuri muli.'],
 snap_cam:['拍照','Take a photo','Chụp ảnh','Ambil foto','ถ่ายรูป','Kumuha ng litrato'],
-cam_tip:['把有效日期對準畫面中間，再按白色按鈕','Point at the expiry date, then tap the white button','Hướng vào hạn sử dụng rồi bấm nút trắng','Arahkan ke tanggal kedaluwarsa, lalu tekan tombol putih','เล็งไปที่วันหมดอายุ แล้วกดปุ่มสีขาว','Itutok sa petsa ng expiry, saka pindutin ang puting button'],
+cam_tip:['把有效日期那一行放進白框內，再按白色按鈕','Fit the expiry date line inside the white frame, then tap the white button','Đặt dòng hạn dùng vào trong khung trắng, rồi bấm nút trắng','Masukkan baris tanggal kedaluwarsa ke dalam bingkai putih, lalu ketuk tombol putih','ให้บรรทัดวันหมดอายุอยู่ในกรอบสีขาว แล้วกดปุ่มสีขาว','Ilagay ang linya ng expiry date sa loob ng puting kahon, saka pindutin ang puting button'],
 cam_fail:['無法開啟相機，所以改開相簿。常見原因：在 LINE、Facebook、Instagram 裡開啟（請改用 Safari 或 Chrome）或曾拒絕相機權限（請到瀏覽器設定允許相機）。','The camera could not open, so the photo library opened instead. Usually this is because the page was opened inside LINE, Facebook or Instagram (open it in Safari or Chrome instead), or camera access was refused (allow it in the browser settings).','Không mở được máy ảnh. Hãy mở trang bằng Safari hoặc Chrome và cho phép dùng máy ảnh.','Kamera tidak bisa dibuka. Buka halaman di Safari atau Chrome dan izinkan kamera.','เปิดกล้องไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome และอนุญาตกล้อง','Hindi mabuksan ang camera. Buksan ang page sa Safari o Chrome at payagan ang camera.'],
 cam_shoot:['拍下','Take picture','Chụp','Ambil gambar','ถ่าย','Kunan'],
 snap_pick:['上傳照片','Upload a photo','Tải ảnh lên','Unggah foto','อัปโหลดรูป','Mag-upload ng litrato'],
@@ -319,7 +324,7 @@ ocr_cancel:['取消','Cancel','Hủy','Batal','ยกเลิก','Kanselahin']
 ocr_timeout:['辨識太久，已自動停止，請直接在下方輸入日期。','This took too long and was stopped. Please type the date below.','Quá lâu nên đã dừng. Vui lòng nhập ngày bên dưới.','Terlalu lama dan dihentikan. Ketik tanggal di bawah.','ใช้เวลานานเกินไปจึงหยุด กรุณาพิมพ์วันที่ด้านล่าง','Masyadong matagal kaya itinigil. I-type ang petsa sa ibaba.'],
 ocr_manual:['已取消，請直接在下方輸入日期。','Cancelled. Please type the date below.','Đã hủy. Vui lòng nhập ngày bên dưới.','Dibatalkan. Ketik tanggal di bawah.','ยกเลิกแล้ว กรุณาพิมพ์วันที่ด้านล่าง','Kinansela. I-type ang petsa sa ibaba.'],
 ocr_found:['找到有效日期，已填入下方：','Expiry date found and filled in:','Đã tìm thấy hạn dùng:','Tanggal ditemukan:','พบวันหมดอายุ:','Nakita ang petsa:'],
-ocr_none:['讀不到日期，請手動輸入。','No date found. Please enter it by hand.','Không đọc được ngày, vui lòng nhập tay.','Tanggal tidak terbaca, isi manual.','อ่านวันที่ไม่ได้ กรุณากรอกเอง','Walang nabasang petsa, i-type na lang.'],
+ocr_none:['讀不到日期。可以框出日期的位置再讀一次，或直接在下方輸入。','No date found. Draw a box around the date and try again, or type it below.','Không đọc được ngày. Hãy khoanh vùng ngày rồi thử lại, hoặc nhập bên dưới.','Tanggal tidak terbaca. Tandai area tanggal lalu coba lagi, atau ketik di bawah.','อ่านวันที่ไม่ได้ ลากกรอบรอบวันที่แล้วลองใหม่ หรือพิมพ์ด้านล่าง','Walang nabasang petsa. Kahunan ang petsa at subukan ulit, o i-type sa ibaba.'],
 ocr_fail:['無法載入辨識功能（可能離線），請手動輸入。','The reader could not load (maybe offline). Please enter the date by hand.','Không tải được trình đọc (có thể mất mạng), vui lòng nhập tay.','Pembaca gagal dimuat (mungkin offline), isi manual.','โหลดตัวอ่านไม่ได้ (อาจออฟไลน์) กรุณากรอกเอง','Hindi ma-load ang reader (offline?), i-type na lang.'],
 f_pick:['常用食材','Common ingredient','Nguyên liệu thường dùng','Bahan umum','วัตถุดิบที่ใช้บ่อย','Karaniwang sangkap'],
 f_custom:['或輸入其他品名','Or type another item','Hoặc nhập tên khác','Atau ketik nama lain','หรือพิมพ์ชื่ออื่น','O mag-type ng ibang item'],
@@ -512,6 +517,14 @@ prod_by_dev:['手機端辨識，信心 {p}%','on this device, {p}% sure','trên 
 prod_none:['認不出這項食材，請手動選擇品項（會帶入依類別的建議天數）。手機端辨識只認得常見蔬果；在 AI 配膳設定 Claude API 金鑰後，可辨識更多種類。','Could not recognize this food. Please choose the item by hand (a suggested shelf life by type is filled in). On-device recognition knows only common fruit and vegetables; with a Claude API key set in the AI planner, many more foods are recognized.','Không nhận ra thực phẩm này. Hãy chọn món thủ công (sẽ điền số ngày gợi ý theo loại). Nhận diện trên máy chỉ biết rau quả phổ biến; khi đặt khóa API Claude trong phần thực đơn AI, sẽ nhận ra nhiều loại hơn.','Bahan ini tidak dikenali. Pilih secara manual (saran hari sesuai jenis akan diisi). Pengenal di perangkat hanya tahu buah dan sayur umum; dengan kunci API Claude di menu AI, lebih banyak bahan dikenali.','จดจำอาหารนี้ไม่ได้ โปรดเลือกเอง (ระบบจะใส่จำนวนวันแนะนำตามประเภท) การจดจำบนเครื่องรู้จักเฉพาะผักผลไม้ทั่วไป หากตั้งคีย์ API ของ Claude ในเมนู AI จะจดจำได้มากขึ้น','Hindi nakilala ang pagkaing ito. Piliin ito nang mano-mano (lalagyan ng mungkahing araw ayon sa uri). Karaniwang prutas at gulay lang ang kilala ng device; kapag may Claude API key sa AI planner, mas marami ang makikilala.'],
 prod_cooked:['這看起來是熟食或不是生鮮。本系統只管理生鮮入庫；熟食當餐吃完，剩下的丟棄。','This looks cooked or is not fresh food. The app only tracks fresh food coming in; cooked food is eaten at that meal and leftovers are thrown away.','Đây có vẻ là đồ đã nấu hoặc không phải thực phẩm tươi. Ứng dụng chỉ quản lý thực phẩm tươi nhập kho; đồ nấu chín ăn hết trong bữa, phần thừa bỏ đi.','Ini tampak matang atau bukan bahan segar. Aplikasi hanya mencatat bahan segar; makanan matang dihabiskan dan sisanya dibuang.','ดูเหมือนเป็นอาหารปรุงสุกหรือไม่ใช่ของสด แอปนี้จัดการเฉพาะของสดที่เข้าคลัง อาหารปรุงสุกกินให้หมดในมื้อ ส่วนที่เหลือทิ้ง','Mukhang luto na ito o hindi sariwang pagkain. Sariwang pagkain lang ang itinatala ng app; inuubos ang luto at itinatapon ang tira.'],
 prod_fail:['辨識失敗，請手動選擇品項。','Recognition failed. Please choose the item by hand.','Nhận diện thất bại. Hãy chọn món thủ công.','Gagal mengenali. Pilih bahan secara manual.','จดจำไม่สำเร็จ โปรดเลือกเอง','Nabigo ang pagkilala. Piliin nang mano-mano.'],
+ocr_try:['辨識中…第 {k} 次嘗試','Reading… try {k}','Đang đọc… lần thử {k}','Membaca… percobaan {k}','กำลังอ่าน… ครั้งที่ {k}','Binabasa… subok {k}'],
+ocr_check:['請核對日期是否正確。','Please check the date.','Hãy kiểm tra lại ngày.','Mohon periksa tanggalnya.','โปรดตรวจสอบวันที่','Pakisuri ang petsa.'],
+ocr_crop_btn:['框出日期再讀一次','Box the date and retry','Khoanh vùng ngày và đọc lại','Tandai tanggal dan ulangi','ลากกรอบวันที่แล้วอ่านใหม่','Kahunan ang petsa at ulitin'],
+ocr_crop_tip:['用手指拖曳，框住有效日期那一行','Drag to draw a box around the expiry date line','Kéo để khoanh dòng hạn dùng','Seret untuk menandai baris tanggal kedaluwarsa','ลากนิ้วเพื่อครอบบรรทัดวันหมดอายุ','I-drag para kahunan ang linya ng expiry date'],
+ocr_crop_go:['讀取框內文字','Read the box','Đọc vùng đã chọn','Baca area ini','อ่านในกรอบ','Basahin ang kahon'],
+ocr_ai:['改用 Claude 讀取…','Asking Claude to read it…','Đang nhờ Claude đọc…','Meminta Claude membaca…','ให้ Claude ช่วยอ่าน…','Pinababasa kay Claude…'],
+ocr_by_ai:['（Claude 讀取）','(read by Claude)','(Claude đọc)','(dibaca Claude)','(Claude อ่าน)','(binasa ni Claude)'],
+ocr_past:['注意：這個日期已經過了，可能讀到的是製造日期，請再看一次標籤。','Note: this date has passed. It may be the production date; please check the label again.','Lưu ý: ngày này đã qua, có thể là ngày sản xuất; hãy xem lại nhãn.','Catatan: tanggal ini sudah lewat, mungkin tanggal produksi; periksa label lagi.','หมายเหตุ: วันที่นี้ผ่านไปแล้ว อาจเป็นวันผลิต โปรดดูฉลากอีกครั้ง','Paalala: lumipas na ang petsang ito; baka petsa ng paggawa ito. Pakisuri ulit ang label.'],
 };
 const CAT=[
 ['egg','protein',12.7,70,'雞蛋','Egg','Trứng gà','Telur','ไข่ไก่','Itlog'],
@@ -711,29 +724,111 @@ function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()
 let ocrJob=0,ocrWorker=null;
 function stopOCR(){ocrJob++;if(ocrWorker){const w=ocrWorker;ocrWorker=null;Promise.resolve().then(()=>w.terminate()).catch(()=>{})}}
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
-function findExpiry(raw){
-  const txt=raw.replace(/(\d)[oO](?=\d)/g,'$10').replace(/(\d)[lI|](?=\d)/g,'$11').replace(/(\d)\s*[oO]\b/g,'$10');
+// Characters the reader often mistakes for digits on dot-matrix (inkjet) dates. First entry is the plain reading.
+const ALT={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'60','7':'7','8':'80','9':'90',O:'0',o:'0',D:'0',Q:'0',U:'0','Ø':'0','ø':'0',B:'80',I:'1',l:'1','|':'1',i:'1',L:'1',S:'5',s:'5',Z:'2',z:'2','<':'2',G:'6',b:'6',T:'7',g:'9',q:'9',A:'4'};
+const MFG=/製造|生產|MFG|MFD|PRD|PROD|PKD|NSX/i,KW=/有效|到期|期限|賞味|保存|EXP|BB|BEST|USE|HSD|ED\b|kadaluarsa|หมดอายุ/i;
+// every plausible date in one OCR text, with how many characters had to be corrected
+function dateCandidates(raw,today){
+  today=today||new Date();
+  const lo=new Date(today);lo.setDate(lo.getDate()-60);const hi=new Date(today);hi.setFullYear(hi.getFullYear()+5);
   const out=[];
-  const ok=(y,m,d)=>{if(y<2000||y>2100||m<1||m>12||d<1||d>31)return null;const dt=new Date(y,m-1,d);return dt.getMonth()===m-1?iso(dt):null};
-  const push=(idx,y,m,d)=>{const v=ok(y,m,d);if(v){const pre=txt.slice(Math.max(0,idx-24),idx);out.push({v,kw:/有效|到期|期限|賞味|保存|EXP|BB|BEST|USE|HSD|ED\b|kadaluarsa|หมดอายุ/i.test(pre)})}};
-  let m;
-  const R=[[/(\d{4})\s*[.\/\-年]\s*(\d{1,2})\s*[.\/\-月]\s*(\d{1,2})/g,x=>[+x[1],+x[2],+x[3]]],
-   [/(?<!\d)(\d{3})[.\/\-](\d{1,2})[.\/\-](\d{1,2})(?!\d)/g,x=>[+x[1]+1911,+x[2],+x[3]]],
-   [/(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)/g,x=>[+x[1],+x[2],+x[3]]],
-   [/(?<!\d)(\d{1,2})[.\/\-](\d{1,2})[.\/\-](\d{4})(?!\d)/g,x=>+x[2]>12?[+x[3],+x[1],+x[2]]:[+x[3],+x[2],+x[1]]],
-   [/(?<![\d.\/\-])(\d{2})[.\/\-](\d{2})[.\/\-](\d{2})(?![\d.\/\-])/g,x=>[2000+ +x[1],+x[2],+x[3]]],
-   [/(\d{1,2})\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*(\d{4}|\d{2})/gi,x=>[x[3].length===2?2000+ +x[3]:+x[3],MON[x[2].toLowerCase()],+x[1]]]];
-  for(const [re,f] of R){re.lastIndex=0;while((m=re.exec(txt))){const [y,mo,d]=f(m);push(m.index,y,mo,d)}}
-  if(!out.length)return null;
-  const kw=out.filter(o=>o.kw);const pool=kw.length?kw:out;
-  return pool.map(o=>o.v).sort().pop();
+  const valid=(y,m,d)=>{if(m<1||m>12||d<1||d>31)return null;const dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1||dt<lo||dt>hi)return null;return iso(dt)};
+  const reads=g=>{let r=[['',0]];for(const ch of g){const a=ALT[ch];if(!a)return [];const n=[];for(const [x,c] of r)for(let i=0;i<a.length;i++)n.push([x+a[i],c+(i>0||!/\d/.test(ch)?1:0)]);r=n.length>256?n.sort((x,y)=>x[1]-y[1]).slice(0,256):n}return r};
+  const txt=raw.replace(/\r/g,'');
+  const add=(v,cost,idx)=>{if(!v)return;const pre=txt.slice(Math.max(0,idx-24),idx).split('\n').pop();if(MFG.test(pre.slice(-12)))return;out.push({v,cost,kw:KW.test(pre)})};
+  for(const x of txt.matchAll(/(\d{1,2})\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*(\d{4}|\d{2})/gi)){const y=x[3].length===2?2000+ +x[3]:+x[3];add(valid(y,MON[x[2].toLowerCase()],+x[1]),0,x.index)}
+  const CH='0-9OoDQUØøBIl|iLSsZz<GbTgqA';
+  const re=new RegExp(`[${CH}](?:[${CH}]|[ .,/\\\\:\\-_·年月]{1,3}(?=[${CH}])){4,}`,'g');
+  for(const x of txt.matchAll(re)){
+    const tok=x[0].replace(/[年月]/g,'.');
+    if((tok.match(/\d/g)||[]).length<3)continue;
+    const groups=tok.split(/[ .,/\\:\-_·]+/).filter(Boolean),join=groups.join(''),tries=[];
+    for(let i=0;i+3<=groups.length;i++)tries.push(groups.slice(i,i+3));
+    if(groups.length===2){const [a,b]=groups;if(b.length===4)tries.push([a,b.slice(0,2),b.slice(2)]);if(a.length===4&&b.length>=4)tries.push([a,b.slice(0,2),b.slice(2,4)]);if(a.length>=6)tries.push([a.slice(0,4),a.slice(4,6),b])}
+    for(let i=0;i+8<=join.length;i++){const z=join.slice(i,i+8);tries.push([z.slice(0,4),z.slice(4,6),z.slice(6)]);tries.push([z.slice(0,2),z.slice(2,4),z.slice(4)])}
+    if(groups.length===1)for(let i=0;i+6<=join.length;i++){const z=join.slice(i,i+6);tries.push([z.slice(0,2),z.slice(2,4),z.slice(4)])}
+    for(const [a,b,c] of tries)for(const [A,ca] of reads(a))for(const [B,cb] of reads(b))for(const [C,cc] of reads(c)){
+      const cost=ca+cb+cc+(groups.length===1?0.5:0);if(cost>3)continue;
+      if(B.length&&C.length&&B.length<=2&&C.length<=2){
+        if(A.length===4)add(valid(+A,+B,+C),cost,x.index);
+        else if(B.length===2&&C.length===2&&A.length===3)add(valid(+A+1911,+B,+C),cost,x.index);   // ROC year, e.g. 115 = 2026
+        else if(B.length===2&&C.length===2&&A.length===2)add(valid(2000+ +A,+B,+C),cost+0.3,x.index);
+      }
+      if(C.length===4&&A.length&&B.length&&A.length<=2&&B.length<=2){
+        add(valid(+C,+B,+A),cost+0.2,x.index);
+        if(+A<=12&&+B>12)add(valid(+C,+A,+B),cost+0.2,x.index);
+      }
+    }
+  }
+  return out;
 }
+// Combine several OCR passes. Each date is weighted by the passes that read it and the corrections it needed.
+// Dates within 45 days are rival readings of one printed date (keep the best supported); among well-supported
+// printed dates the expiry is the latest, the other usually being the production date.
+function pickExpiry(texts,today){
+  const M=new Map();
+  texts.forEach(t=>{const seen=new Map();for(const c of dateCandidates(t,today)){const o=seen.get(c.v);if(!o||c.cost<o.cost)seen.set(c.v,{...c,kw:c.kw||!!(o&&o.kw)})}
+    for(const c of seen.values()){const m=M.get(c.v)||{v:c.v,n:0,w:0,cost:9,kw:false};m.n++;m.w+=1/(1+c.cost);m.cost=Math.min(m.cost,c.cost);m.kw=m.kw||c.kw;M.set(c.v,m)}});
+  let L=[...M.values()];if(!L.length)return null;
+  if(L.some(m=>m.kw))L=L.filter(m=>m.kw);
+  L.sort((a,b)=>a.v<b.v?-1:1);
+  const day=v=>Date.parse(v)/864e5,groups=[];
+  for(const m of L){const g=groups[groups.length-1];if(g&&day(m.v)-day(g[g.length-1].v)<=45)g.push(m);else groups.push([m])}
+  const sup=g=>g.reduce((s,m)=>s+m.w,0),top=Math.max(...groups.map(sup)),G=groups.filter(g=>sup(g)>=top*0.5);
+  const r=G[G.length-1].slice().sort((a,b)=>b.w-a.w||a.cost-b.cost)[0];
+  return {...r,sure:G.length===1&&r.cost<1.5};
+}
+function findExpiry(raw){const r=pickExpiry([raw]);return r?r.v:null}
+// Adaptive threshold (local mean), after an optional blur that joins the dots of inkjet-printed dates.
+function binarize(im,w,blur){
+  const k=w/im.width,c=document.createElement('canvas');c.width=w;c.height=Math.max(1,Math.round(im.height*k));
+  const x=c.getContext('2d',{willReadFrequently:true});
+  if(blur<0){x.filter='grayscale(1) contrast(1.3)';x.drawImage(im,0,0,c.width,c.height);return c}
+  x.filter=`grayscale(1)${blur?` blur(${blur*w/1400}px)`:''}`;x.drawImage(im,0,0,c.width,c.height);x.filter='none';
+  const W=c.width,H=c.height,d=x.getImageData(0,0,W,H),a=d.data,S2=new Float64Array((W+1)*(H+1));
+  for(let y=0;y<H;y++){let row=0;for(let i=0;i<W;i++){row+=a[(y*W+i)*4];S2[(y+1)*(W+1)+i+1]=S2[y*(W+1)+i+1]+row}}
+  const R=Math.max(15,Math.round(Math.min(W,H)/16));
+  for(let y=0;y<H;y++){const y0=Math.max(0,y-R),y1=Math.min(H,y+R);for(let i=0;i<W;i++){const x0=Math.max(0,i-R),x1=Math.min(W,i+R);
+    const mean=(S2[y1*(W+1)+x1]-S2[y0*(W+1)+x1]-S2[y1*(W+1)+x0]+S2[y0*(W+1)+x0])/((x1-x0)*(y1-y0));const p=(y*W+i)*4;a[p]=a[p+1]=a[p+2]=a[p]<mean*0.85?0:255}}
+  x.putImageData(d,0,0);return c;
+}
+// Straighten tilted labels: try angles and keep the one whose dark pixels line up into the sharpest text rows.
+function deskew(im){
+  const b=binarize(im,480,3),W=b.width,H=b.height,d=b.getContext('2d').getImageData(0,0,W,H).data,px=[];
+  for(let y=0;y<H;y+=1)for(let x=0;x<W;x+=1)if(d[(y*W+x)*4]===0)px.push(x-W/2,y-H/2);
+  if(px.length<50)return im;
+  let best=0,bestV=-1;
+  for(let a=-20;a<=20;a+=1){const r=a*Math.PI/180,sn=Math.sin(r),cs=Math.cos(r),off=Math.ceil(Math.hypot(W,H)/2),rows=new Float64Array(off*2+1);
+    for(let i=0;i<px.length;i+=2)rows[Math.round(-px[i]*sn+px[i+1]*cs)+off]++;
+    let v=0;for(let i=1;i<rows.length;i++){const g=rows[i]-rows[i-1];v+=g*g}
+    if(v>bestV){bestV=v;best=a}}
+  if(Math.abs(best)<2)return null;
+  const r=-best*Math.PI/180,sn=Math.abs(Math.sin(r)),cs=Math.abs(Math.cos(r)),w=im.width,h=im.height;
+  const c=document.createElement('canvas');c.width=Math.round(w*cs+h*sn);c.height=Math.round(w*sn+h*cs);const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(r);x.drawImage(im,-w/2,-h/2);return c;
+}
+// passes in order of usefulness: [width, blur, page mode]
+const OCR_PASSES=[[1800,-1,'6'],[1400,3,'11'],[1400,0,'11'],[1400,4,'11'],[1400,4,'6'],[1400,3,'6'],[1400,0,'6'],[1000,3,'11'],[1000,3,'6'],[1400,6,'11'],[1400,6,'6']];
+async function claudeClient(){const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');const Anthropic=mod.default||mod.Anthropic;return new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true})}
+async function claudeDate(im){
+  const k=Math.min(1,1568/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const schema={type:'object',additionalProperties:false,required:['found','expiry_date'],properties:{found:{type:'boolean'},expiry_date:{type:'string',description:'YYYY-MM-DD, or empty when not found'}}};
+  const client=await claudeClient();
+  const resp=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:4000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+    thinking:{type:'adaptive'},output_config:{effort:'low',format:{type:'json_schema',schema}},
+    system:'You read the expiry date printed on a food package photographed in Taiwan. Labels may use ROC years (115 = 2026), day-first dates, or dot-matrix print. When several dates appear, the expiry follows 有效日期, 保存期限, 賞味期限, EXP or BB; ignore the production date (製造日期, MFG). If no expiry date is legible, set found to false. Do not guess.',
+    messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.9).split(',')[1]}},{type:'text',text:'Expiry date?'}]}]});
+  if(resp.stop_reason!=='end_turn')return null;
+  const r=JSON.parse(resp.content.filter(b=>b.type==='text').map(b=>b.text).join(''));
+  if(!r.found)return null;const p=pickExpiry([r.expiry_date]);return p?p.v:null;
+}
+let lastOcrFile=null;
 async function runOCR(file){
-  stopOCR();const job=ocrJob;
+  stopOCR();const job=ocrJob;lastOcrFile=file;
   const box=document.getElementById('ocrBox'),img=document.getElementById('ocrImg'),msg=document.getElementById('ocrMsg');
   box.classList.remove('hidden');img.style.display='';img.src=URL.createObjectURL(file);
   const setMsg=(cls,html)=>{if(job!==ocrJob)return;msg.className='msg '+cls;msg.innerHTML=html};
-  const busy=(k,pct)=>setMsg('',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="spin"></span>${t(k,'','row')}${pct!=null?` <b>${pct}%</b>`:''}<button type="button" class="btn ghost sm" data-act="ocrcancel">${t('ocr_cancel','','row')}</button></span>`);
+  const busy=(k,pct,v)=>setMsg('',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="spin"></span>${t(k,v||'','row')}${pct!=null?` <b>${pct}%</b>`:''}<button type="button" class="btn ghost sm" data-act="ocrcancel">${t('ocr_cancel','','row')}</button></span>`);
   busy('ocr_running');
   let last=Date.now(),dog;
   const stall=new Promise((_,rej)=>{dog=setInterval(()=>{if(job!==ocrJob)rej(new Error('cancel'));else if(Date.now()-last>25000)rej(new Error('timeout'))},1000)});
@@ -745,11 +840,22 @@ async function runOCR(file){
     const wp=window.Tesseract.createWorker('eng',1,opts);
     wp.then(x=>{w=x;if(job!==ocrJob)x.terminate().catch(()=>{});else ocrWorker=x}).catch(()=>{});
     await Promise.race([wp,stall]);
-    const src=await shrink(file);last=Date.now();
-    const r=await Promise.race([w.recognize(src),stall]);
-    const d=findExpiry(r.data.text||'');
-    if(d){expByOCR=true;document.getElementById('fExp').value=d;document.getElementById('shelfMsg').innerHTML='';setMsg('ok',`${t('ocr_found')} <b>${esc(d)}</b>`)}
-    else setMsg('bad',t('ocr_none'));
+    // read the photo as taken and, if it looks tilted, a straightened copy, alternating between them
+    const im0=await fileImg(file),im1=deskew(im0),plan=[];
+    OCR_PASSES.forEach(q=>{plan.push([im0,0,...q]);if(im1)plan.push([im1,1,...q])});
+    const texts=[],cache={};let res=null;
+    for(let k=0;k<plan.length;k++){
+      const [im,which,wd,blur,psm]=plan[k];busy('ocr_try',null,{k:k+1});last=Date.now();
+      const key=which+'/'+wd+'/'+blur,src=cache[key]||(cache[key]=binarize(im,wd,blur));
+      await Promise.race([w.setParameters({tessedit_pageseg_mode:psm}),stall]);
+      const r=await Promise.race([w.recognize(src),stall]);texts.push(r.data.text||'');window.__ocrTexts=texts;
+      res=pickExpiry(texts);if(res&&res.n>=2&&res.sure&&res.v>=iso(new Date()))break;   // two passes agree on a future date: stop early (a past date may be the production date)
+    }
+    let d=res&&res.v,by='';
+    if(!d&&S.apiKey){busy('ocr_ai');try{d=await claudeDate(im0);by=t('ocr_by_ai','','row')}catch(_){d=null}if(job!==ocrJob)return}
+    const again=`<button type="button" class="btn ghost sm" data-act="ocrcrop" style="margin-top:6px">${t('ocr_crop_btn','','row')}</button>`;
+    if(d){expByOCR=true;document.getElementById('fExp').value=d;document.getElementById('shelfMsg').innerHTML='';setMsg(d<iso(new Date())?'bad':'ok',`${t('ocr_found')} <b>${esc(d)}</b> ${by}<br>${t(d<iso(new Date())?'ocr_past':'ocr_check','','row')}<br>${again}`)}
+    else setMsg('bad',t('ocr_none')+'<br>'+again);
   }catch(e){
     if(e.message!=='cancel')setMsg('bad',t(e.message==='timeout'?'ocr_timeout':'ocr_fail'));
   }finally{
@@ -798,9 +904,7 @@ async function claudeGuess(im){
   const c=cropSquare(im,Math.min(1024,Math.max(im.width,im.height)));const data=c.toDataURL('image/jpeg',.85).split(',')[1];
   const schema={type:'object',additionalProperties:false,required:['is_fresh_food','catalog_id','name_zh','name_en','category','storage_group'],properties:{storage_group:{type:'string',enum:Object.keys(KIND_DAYS)},
     is_fresh_food:{type:'boolean'},catalog_id:{type:'string',enum:[...CAT.map(c=>c.id),'other']},name_zh:{type:'string'},name_en:{type:'string'},category:{type:'string',enum:['protein','dairy','starch','veg','fruit']}}};
-  const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');
-  const Anthropic=mod.default||mod.Anthropic;
-  const client=new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true});
+  const client=await claudeClient();
   const resp=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:4000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
     thinking:{type:'adaptive'},output_config:{effort:'low',format:{type:'json_schema',schema}},
     system:'You identify one raw food item in a photo taken in a Taiwanese home or community kitchen, so it can be added to fridge stock. Name the main item only. is_fresh_food is false for cooked dishes, leftovers or non-food. Use catalog_id when the item is one of the listed ids, else "other". name_zh is Traditional Chinese as used in Taiwan.',
@@ -1265,6 +1369,7 @@ document.addEventListener('click',e=>{
   if(a==='view')go(b.dataset.v);
   else if(a==='filter'){S.filter=S.filter===b.dataset.v?'all':b.dataset.v;save();render()}
   else if(a==='langs'){const h=document.querySelector('header');const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+  else if(a==='ocrcrop'){if(lastOcrFile)cropOpen(lastOcrFile)}
   else if(a==='ocrcancel'){stopOCR();const m=document.getElementById('ocrMsg');m.className='msg';m.innerHTML=t('ocr_manual');document.getElementById('fExp').focus()}
   else if(a==='qd'){document.getElementById('fExp').value=addDays(+b.dataset.n);document.getElementById('shelfMsg').innerHTML=''}
   else if(a==='used'||a==='discard'){S.inv=S.inv.filter(i=>i.id!==b.dataset.id);S.planSel=null;save();render()}
@@ -1319,6 +1424,26 @@ fromHash();render();save();
 // Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,
 // so "Take a photo" opens the camera itself and falls back to the file picker only if that fails.
 let camStream=null,camFor='ocr';
+function cropOpen(file){
+  const w=document.createElement('div');w.className='cam';w.id='cropView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.innerHTML=`<div class="vwrap"><img alt=""><div class="sel"></div></div><div class="tip">${t('ocr_crop_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-crop="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="btn" data-crop="go" disabled>${t('ocr_crop_go','','row')}</button></div>`;
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  const img=w.querySelector('img'),sel=w.querySelector('.sel'),go=w.querySelector('[data-crop="go"]');img.src=URL.createObjectURL(file);
+  let a=null,b=null;
+  const pt=e=>{const r=img.getBoundingClientRect();return [Math.min(Math.max(e.clientX-r.left,0),r.width),Math.min(Math.max(e.clientY-r.top,0),r.height)]};
+  const draw=()=>{if(!a||!b)return;const r=img.getBoundingClientRect(),wr=img.parentNode.getBoundingClientRect();Object.assign(sel.style,{display:'block',left:(r.left-wr.left+Math.min(a[0],b[0]))+'px',top:(r.top-wr.top+Math.min(a[1],b[1]))+'px',width:Math.abs(a[0]-b[0])+'px',height:Math.abs(a[1]-b[1])+'px'});go.disabled=Math.abs(a[0]-b[0])<20||Math.abs(a[1]-b[1])<10};
+  img.addEventListener('pointerdown',e=>{e.preventDefault();img.setPointerCapture(e.pointerId);a=pt(e);b=a;draw()});
+  img.addEventListener('pointermove',e=>{if(a&&e.buttons){b=pt(e);draw()}});
+  const close=()=>{w.remove();document.body.style.overflow=''};
+  w.addEventListener('click',e=>{const c=e.target.closest('[data-crop]');if(!c)return;
+    if(c.dataset.crop==='close')return close();
+    // map the box from the shown (contained) picture back to the photo's pixels
+    const r=img.getBoundingClientRect(),sc=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),ox=(r.width-img.naturalWidth*sc)/2,oy=(r.height-img.naturalHeight*sc)/2;
+    const x0=Math.max(0,(Math.min(a[0],b[0])-ox)/sc),y0=Math.max(0,(Math.min(a[1],b[1])-oy)/sc),x1=Math.min(img.naturalWidth,(Math.max(a[0],b[0])-ox)/sc),y1=Math.min(img.naturalHeight,(Math.max(a[1],b[1])-oy)/sc);
+    if(x1-x0<8||y1-y0<4)return;
+    const cv=document.createElement('canvas');cv.width=Math.round(x1-x0);cv.height=Math.round(y1-y0);cv.getContext('2d').drawImage(img,x0,y0,x1-x0,y1-y0,0,0,cv.width,cv.height);
+    close();cv.toBlob(bl=>{if(bl)runOCR(new File([bl],'crop.jpg',{type:'image/jpeg'}))},'image/jpeg',.95)});
+}
 const inApp=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 const camMsg=why=>{const m=document.getElementById('ocrMsg'),bx=document.getElementById('ocrBox'),im=document.getElementById('ocrImg');if(!m||!bx)return;bx.classList.remove('hidden');im.removeAttribute('src');im.style.display='none';m.className='msg bad';m.innerHTML=t('cam_fail')+` <small>(${esc(why)})</small>`};
 const camClose=()=>{if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}document.getElementById('camView')?.remove();document.body.style.overflow=''};
@@ -1326,7 +1451,7 @@ const camOpen=async(target='ocr')=>{camFor=target;
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
   catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById(camFor==='produce'?'prodFile':'snapFile').click();return}
   const w=document.createElement('div');w.className='cam';w.id='camView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="${camFor==='produce'?'prodPick':'pickFile'}" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
+  w.innerHTML=`<div class="vwrap"><video autoplay playsinline muted></video>${camFor==='ocr'?'<div class="guide"></div>':''}</div><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="${camFor==='produce'?'prodPick':'pickFile'}" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';
   const v=w.querySelector('video');v.srcObject=camStream;try{await v.play()}catch(_){}
   w.querySelector('.shoot').focus();
@@ -1342,12 +1467,16 @@ document.addEventListener('click',e=>{
   else if(c.dataset.cam==='pick')setTimeout(camClose,0);
   else if(c.dataset.cam==='shoot'){
     const v=document.querySelector('#camView video');if(!v||!v.videoWidth)return;
-    const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);
+    // label photos: keep only the framed area (a little wider), which is what makes the date readable
+    const g=camFor==='ocr'&&document.querySelector('#camView .guide');let sx=0,sy=0,sw=v.videoWidth,sh=v.videoHeight;
+    if(g){const vb=v.getBoundingClientRect(),gb=g.getBoundingClientRect(),sc=Math.max(vb.width/v.videoWidth,vb.height/v.videoHeight),ox=(vb.width-v.videoWidth*sc)/2,oy=(vb.height-v.videoHeight*sc)/2;
+      const px=gb.width*.06,py=gb.height*.25;sx=Math.max(0,(gb.left-vb.left-px-ox)/sc);sy=Math.max(0,(gb.top-vb.top-py-oy)/sc);sw=Math.min(v.videoWidth-sx,(gb.width+2*px)/sc);sh=Math.min(v.videoHeight-sy,(gb.height+2*py)/sc)}
+    const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);cv.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height);
     cv.toBlob(b=>{camClose();if(b){const f=new File([b],'photo.jpg',{type:'image/jpeg'});camFor==='produce'?runProduce(f):runOCR(f)}},'image/jpeg',.92);
   }
 },true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('camView'))camClose()});
-window.SilverMeal={findExpiry,planLocal,deviceGuess,loadMobileNet,cropSquare};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('camView'))camClose();if(e.key==='Escape'){const c=document.getElementById('cropView');if(c){c.remove();document.body.style.overflow=''}}});
+window.SilverMeal={findExpiry,pickExpiry,planLocal,deviceGuess,loadMobileNet,cropSquare};
 }
 </script>
 </body>
