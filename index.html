@@ -499,6 +499,19 @@ why_bland:['太淡','Too bland','Quá nhạt','Terlalu hambar','จืดเก�
 why_taste:['不合口味','Does not like the taste','Không hợp khẩu vị','Tidak cocok selera','ไม่ถูกปาก','Hindi gusto ang lasa'],
 why_much:['份量太多','Portion too big','Khẩu phần quá nhiều','Porsi terlalu banyak','ปริมาณมากเกินไป','Sobrang dami'],
 rate_avg:['評分 {n}／5','Rating {n}/5','Điểm {n}/5','Nilai {n}/5','คะแนน {n}/5','Marka {n}/5'],
+prod_t:['沒有標籤的生鮮？拍照辨識品項','No label? Photograph the food itself','Không có nhãn? Chụp chính thực phẩm','Tanpa label? Foto bahannya','ไม่มีฉลาก? ถ่ายรูปตัวอาหาร','Walang label? Kunan ang mismong pagkain'],
+prod_hint:['辨識品項後帶入保守的建議效期（冷藏、未切開），請再確認。','The item is recognized and a cautious suggested expiry is filled in (refrigerated, uncut); please check it.','Nhận diện món và điền hạn gợi ý an toàn (để tủ lạnh, chưa cắt); hãy kiểm tra lại.','Bahan dikenali dan saran kedaluwarsa yang aman diisi (di kulkas, belum dipotong); mohon periksa.','ระบบจดจำชนิดอาหารและใส่วันหมดอายุแบบระมัดระวัง (แช่เย็น ยังไม่หั่น) โปรดตรวจสอบอีกครั้ง','Kinikilala ang pagkain at nilalagyan ng maingat na mungkahing expiry (nasa ref, hindi hiniwa); pakisuri.'],
+prod_cam:['拍生鮮','Snap the food','Chụp thực phẩm','Foto bahan','ถ่ายอาหาร','Kunan ang pagkain'],
+prod_pick:['上傳生鮮照片','Upload a food photo','Tải ảnh thực phẩm','Unggah foto bahan','อัปโหลดรูปอาหาร','Mag-upload ng larawan'],
+prod_dl:['正在載入辨識模型（第一次約 15 MB）…','Loading the recognition model (about 15 MB the first time)…','Đang tải mô hình nhận diện (lần đầu khoảng 15 MB)…','Memuat model pengenal (sekitar 15 MB pertama kali)…','กำลังโหลดโมเดลจดจำ (ครั้งแรกประมาณ 15 MB)…','Nilo-load ang model (mga 15 MB sa unang beses)…'],
+prod_run:['辨識中…','Recognizing…','Đang nhận diện…','Mengenali…','กำลังจดจำ…','Kinikilala…'],
+prod_ai_run:['Claude 辨識中…','Claude is recognizing it…','Claude đang nhận diện…','Claude sedang mengenali…','Claude กำลังจดจำ…','Kinikilala ni Claude…'],
+prod_found:['辨識為「{x}」（{by}）。已帶入建議效期 {n} 天：冷藏、未切開的保守估計，請確認品項與日期。','Recognized as "{x}" ({by}). A suggested expiry of {n} days was filled in: a cautious estimate for refrigerated, uncut food. Please check the item and date.','Nhận diện là "{x}" ({by}). Đã điền hạn gợi ý {n} ngày: ước tính an toàn khi để tủ lạnh, chưa cắt. Hãy kiểm tra món và ngày.','Dikenali sebagai "{x}" ({by}). Saran kedaluwarsa {n} hari diisi: perkiraan aman untuk bahan di kulkas yang belum dipotong. Periksa nama dan tanggal.','จดจำได้ว่าเป็น "{x}" ({by}) ใส่วันหมดอายุแนะนำ {n} วันแล้ว เป็นค่าระมัดระวังสำหรับอาหารแช่เย็นที่ยังไม่หั่น โปรดตรวจสอบชื่อและวันที่','Kinilala bilang "{x}" ({by}). Nilagyan ng mungkahing expiry na {n} araw: maingat na tantiya para sa pagkaing nasa ref at hindi hiniwa. Pakisuri ang pangalan at petsa.'],
+prod_by_ai:['Claude 辨識','by Claude','Claude nhận diện','oleh Claude','โดย Claude','ni Claude'],
+prod_by_dev:['手機端辨識，信心 {p}%','on this device, {p}% sure','trên máy, chắc {p}%','di perangkat ini, yakin {p}%','บนเครื่องนี้ มั่นใจ {p}%','sa device na ito, {p}% sigurado'],
+prod_none:['認不出這項食材，請手動選擇品項（會帶入依類別的建議天數）。手機端辨識只認得常見蔬果；在 AI 配膳設定 Claude API 金鑰後，可辨識更多種類。','Could not recognize this food. Please choose the item by hand (a suggested shelf life by type is filled in). On-device recognition knows only common fruit and vegetables; with a Claude API key set in the AI planner, many more foods are recognized.','Không nhận ra thực phẩm này. Hãy chọn món thủ công (sẽ điền số ngày gợi ý theo loại). Nhận diện trên máy chỉ biết rau quả phổ biến; khi đặt khóa API Claude trong phần thực đơn AI, sẽ nhận ra nhiều loại hơn.','Bahan ini tidak dikenali. Pilih secara manual (saran hari sesuai jenis akan diisi). Pengenal di perangkat hanya tahu buah dan sayur umum; dengan kunci API Claude di menu AI, lebih banyak bahan dikenali.','จดจำอาหารนี้ไม่ได้ โปรดเลือกเอง (ระบบจะใส่จำนวนวันแนะนำตามประเภท) การจดจำบนเครื่องรู้จักเฉพาะผักผลไม้ทั่วไป หากตั้งคีย์ API ของ Claude ในเมนู AI จะจดจำได้มากขึ้น','Hindi nakilala ang pagkaing ito. Piliin ito nang mano-mano (lalagyan ng mungkahing araw ayon sa uri). Karaniwang prutas at gulay lang ang kilala ng device; kapag may Claude API key sa AI planner, mas marami ang makikilala.'],
+prod_cooked:['這看起來是熟食或不是生鮮。本系統只管理生鮮入庫；熟食當餐吃完，剩下的丟棄。','This looks cooked or is not fresh food. The app only tracks fresh food coming in; cooked food is eaten at that meal and leftovers are thrown away.','Đây có vẻ là đồ đã nấu hoặc không phải thực phẩm tươi. Ứng dụng chỉ quản lý thực phẩm tươi nhập kho; đồ nấu chín ăn hết trong bữa, phần thừa bỏ đi.','Ini tampak matang atau bukan bahan segar. Aplikasi hanya mencatat bahan segar; makanan matang dihabiskan dan sisanya dibuang.','ดูเหมือนเป็นอาหารปรุงสุกหรือไม่ใช่ของสด แอปนี้จัดการเฉพาะของสดที่เข้าคลัง อาหารปรุงสุกกินให้หมดในมื้อ ส่วนที่เหลือทิ้ง','Mukhang luto na ito o hindi sariwang pagkain. Sariwang pagkain lang ang itinatala ng app; inuubos ang luto at itinatapon ang tira.'],
+prod_fail:['辨識失敗，請手動選擇品項。','Recognition failed. Please choose the item by hand.','Nhận diện thất bại. Hãy chọn món thủ công.','Gagal mengenali. Pilih bahan secara manual.','จดจำไม่สำเร็จ โปรดเลือกเอง','Nabigo ang pagkilala. Piliin nang mano-mano.'],
 };
 const CAT=[
 ['egg','protein',12.7,70,'雞蛋','Egg','Trứng gà','Telur','ไข่ไก่','Itlog'],
@@ -543,12 +556,12 @@ drink:{course:'dessert',m:'m_drink',n:['溫{x}','Warm {x}','{x} ấm','{x} hanga
 };
 const TEX=['7','7ec','6','5','4'];
 // suggested days in the fridge when a food has no date label (general guidance; the cook can change it)
-const SHELF={protein:3,dairy:5,starch:30,veg:7,fruit:5},SHELF_ID={tofu:1,egg:14,sweetpotato:14,pumpkin:14,rice:90,oats:90,banana:3,apple:14,soymilk:3};
+const SHELF={protein:3,dairy:5,starch:30,veg:7,fruit:5},SHELF_ID={tofu:1,egg:14,sweetpotato:14,pumpkin:14,rice:90,oats:90,banana:3,apple:14,soymilk:3,spleaf:3,spinach:3,loofah:3,eggplant:4,tomato:5,papaya:3};
 let expByOCR=false;
-function applyShelf(){const g=id=>document.getElementById(id);if(!g('fExp')||expByOCR)return;
+function applyShelf(over){const g=id=>document.getElementById(id);if(!g('fExp')||expByOCR)return;
   const cid=g('fName').value.trim()?'':g('fCid').value,cat=cid?CATBY[cid].cat:g('fCat').value;
   if(!cid&&!g('fName').value.trim())return;
-  const n=(cid&&SHELF_ID[cid])||SHELF[cat]||3;g('fExp').value=addDays(n);g('shelfMsg').innerHTML=t('shelf_hint',{n},'row')}
+  const n=over||(cid&&SHELF_ID[cid])||SHELF[cat]||3;g('fExp').value=addDays(n);g('shelfMsg').innerHTML=over?'':t('shelf_hint',{n},'row');return n}
 const TARGET=25; // general advice when no confirmed dietitian's plan
 const DIET_F=['name','kg','pkg','meals','tex','staple','main','veg','soup','avoid'];
 function diet(){return S.diet||(S.diet={name:'',kg:'',pkg:'',meals:3,tex:'6',staple:'',main:'',veg:'',soup:'',avoid:'',by:'',date:''})}
@@ -633,8 +646,15 @@ function renderInventory(){
           <label class="btn sm" for="snapFile"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6l1.5-3h5L16 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t('snap_cam','','row')}</label>
           <label class="btn ghost sm" for="pickFile"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t('snap_pick','','row')}</label>
         </div>
-        <span class="msg droptip">${t('snap_drop','','row')}</span></div>
+        <span class="msg droptip">${t('snap_drop','','row')}</span>
+        <div style="margin-top:10px"><b>${t('prod_t')}</b><br><span class="msg">${t('prod_hint')}</span>
+        <div class="snapbtns">
+          <label class="btn sm" for="prodFile">${t('prod_cam','','row')}</label>
+          <label class="btn ghost sm" for="prodPick">${t('prod_pick','','row')}</label>
+        </div></div></div>
     </div>
+    <input type="file" id="prodFile" accept="image/*" capture="environment" class="hidden">
+    <input type="file" id="prodPick" accept="image/*" class="hidden">
     <input type="file" id="snapFile" accept="image/*" capture="environment" class="hidden">
     <input type="file" id="pickFile" accept="image/*" class="hidden">
     <div id="ocrBox" class="preview hidden"><img id="ocrImg" alt=""><div id="ocrMsg" class="msg"></div></div>
@@ -736,6 +756,87 @@ async function runOCR(file){
     clearInterval(dog);
     if(job===ocrJob){ocrWorker=null;if(w)w.terminate().catch(()=>{})}
   }
+}
+/* ---------------- unlabeled fresh food: recognize the item, suggest a cautious expiry ---------------- */
+// On-device: MobileNet v2 (ImageNet). Index = ImageNet class (0-999). Only classes that are fresh food we can store.
+// Days are cautious fridge times for whole, uncut produce; the cook confirms them.
+const PRODUCE={936:{cid:'cabbage'},940:{cid:'pumpkin'},941:{cid:'pumpkin'},942:{cid:'pumpkin'},948:{cid:'apple'},954:{cid:'banana'},
+ 937:{cat:'veg',d:3,n:['青花菜','Broccoli','Bông cải xanh','Brokoli','บรอกโคลี','Broccoli']},
+ 938:{cat:'veg',d:4,n:['白花椰菜','Cauliflower','Súp lơ trắng','Kembang kol','กะหล่ำดอก','Cauliflower']},
+ 939:{cat:'veg',d:4,n:['櫛瓜','Zucchini','Bí ngòi','Zukini','ซูกินี','Zucchini']},
+ 943:{cat:'veg',d:4,n:['小黃瓜','Cucumber','Dưa leo','Mentimun','แตงกวา','Pipino']},
+ 945:{cat:'veg',d:5,n:['甜椒','Bell pepper','Ớt chuông','Paprika','พริกหวาน','Bell pepper']},
+ 947:{cat:'veg',d:3,n:['菇類','Mushrooms','Nấm','Jamur','เห็ด','Kabute']},
+ 987:{cat:'veg',d:2,n:['玉米','Corn','Bắp','Jagung','ข้าวโพด','Mais']},
+ 949:{cat:'fruit',d:2,n:['草莓','Strawberries','Dâu tây','Stroberi','สตรอว์เบอร์รี','Strawberry']},
+ 950:{cat:'fruit',d:10,n:['柳丁','Orange','Cam','Jeruk','ส้ม','Dalandan']},
+ 951:{cat:'fruit',d:14,n:['檸檬','Lemon','Chanh vàng','Lemon','มะนาวเหลือง','Lemon']},
+ 952:{cat:'fruit',d:2,n:['無花果','Fig','Quả sung','Buah ara','มะเดื่อ','Igos']},
+ 953:{cat:'fruit',d:3,n:['鳳梨','Pineapple','Dứa','Nanas','สับปะรด','Pinya']},
+ 956:{cat:'fruit',d:2,n:['釋迦','Sugar apple','Mãng cầu','Srikaya','น้อยหน่า','Atis']},
+ 957:{cat:'fruit',d:14,n:['石榴','Pomegranate','Lựu','Delima','ทับทิม','Granada']}};
+// storage groups Claude may choose; the days come from this table, never from the model
+const KIND_DAYS={leafy_greens:3,berries_soft_fruit:2,mushrooms_sprouts:2,raw_meat_fish_seafood:2,tofu_fresh_noodles:1,eggs:14,dairy:5,firm_vegetables:5,roots_whole_squash:14,whole_fruit:5,dry_goods:30};
+const PROD_BASE=new URL('vendor/produce/',location.href).href;
+let tfP=null,mnP=null,prodJob=0,prodFilled=false;
+function loadMobileNet(){
+  if(!tfP)tfP=(window.tf?Promise.resolve():addScript(PROD_BASE+'tf.min.js')).catch(e=>{tfP=null;throw e});
+  if(!mnP)mnP=tfP.then(()=>tf.loadGraphModel(PROD_BASE+'model.json')).catch(e=>{mnP=null;throw e});
+  return mnP;
+}
+// square centre crop at 224 px, the size the model was trained on
+function cropSquare(img,size){const c=document.createElement('canvas');c.width=c.height=size;const k=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,size,size);return c}
+function fileImg(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+async function deviceGuess(im){
+  const m=await loadMobileNet();
+  const probs=tf.tidy(()=>{const x=tf.browser.fromPixels(cropSquare(im,224)).toFloat().mul(2/255).sub(1).expandDims(0);const y=m.predict(x);return tf.softmax(y.slice([0,1],[-1,1000])).dataSync()});
+  const score={};for(const k in PRODUCE){const key=PRODUCE[k].cid||PRODUCE[k].n[1];score[key]=(score[key]||{e:PRODUCE[k],p:0});score[key].p+=probs[+k]}
+  const best=Object.values(score).sort((a,b)=>b.p-a.p)[0];
+  return best&&best.p>=0.25?{e:best.e,p:best.p}:null;
+}
+async function claudeGuess(im){
+  const c=cropSquare(im,Math.min(1024,Math.max(im.width,im.height)));const data=c.toDataURL('image/jpeg',.85).split(',')[1];
+  const schema={type:'object',additionalProperties:false,required:['is_fresh_food','catalog_id','name_zh','name_en','category','storage_group'],properties:{storage_group:{type:'string',enum:Object.keys(KIND_DAYS)},
+    is_fresh_food:{type:'boolean'},catalog_id:{type:'string',enum:[...CAT.map(c=>c.id),'other']},name_zh:{type:'string'},name_en:{type:'string'},category:{type:'string',enum:['protein','dairy','starch','veg','fruit']}}};
+  const mod=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.60.0/+esm');
+  const Anthropic=mod.default||mod.Anthropic;
+  const client=new Anthropic({apiKey:S.apiKey,dangerouslyAllowBrowser:true});
+  const resp=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:4000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+    thinking:{type:'adaptive'},output_config:{effort:'low',format:{type:'json_schema',schema}},
+    system:'You identify one raw food item in a photo taken in a Taiwanese home or community kitchen, so it can be added to fridge stock. Name the main item only. is_fresh_food is false for cooked dishes, leftovers or non-food. Use catalog_id when the item is one of the listed ids, else "other". name_zh is Traditional Chinese as used in Taiwan.',
+    messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data}},{type:'text',text:'Catalog ids: '+CAT.map(c=>c.id+'='+c.names.en).join(', ')}]}]});
+  if(resp.stop_reason!=='end_turn')throw new Error(resp.stop_reason);
+  return JSON.parse(resp.content.filter(b=>b.type==='text').map(b=>b.text).join(''));
+}
+async function runProduce(file){
+  const job=++prodJob;stopOCR();
+  const g=id=>document.getElementById(id),box=g('ocrBox'),msg=g('ocrMsg');
+  box.classList.remove('hidden');g('ocrImg').style.display='';g('ocrImg').src=URL.createObjectURL(file);
+  const setMsg=(cls,html)=>{if(job!==prodJob)return;msg.className='msg '+cls;msg.innerHTML=html};
+  const busy=k=>setMsg('',`<span style="display:flex;gap:8px;align-items:center"><span class="spin"></span>${t(k,'','row')}</span>`);
+  // fill the form with the recognized item and its cautious shelf life
+  // a failed try must not leave the last recognized item in the form
+  const clear=()=>{if(!prodFilled)return;prodFilled=false;g('fCid').value='';g('fName').value='';g('catWrap').classList.add('hidden');g('fExp').value='';g('shelfMsg').innerHTML=''};
+  const fill=(cid,name,cat,days,by)=>{expByOCR=false;prodFilled=true;g('fCid').value=cid||'';g('fName').value=cid?'':name;g('catWrap').classList.toggle('hidden',!!cid);if(!cid)g('fCat').value=cat;
+    const n=applyShelf(cid?((SHELF_ID[cid])||SHELF[CATBY[cid].cat]):days);const x=cid?CATBY[cid].names:all(name);setMsg('ok',t('prod_found',{x,n,by},'row'))};
+  try{
+    const im=await fileImg(file);
+    if(S.apiKey){
+      busy('prod_ai_run');
+      try{const r=await claudeGuess(im);if(job!==prodJob)return;
+        if(!r.is_fresh_food){clear();setMsg('bad',t('prod_cooked','','row'));return}
+        const cid=r.catalog_id!=='other'&&CATBY[r.catalog_id]?r.catalog_id:'';
+        const name=P()==='zh'?r.name_zh:r.name_en;
+        // for catalog items our own table wins; otherwise the shorter of the group and category defaults
+        fill(cid,name,r.category,Math.min(KIND_DAYS[r.storage_group]||3,SHELF[r.category]||3),obj('prod_by_ai'));return;
+      }catch(e){/* fall through to the on-device model */}
+    }
+    busy(window.tf&&mnP?'prod_run':'prod_dl');
+    const r=await deviceGuess(im);if(job!==prodJob)return;
+    if(!r){clear();setMsg('bad',t('prod_none','','row'));return}
+    const e=r.e,by=obj('prod_by_dev',{p:Math.round(r.p*100)});
+    if(e.cid)fill(e.cid,'','',0,by);else{const i=LK.indexOf(P());fill('',e.n[i]||e.n[1],e.cat,e.d,by)}
+  }catch(err){clear();setMsg('bad',t('prod_fail','','row'))}
 }
 function addItem(e){
   e.preventDefault();
@@ -1185,6 +1286,7 @@ document.addEventListener('change',e=>{
   else if(el.id==='langS'){S.lang.s=el.value;save();render()}
   else if(el.id==='fCid'||el.id==='fCat'){applyShelf()}
   else if((el.id==='snapFile'||el.id==='pickFile')&&el.files[0]){runOCR(el.files[0]);el.value=''}
+  else if((el.id==='prodFile'||el.id==='prodPick')&&el.files[0]){runProduce(el.files[0]);el.value=''}
   else if(el.dataset.act==='sel'){const s=new Set(S.planSel);el.checked?s.add(el.value):s.delete(el.value);S.planSel=[...s];save()}
   else if(el.name==='pMode'){S.mode=el.value;save();document.getElementById('keyWrap').classList.toggle('hidden',el.value!=='ai')}
   else if(el.name==='pTex'){S.tex=el.value;save()}
@@ -1216,23 +1318,24 @@ window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
 // Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,
 // so "Take a photo" opens the camera itself and falls back to the file picker only if that fails.
-let camStream=null;
+let camStream=null,camFor='ocr';
 const inApp=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 const camMsg=why=>{const m=document.getElementById('ocrMsg'),bx=document.getElementById('ocrBox'),im=document.getElementById('ocrImg');if(!m||!bx)return;bx.classList.remove('hidden');im.removeAttribute('src');im.style.display='none';m.className='msg bad';m.innerHTML=t('cam_fail')+` <small>(${esc(why)})</small>`};
 const camClose=()=>{if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}document.getElementById('camView')?.remove();document.body.style.overflow=''};
-const camOpen=async()=>{
+const camOpen=async(target='ocr')=>{camFor=target;
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
-  catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById('snapFile').click();return}
+  catch(err){camStream=null;camMsg(err&&err.name||'error');document.getElementById(camFor==='produce'?'prodFile':'snapFile').click();return}
   const w=document.createElement('div');w.className='cam';w.id='camView';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="pickFile" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
+  w.innerHTML=`<video autoplay playsinline muted></video><div class="tip">${t('cam_tip','','row')}</div><div class="bar"><button type="button" class="btn ghost" data-cam="close" style="color:#fff;border-color:#fff;background:transparent">${t('ocr_cancel','','row')}</button><button type="button" class="shoot" data-cam="shoot" aria-label="${esc(plain('cam_shoot'))}"></button><label class="btn ghost" for="${camFor==='produce'?'prodPick':'pickFile'}" data-cam="pick" style="color:#fff;border-color:#fff;background:transparent">${t('snap_pick','','row')}</label></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';
   const v=w.querySelector('video');v.srcObject=camStream;try{await v.play()}catch(_){}
   w.querySelector('.shoot').focus();
 };
 document.addEventListener('click',e=>{
-  const lab=e.target.closest('label[for="snapFile"]');
+  const lab=e.target.closest('label[for="snapFile"],label[for="prodFile"]');
+  const tgt=lab&&lab.getAttribute('for')==='prodFile'?'produce':'ocr';
   if(lab&&inApp){camMsg('in-app browser');return}
-  if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen();return}
+  if(lab&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext){e.preventDefault();camOpen(tgt);return}
   if(lab){camMsg(window.isSecureContext?'no camera API':'not https');return}
   const c=e.target.closest('[data-cam]');if(!c)return;
   if(c.dataset.cam==='close')camClose();
@@ -1240,11 +1343,11 @@ document.addEventListener('click',e=>{
   else if(c.dataset.cam==='shoot'){
     const v=document.querySelector('#camView video');if(!v||!v.videoWidth)return;
     const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);
-    cv.toBlob(b=>{camClose();if(b)runOCR(new File([b],'label.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
+    cv.toBlob(b=>{camClose();if(b){const f=new File([b],'photo.jpg',{type:'image/jpeg'});camFor==='produce'?runProduce(f):runOCR(f)}},'image/jpeg',.92);
   }
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('camView'))camClose()});
-window.SilverMeal={findExpiry,planLocal};
+window.SilverMeal={findExpiry,planLocal,deviceGuess,loadMobileNet,cropSquare};
 }
 </script>
 </body>
