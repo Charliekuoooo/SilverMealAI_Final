@@ -569,7 +569,7 @@ drink:{course:'dessert',m:'m_drink',n:['溫{x}','Warm {x}','{x} ấm','{x} hanga
 };
 const TEX=['7','7ec','6','5','4'];
 // suggested days in the fridge when a food has no date label (general guidance; the cook can change it)
-const SHELF={protein:3,dairy:5,starch:30,veg:7,fruit:5},SHELF_ID={tofu:1,egg:14,sweetpotato:14,pumpkin:14,rice:90,oats:90,banana:3,apple:14,soymilk:3,spleaf:3,spinach:3,loofah:3,eggplant:4,tomato:5,papaya:3};
+const SHELF={protein:3,dairy:5,starch:30,veg:3,fruit:5},SHELF_ID={cabbage:7,carrot:7,wintermelon:7,tofu:1,egg:14,sweetpotato:14,pumpkin:14,rice:90,oats:90,banana:3,apple:14,soymilk:3,spleaf:3,spinach:3,loofah:3,eggplant:4,tomato:5,papaya:3};
 let expByOCR=false;
 function applyShelf(over){const g=id=>document.getElementById(id);if(!g('fExp')||expByOCR)return;
   const cid=g('fName').value.trim()?'':g('fCid').value,cat=cid?CATBY[cid].cat:g('fCat').value;
