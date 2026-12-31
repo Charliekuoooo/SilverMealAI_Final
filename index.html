@@ -1418,7 +1418,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('dragleave',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(box&&!box.contains(e.relatedTarget))box.classList.remove('drag')});
 document.addEventListener('drop',e=>{const box=e.target.closest&&e.target.closest('#snapBox');if(!box)return;e.preventDefault();box.classList.remove('drag');const f=[...(e.dataTransfer.files||[])].find(x=>x.type.startsWith('image/'));if(f)runOCR(f)});
 document.addEventListener('toggle',e=>{if(e.target.id==='addBox'){S.addOpen=e.target.open;save()}else if(e.target.id==='dietBox'){S.dietOpen=e.target.open;save()}},true);
-const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;render()}};
+const fromHash=()=>{const h=location.hash.slice(1);if(['inventory','planner','feedback','about'].includes(h)&&h!==S.view){S.view=h;save();render();window.scrollTo(0,0)}};
 window.addEventListener('hashchange',fromHash);
 fromHash();render();save();
 // Live camera: some phones and in-app browsers ignore capture="environment" and open the gallery,

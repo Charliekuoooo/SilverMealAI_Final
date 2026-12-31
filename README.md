@@ -39,6 +39,12 @@ Data stays in your own browser and doesn't affect anyone else. To start over, us
 | 市場行情 Market prices | 每天自動讀取農業部「農產品交易行情」開放資料，挑出比近一個月便宜、交易量大的當季蔬果，並標出一週內大漲三成以上（常見於颱風、豪雨後）的品項；零售價以批發價 × 1.5 估算（可調）。AI 配膳會優先建議划算的當季食材。<br>Reads the Ministry of Agriculture's daily wholesale prices, lists produce cheaper than its monthly average and traded in volume (in season), and flags items up 30% or more in a week (often after typhoons). Retail is estimated as wholesale × 1.5 (adjustable). The AI planner prefers the good-value items. |
 | 多語言 Multilingual | 主要語言＋對照語言同時顯示：繁中、English、Tiếng Việt、Bahasa Indonesia、ภาษาไทย、Filipino；菜單可朗讀。<br>Any two of six languages side by side, with read-aloud recipes, for local and migrant kitchen staff. |
 
+## 期末報告 Final report
+
+- 簡報（含 7 分鐘講稿於備忘錄）：[`docs/Final_銀膳智庫_郭秉軒.pptx`](docs/Final_銀膳智庫_郭秉軒.pptx)
+- 簡報 PDF：[`docs/SilverMeal_final_report.pdf`](docs/SilverMeal_final_report.pdf)
+- Slides with a 7-minute speaker script in the notes, and a PDF copy.
+
 ## UI 流程 UI flow
 
 七個步驟的操作流程、替代路徑與畫面架構。網頁版在 [`docs/ui-flow.html`](docs/ui-flow.html)。
